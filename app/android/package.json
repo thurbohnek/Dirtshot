@@ -1,0 +1,13 @@
+{
+  "name": "dirtshot-android",
+  "private": true,
+  "description": "Dirtshot for Android: Capacitor app with the game built in (app/dist/index.html). Copied from the Stable app in stable-src and trimmed; to be replaced by the Studio.grane kit.",
+  "dependencies": {
+    "@capacitor/android": "~8.5.3",
+    "@capacitor/app": "^8.0.0",
+    "@capacitor/core": "~8.5.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "~8.5.3"
+  }
+}

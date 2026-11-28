@@ -1,0 +1,143 @@
+# Builds the Dirtshot Android app (Capacitor, game built in). Copied from stable-src "Android app" and trimmed.
+#   Actions -> "Android app" -> Run workflow (version code + name). Result under Artifacts: Dirtshot.aab + Dirtshot.apk.
+# Signing: with repo secrets DIRTSHOT_KEYSTORE_B64 / DIRTSHOT_KEYSTORE_PASSWORD / DIRTSHOT_KEY_PASSWORD (alias "upload")
+# the .aab is signed for Google Play. Without them the .aab is left unsigned (sign it outside CI) and the .apk gets a
+# throwaway key (only for installing on a test phone).
+name: Android app
+
+on:
+  workflow_dispatch:
+    inputs:
+      version_code:
+        description: 'versionCode (must be higher than the last upload)'
+        required: true
+        default: '1'
+      version_name:
+        description: 'versionName'
+        required: true
+        default: '1.0'
+
+permissions:
+  contents: write
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: "platform-tools platforms;android-36 build-tools;36.0.0"
+
+      - name: Game for the app (app/dist/index.html)
+        run: node app/build.mjs
+
+      - name: Native project
+        working-directory: app/android
+        env:
+          VERSION_CODE: ${{ inputs.version_code }}
+          VERSION_NAME: ${{ inputs.version_name }}
+        run: |
+          set -o pipefail
+          { npm install --no-audit --no-fund && bash scripts/prepare.sh; } 2>&1 | tee build.log
+
+      - name: Build
+        working-directory: app/android/android
+        run: |
+          set -o pipefail
+          chmod +x gradlew
+          ./gradlew --no-daemon bundleRelease assembleRelease 2>&1 | tee -a ../build.log
+          ls -la app/build/outputs/bundle/release app/build/outputs/apk/release
+
+      - name: Sign
+        working-directory: app/android
+        env:
+          KS_B64: ${{ secrets.DIRTSHOT_KEYSTORE_B64 }}
+          KS_PASS: ${{ secrets.DIRTSHOT_KEYSTORE_PASSWORD }}
+          KEY_PASS: ${{ secrets.DIRTSHOT_KEY_PASSWORD }}
+        run: |
+          set -e
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          cp android/app/build/outputs/bundle/release/app-release.aab Dirtshot.aab
+          "$BT/zipalign" -f -p 4 android/app/build/outputs/apk/release/app-release-unsigned.apk aligned.apk
+          if [ -n "$KS_B64" ]; then
+            echo "$KS_B64" | base64 -d > signing.keystore
+            jarsigner -sigalg SHA256withRSA -digestalg SHA-256 -keystore signing.keystore -storepass "$KS_PASS" -keypass "$KEY_PASS" Dirtshot.aab upload
+            "$BT/apksigner" sign --ks signing.keystore --ks-key-alias upload --ks-pass env:KS_PASS --key-pass env:KEY_PASS --out Dirtshot.apk aligned.apk
+            echo "::notice::Signed with the Dirtshot upload key (ready for Google Play)"
+          else
+            keytool -genkeypair -keystore tmp.keystore -alias tmp -storepass tmptmp -keypass tmptmp -keyalg RSA -keysize 2048 -validity 30 -dname "CN=Dirtshot test" >/dev/null 2>&1
+            "$BT/apksigner" sign --ks tmp.keystore --ks-key-alias tmp --ks-pass pass:tmptmp --out Dirtshot.apk aligned.apk
+            rm -f tmp.keystore
+            echo "::warning::No DIRTSHOT_KEYSTORE_* secrets: Dirtshot.aab is UNSIGNED (sign before Google Play), Dirtshot.apk has a throwaway test key"
+          fi
+          rm -f signing.keystore aligned.apk
+          "$BT/apksigner" verify Dirtshot.apk && ls -la Dirtshot.aab Dirtshot.apk
+
+      - name: Save build log on failure (branch ci-logs)
+        if: failure()
+        run: |
+          cd "$(mktemp -d)" && git init -q && git checkout -q -b ci-logs
+          cp "$GITHUB_WORKSPACE/app/android/build.log" android-build.log 2>/dev/null || echo "no build.log" > android-build.log
+          git -c user.name=ci -c user.email=ci@local add . && git -c user.name=ci -c user.email=ci@local commit -qm "android build log $GITHUB_RUN_ID"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" ci-logs
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-app
+          path: |
+            app/android/Dirtshot.aab
+            app/android/Dirtshot.apk
+
+  # Starts the APK on an emulator and saves screenshots + log lines to branch ci-logs (android-test/).
+  emulator-test:
+    needs: android
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: android-app
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          script: |
+            mkdir -p out
+            adb logcat -c
+            adb install -r Dirtshot.apk
+            adb shell dumpsys package app.grane.dirtshot | grep -E "versionCode|versionName" > out/package.txt || true
+            adb shell am start -n app.grane.dirtshot/.MainActivity
+            sleep 12
+            adb exec-out screencap -p > out/shot-12s.png
+            adb shell input tap 540 1200
+            sleep 6
+            adb exec-out screencap -p > out/shot-menu.png
+            adb shell input tap 540 1700
+            sleep 8
+            adb exec-out screencap -p > out/shot-play.png
+            adb shell input keyevent 4
+            sleep 3
+            adb exec-out screencap -p > out/shot-back.png
+            adb logcat -d | grep -iE "Capacitor|chromium|Console|AndroidRuntime|FATAL" | tail -300 > out/logcat.txt || true
+      - name: Save results (branch ci-logs)
+        if: always()
+        run: |
+          D=$(mktemp -d); cp -r out "$D/android-test" 2>/dev/null || mkdir -p "$D/android-test"
+          cd "$D" && git init -q && git checkout -q -b ci-logs
+          git -c user.name=ci -c user.email=ci@local add . && git -c user.name=ci -c user.email=ci@local commit -qm "android emulator test $GITHUB_RUN_ID" || true
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" ci-logs

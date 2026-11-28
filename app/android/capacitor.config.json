@@ -1,0 +1,13 @@
+{
+  "appId": "app.grane.dirtshot",
+  "appName": "Dirtshot",
+  "webDir": "www",
+  "backgroundColor": "#0E1330",
+  "android": {
+    "backgroundColor": "#0E1330",
+    "appendUserAgent": "DirtshotAndroidApp",
+    "webContentsDebuggingEnabled": false,
+    "allowMixedContent": false
+  },
+  "loggingBehavior": "production"
+}
