@@ -90,6 +90,15 @@ jobs:
           git -c user.name=ci -c user.email=ci@local add . && git -c user.name=ci -c user.email=ci@local commit -qm "android build log $GITHUB_RUN_ID"
           git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" ci-logs
 
+      # Same files on branch "ci-builds" (one commit, overwritten each run), so they can be fetched with git as well.
+      - name: Publish build to branch ci-builds
+        run: |
+          D=$(mktemp -d); cp app/android/Dirtshot.aab app/android/Dirtshot.apk "$D/"
+          echo "versionCode ${{ inputs.version_code }} / ${{ inputs.version_name }}, game $(cat app/dist/version.txt), run ${{ github.run_id }}" > "$D/BUILD.txt"
+          cd "$D" && git init -q -b ci-builds && git add . \
+            && git -c user.name=ci -c user.email=ci@local commit -qm "Android build ${{ inputs.version_code }} (run ${{ github.run_id }})" \
+            && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" ci-builds
+
       - uses: actions/upload-artifact@v4
         with:
           name: android-app
