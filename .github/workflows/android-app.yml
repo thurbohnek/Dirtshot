@@ -131,12 +131,13 @@ jobs:
             adb install -r Dirtshot.apk
             adb shell dumpsys package app.grane.dirtshot | grep -E "versionCode|versionName" > out/package.txt || true
             adb shell am start -n app.grane.dirtshot/.MainActivity
+            WH=$(adb shell wm size | grep -oE '[0-9]+x[0-9]+' | tail -1); W=${WH%x*}; H=${WH#*x}; echo "screen $WH" >> out/package.txt
             sleep 12
             adb exec-out screencap -p > out/shot-12s.png
-            adb shell input tap 540 1200
+            adb shell input tap $((W/2)) $((H/2))
             sleep 6
             adb exec-out screencap -p > out/shot-menu.png
-            adb shell input tap 540 1700
+            adb shell input tap $((W/2)) $((H*67/100))
             sleep 8
             adb exec-out screencap -p > out/shot-play.png
             adb shell input keyevent 4
