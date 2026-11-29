@@ -1,5 +1,5 @@
 {
-  "$comment": "Studio kit settings (studio-kit/README.md). Everything here is public. So far Dirtshot only uses the kit's Studio.grane intro (\"modules\"); the rest of the kit comes when the apps move to the kit. Build: node studio-kit/build/studio-build.mjs (puts the kit into index.html between <!--studio-kit:start/end--> – run it after changing index.html).",
+  "$comment": "Studio kit settings (studio-kit/README.md). Everything here is public. Dirtshot uses the kit's Studio.grane intro and the Send feedback box (\"stats\": \"feedback-only\" – Dirtshot sends its own play stats, AN in index.html); the rest of the kit comes when the apps move to the kit. Build: node studio-kit/build/studio-build.mjs (puts the kit into index.html between <!--studio-kit:start/end--> – run it after changing index.html).",
   "id": "dirtshot",
   "name": "Dirtshot",
   "fullName": "Dirtshot: Drill Dive",
@@ -7,8 +7,25 @@
   "version": "1.0",
   "background": "#0E1330",
   "intro": true,
-  "modules": ["intro"],
-  "game": { "buildCmd": "", "html": "index.html", "out": "index.html" },
-  "ios": { "bundleId": "app.grane.dirtshot" },
-  "android": { "package": "app.grane.dirtshot", "orientation": "portrait" }
+  "modules": [
+    "intro",
+    "stats"
+  ],
+  "game": {
+    "buildCmd": "",
+    "html": "index.html",
+    "out": "index.html"
+  },
+  "ios": {
+    "bundleId": "app.grane.dirtshot"
+  },
+  "android": {
+    "package": "app.grane.dirtshot",
+    "orientation": "portrait"
+  },
+  "stats": "feedback-only",
+  "supabase": {
+    "url": "https://aagsijugicoyvrjpbwfk.supabase.co",
+    "key": "sb_publishable_Kzy-J-6VZMON4a6B-4IOqA_ENuDzXmj"
+  }
 }
