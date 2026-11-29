@@ -3,3 +3,6 @@ app/android/www/
 app/android/android/
 app/android/node_modules/
 app/android/package-lock.json
+.studio/
+dist/
+studio-kit/node_modules/

@@ -1,0 +1,14 @@
+{
+  "$comment": "Studio kit settings (studio-kit/README.md). Everything here is public. So far Dirtshot only uses the kit's Studio.grane intro (\"modules\"); the rest of the kit comes when the apps move to the kit. Build: node studio-kit/build/studio-build.mjs (puts the kit into index.html between <!--studio-kit:start/end--> – run it after changing index.html).",
+  "id": "dirtshot",
+  "name": "Dirtshot",
+  "fullName": "Dirtshot: Drill Dive",
+  "storagePrefix": "dirtshot.",
+  "version": "1.0",
+  "background": "#0E1330",
+  "intro": true,
+  "modules": ["intro"],
+  "game": { "buildCmd": "", "html": "index.html", "out": "index.html" },
+  "ios": { "bundleId": "app.grane.dirtshot" },
+  "android": { "package": "app.grane.dirtshot", "orientation": "portrait" }
+}
