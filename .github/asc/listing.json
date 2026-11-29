@@ -12,8 +12,8 @@
     }
   },
   "primaryCategory": "GAMES",
-  "primarySubcategoryOne": "GAMES_ARCADE",
-  "primarySubcategoryTwo": "GAMES_ACTION",
+  "primarySubcategoryOne": "GAMES_ACTION",
+  "primarySubcategoryTwo": "GAMES_ADVENTURE",
   "copyright": "2026 Studio.grane",
   "age": {}
 }
