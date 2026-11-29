@@ -1,0 +1,19 @@
+{
+  "version": "1.0",
+  "locales": {
+    "en-US": {
+      "description": "A heavy drill falls from the sky. Steer it into the ground, tear through soil, clay, rock and magma – then burst out again, fly through the air and dive back in.\n\nHOW TO PLAY\n• Hold the right side of the screen to turn one way, the left side to turn the other\n• Let go and the drill flies straight\n• Keep your speed: pop out of the ground, fly, and dive again\n• Hit gas pockets to refuel – but watch out for old bombs and nitro!\n\nDIG DEEPER, FLY FURTHER\n• Real cave-ins, boulders, water, lava and caverns\n• Meadows, deserts, tundra and volcanoes\n• Old mine shafts, fossils and hidden treasures\n• Daily run against the ghost of your best run\n\nUPGRADE AND EXPLORE\n• Diamond tip, engine, cooling, hull, wings, lamp, boost rocket and more\n• 14 drill types – Heavy, Light, Bomber, Magnet, Laser and many others\n• Build a rocket part by part and fly to new planets with their own moons\n• The final goal: upgrade your drill enough to dig into the core of the sun\n\nPlays offline. No account needed. Made by the small indie studio Studio.grane.",
+      "keywords": "drill,dig,tunnel,mine,digger,miner,dive,rocket,planet,space,physics,arcade,upgrade,gems,offline",
+      "promotionalText": "Steer a heavy drill from the sky into the ground, chase gems and build a rocket to reach new planets – all the way to the sun.",
+      "subtitle": "Dive, drill and fly to space",
+      "supportUrl": "https://studio.grane.app/contact.html",
+      "marketingUrl": "https://studio.grane.app/",
+      "privacyPolicyUrl": "https://thurbohnek.github.io/Dirtshot/privacy.html"
+    }
+  },
+  "primaryCategory": "GAMES",
+  "primarySubcategoryOne": "GAMES_ARCADE",
+  "primarySubcategoryTwo": "GAMES_ACTION",
+  "copyright": "2026 Studio.grane",
+  "age": {}
+}
