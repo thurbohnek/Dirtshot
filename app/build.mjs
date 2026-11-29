@@ -28,7 +28,7 @@ const link = html.match(/<link rel="stylesheet" href="(https:\/\/fonts\.googleap
 if (link && !process.env.SKIP_FONTS) {
   const UA = 'Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Mobile Safari/537.36';
   const css = await (await fetch(link[1].replace(/&amp;/g, '&'), { headers: { 'User-Agent': UA } })).text();
-  // keep only the latin and latin-ext subsets (the game's text is English; ext covers æøå and other accents)
+  // keep only the latin and latin-ext subsets (the game's text is English; ext covers accented letters)
   const blocks = css.split(/(?=\/\* )/).filter(b => /^\/\* (latin|latin-ext) \*\//.test(b));
   if (!blocks.length) throw new Error('No font blocks found:\n' + css.slice(0, 400));
   let out = '';
