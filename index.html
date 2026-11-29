@@ -5,7 +5,7 @@
 <!--studio-kit:start--><meta name="studio-game" content="dirtshot">
 <meta name="studio-version" content="1.0">
 <meta name="studio-native" content="">
-<meta name="studio-kit" content="1.2.1"><!--studio-kit:end-->
+<meta name="studio-kit" content="1.2.3"><!--studio-kit:end-->
 <meta charset="utf-8">
 <title>Dirtshot</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -375,7 +375,7 @@ canvas.dshow { display: block; width: 100%; cursor: grab; touch-action: none; } 
     <div class="nrow"><button class="nbs" id="bShop2">Workshop</button><button class="nbs" id="bMenu">Menu</button></div>
   </div>
 </div></div>
-<!--studio-kit:start--><script data-studio-kit>window.STUDIO_CONFIG={"id":"dirtshot","name":"Dirtshot","fullName":"Dirtshot: Drill Dive","storagePrefix":"dirtshot.","version":"1.0","background":"#0E1330","intro":true,"modules":["intro","stats"],"ios":{"bundleId":"app.grane.dirtshot"},"android":{"package":"app.grane.dirtshot","orientation":"portrait"},"stats":"feedback-only","supabase":{"url":"https://aagsijugicoyvrjpbwfk.supabase.co","key":"sb_publishable_Kzy-J-6VZMON4a6B-4IOqA_ENuDzXmj"}};
+<!--studio-kit:start--><script data-studio-kit>window.STUDIO_CONFIG={"id":"dirtshot","name":"Dirtshot","fullName":"Dirtshot: Drill Dive","storagePrefix":"dirtshot.","version":"1.0","background":"#0E1330","intro":true,"modules":["intro","stats"],"ios":{"bundleId":"app.grane.dirtshot","deviceFamily":"1","phoneOrientations":["Portrait"]},"android":{"package":"app.grane.dirtshot","orientation":"portrait"},"stats":"feedback-only","supabase":{"url":"https://aagsijugicoyvrjpbwfk.supabase.co","key":"sb_publishable_Kzy-J-6VZMON4a6B-4IOqA_ENuDzXmj"},"app":{"buildCmd":"node app/build.mjs","page":"app/dist/index.html"}};
 /* ===== Studio.grane kit: core =====
    One global, `Studio`, shared by every Studio.grane game. The build (build/studio-build.mjs) puts
    window.STUDIO_CONFIG (from studio.config.json) in front of these files.
@@ -384,7 +384,7 @@ canvas.dshow { display: block; width: 100%; cursor: grab; touch-action: none; } 
   const cfg=window.STUDIO_CONFIG||{};
   const S=window.Studio=window.Studio||{};
   S.cfg=cfg;
-  S.kitVersion='1.2.1';
+  S.kitVersion='1.2.3';
   S.demo=!!window.STUDIO_DEMO;
 
   /* ---- platform ---- */

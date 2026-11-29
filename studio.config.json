@@ -17,7 +17,11 @@
     "out": "index.html"
   },
   "ios": {
-    "bundleId": "app.grane.dirtshot"
+    "bundleId": "app.grane.dirtshot",
+    "deviceFamily": "1",
+    "phoneOrientations": [
+      "Portrait"
+    ]
   },
   "android": {
     "package": "app.grane.dirtshot",
@@ -27,5 +31,9 @@
   "supabase": {
     "url": "https://aagsijugicoyvrjpbwfk.supabase.co",
     "key": "sb_publishable_Kzy-J-6VZMON4a6B-4IOqA_ENuDzXmj"
+  },
+  "app": {
+    "buildCmd": "node app/build.mjs",
+    "page": "app/dist/index.html"
   }
 }
