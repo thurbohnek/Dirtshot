@@ -1,81 +1,171 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
   <defs>
     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#5ec4ff"/><stop offset="1" stop-color="#a9e2ff"/>
-    </linearGradient>
-    <linearGradient id="earth" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#b8743f"/><stop offset=".5" stop-color="#8c5129"/><stop offset="1" stop-color="#5e3218"/>
-    </linearGradient>
-    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#ffc861"/><stop offset=".45" stop-color="#f7951e"/><stop offset="1" stop-color="#c25f10"/>
-    </linearGradient>
-    <linearGradient id="bit" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#f4f7fa"/><stop offset=".5" stop-color="#aab4bf"/><stop offset="1" stop-color="#6c7682"/>
-    </linearGradient>
-    <linearGradient id="tun" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#3a1d0c"/><stop offset="1" stop-color="#241006"/>
+      <stop offset="0" stop-color="#2f9bff"/><stop offset="1" stop-color="#8fdcff"/>
     </linearGradient>
     <radialGradient id="sun" cx=".5" cy=".5" r=".5">
-      <stop offset="0" stop-color="#fff6b8"/><stop offset=".6" stop-color="#ffe066"/><stop offset="1" stop-color="#ffe066" stop-opacity="0"/>
+      <stop offset="0" stop-color="#fffbe0"/><stop offset=".45" stop-color="#ffe45c"/><stop offset=".7" stop-color="#ffd23a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd23a" stop-opacity="0"/>
     </radialGradient>
+    <linearGradient id="grass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8be04a"/><stop offset="1" stop-color="#3fae2c"/>
+    </linearGradient>
+    <linearGradient id="soil" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a8652f"/><stop offset="1" stop-color="#7d431c"/>
+    </linearGradient>
+    <linearGradient id="clay" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e0843a"/><stop offset="1" stop-color="#b9581f"/>
+    </linearGradient>
+    <linearGradient id="stone" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6e6a86"/><stop offset="1" stop-color="#4a4562"/>
+    </linearGradient>
+    <linearGradient id="magma" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff7a1a"/><stop offset=".5" stop-color="#e8361c"/><stop offset="1" stop-color="#9c1414"/>
+    </linearGradient>
+    <linearGradient id="tun" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1f0f06"/><stop offset="1" stop-color="#3b1d0c"/>
+    </linearGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe08a"/><stop offset=".3" stop-color="#ffaa22"/><stop offset=".75" stop-color="#e86a0c"/><stop offset="1" stop-color="#a8420a"/>
+    </linearGradient>
+    <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#d3dde6"/><stop offset=".75" stop-color="#8a98a8"/><stop offset="1" stop-color="#55606e"/>
+    </linearGradient>
+    <linearGradient id="fin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff5a7a"/><stop offset="1" stop-color="#b3204a"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#fff6a8"/><stop offset=".35" stop-color="#ffc23a" stop-opacity=".85"/><stop offset="1" stop-color="#ff7a1a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="gemglow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#b8ffff" stop-opacity=".9"/><stop offset="1" stop-color="#40e8ff" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="ground"><path d="M0 300 C 220 270 380 320 560 300 S 900 270 1024 290 V1024 H0Z"/></clipPath>
+    <clipPath id="cone"><path d="M0 -104 L 300 0 L 0 104 Z"/></clipPath>
   </defs>
-  <!-- sky -->
+
+  <!-- SKY -->
   <rect width="1024" height="1024" fill="url(#sky)"/>
-  <circle cx="820" cy="190" r="150" fill="url(#sun)"/>
-  <g fill="#fff" opacity=".92">
-    <ellipse cx="180" cy="170" rx="120" ry="44"/><ellipse cx="250" cy="140" rx="80" ry="50"/><ellipse cx="120" cy="150" rx="60" ry="36"/>
+  <circle cx="860" cy="130" r="190" fill="url(#sun)"/>
+  <g fill="#ffffff">
+    <path d="M520 150 a46 46 0 0 1 82 -26 a56 56 0 0 1 104 24 a38 38 0 0 1 4 76 h-184 a38 38 0 0 1 -6 -74z" opacity=".95"/>
   </g>
-  <!-- earth with strata -->
-  <path d="M0 470 Q 260 430 512 470 T 1024 455 V1024 H0Z" fill="url(#earth)"/>
-  <path d="M0 640 Q 300 600 560 650 T 1024 620" stroke="#6d3b1c" stroke-width="22" fill="none" opacity=".55"/>
-  <path d="M0 830 Q 280 790 600 845 T 1024 815" stroke="#4a260f" stroke-width="26" fill="none" opacity=".6"/>
-  <g fill="#7a7068" opacity=".85">
-    <ellipse cx="140" cy="740" rx="46" ry="30"/><ellipse cx="880" cy="930" rx="60" ry="34"/><ellipse cx="930" cy="560" rx="30" ry="20"/>
+  <!-- speed streaks in the sky along the dive -->
+  <g stroke="#ffffff" stroke-linecap="round" opacity=".9">
+    <path d="M70 30 L 230 208" stroke-width="16"/>
+    <path d="M190 -10 L 330 146" stroke-width="12"/>
+    <path d="M10 140 L 120 262" stroke-width="10"/>
   </g>
-  <!-- gem -->
-  <path d="M170 910 l34 -34 l34 34 l-34 44z" fill="#5ff0ff" stroke="#1d8fb0" stroke-width="6"/>
-  <!-- grass -->
-  <path d="M0 470 Q 260 430 512 470 T 1024 455 V 500 Q 760 485 512 512 T 0 510Z" fill="#5fbf3a"/>
-  <path d="M0 470 Q 260 430 512 470 T 1024 455" stroke="#3e9a25" stroke-width="10" fill="none"/>
-  <!-- tunnel behind the drill (drill dives down-right) -->
-  <clipPath id="ground"><path d="M0 470 Q 260 430 512 470 T 1024 455 V1024 H0Z"/></clipPath>
+
+  <!-- EARTH STRATA -->
+  <path d="M0 300 C 220 270 380 320 560 300 S 900 270 1024 290 V1024 H0Z" fill="url(#soil)"/>
+  <path d="M0 520 C 200 490 420 550 640 515 S 920 490 1024 510 V1024 H0Z" fill="url(#clay)"/>
+  <path d="M0 520 C 200 490 420 550 640 515 S 920 490 1024 510" fill="none" stroke="#5c2e10" stroke-width="10" opacity=".55"/>
+  <path d="M0 700 C 180 670 420 730 660 690 S 920 670 1024 690 V1024 H0Z" fill="url(#stone)"/>
+  <path d="M0 700 C 180 670 420 730 660 690 S 920 670 1024 690" fill="none" stroke="#3a2010" stroke-width="10" opacity=".55"/>
+  <path d="M0 880 C 160 850 360 905 560 870 S 880 850 1024 875 V1024 H0Z" fill="url(#magma)"/>
+  <path d="M0 880 C 160 850 360 905 560 870 S 880 850 1024 875" fill="none" stroke="#ffd34a" stroke-width="12"/>
+  <!-- strata details -->
+  <g fill="#6a3716" opacity=".7">
+    <ellipse cx="80" cy="420" rx="26" ry="14"/><ellipse cx="600" cy="440" rx="20" ry="11"/><ellipse cx="960" cy="400" rx="22" ry="12"/>
+  </g>
+  <g fill="#f4a660" opacity=".7">
+    <ellipse cx="90" cy="610" rx="34" ry="10"/><ellipse cx="420" cy="640" rx="22" ry="7"/>
+  </g>
+  <g fill="#8a86a6" stroke="#35304a" stroke-width="6">
+    <path d="M58 790 C 56 752 100 738 136 748 C 168 758 172 800 146 816 C 116 832 62 826 58 790Z"/>
+    <path d="M330 806 C 330 780 362 772 388 780 C 408 788 410 816 390 826 C 366 836 332 830 330 806Z"/>
+  </g>
+  <g fill="#ffd34a">
+    <circle cx="120" cy="950" r="18"/><circle cx="300" cy="980" r="12"/><circle cx="470" cy="935" r="14"/>
+  </g>
+  <g fill="#ffeaa0"><circle cx="114" cy="944" r="6"/><circle cx="466" cy="930" r="5"/></g>
+
+  <!-- GRASS lip -->
+  <path d="M0 300 C 220 270 380 320 560 300 S 900 270 1024 290 V 334 C 900 314 740 344 560 340 S 220 312 0 340Z" fill="url(#grass)"/>
+  <path d="M0 300 C 220 270 380 320 560 300 S 900 270 1024 290" fill="none" stroke="#c6ff7a" stroke-width="8"/>
+
+  <!-- TUNNEL (behind drill, entering at the surface) -->
   <g clip-path="url(#ground)">
-    <path d="M330 390 L700 720 L600 830 L230 500Z" fill="#c98a52"/>
-    <path d="M335 405 L690 722 L605 815 L245 498Z" fill="url(#tun)"/>
+    <g transform="translate(679 701) rotate(48) scale(1.05)">
+      <path d="M-1000 -118 L -300 -118 L -300 118 L -1000 118Z" fill="#2a1408"/>
+      <path d="M-1000 -104 L -300 -104 L -300 104 L -1000 104Z" fill="url(#tun)"/>
+            <!-- tunnel rim -->
+      <path d="M-1000 -118 L -300 -118" stroke="#f1b26e" stroke-width="10"/>
+      <path d="M-1000 118 L -300 118" stroke="#f1b26e" stroke-width="10" opacity=".6"/>
+    </g>
   </g>
-  <path d="M0 470 Q 260 430 512 470 T 1024 455 V 492 Q 760 478 512 500 T 0 500Z" fill="#5fbf3a" opacity="0"/>
-  <!-- dirt burst at the entry -->
-  <g fill="#c98546" stroke="#6d3b1c" stroke-width="5">
-    <path d="M250 430 l30 -28 l26 22 l-18 30z"/><path d="M330 400 l22 -30 l28 18 l-20 26z"/>
-    <path d="M200 470 l-34 -14 l8 -30 l34 10z"/><path d="M390 440 l30 -10 l10 26 l-30 12z"/>
-    <circle cx="300" cy="360" r="14"/><circle cx="420" cy="390" r="11"/><circle cx="180" cy="410" r="10"/>
+
+  <!-- crater lips -->
+  <g stroke="#3a1c0a" stroke-width="9" stroke-linejoin="round">
+    <path d="M96 318 C 100 270 150 250 196 268 C 214 276 222 296 214 318 Z" fill="#b06a32"/>
+    <path d="M118 286 C 140 268 170 266 190 276" fill="none" stroke="#e0a060" stroke-width="8" stroke-linecap="round"/>
+    <path d="M470 312 C 470 262 530 246 580 268 C 610 282 618 304 612 318 Z" fill="#b06a32"/>
+    <path d="M492 280 C 516 262 548 260 572 270" fill="none" stroke="#e0a060" stroke-width="8" stroke-linecap="round"/>
   </g>
-  <!-- the drill, rotated to dive -->
-  <g transform="translate(660 780) rotate(42) scale(.8)">
+  <!-- DIRT BURST at entry -->
+  <g transform="translate(40 -20)" stroke="#3a1c0a" stroke-width="7" stroke-linejoin="round">
+    <path d="M110 300 l40 -46 l44 26 l-22 48z" fill="#c07a3c"/>
+    <path d="M240 250 l30 -44 l46 20 l-26 44z" fill="#a8652f"/>
+    <path d="M70 230 l26 -30 l32 20 l-18 32z" fill="#e0843a"/>
+    <path d="M300 300 l40 -14 l14 36 l-40 14z" fill="#c07a3c"/>
+    <path d="M180 190 l22 -24 l28 18 l-16 26z" fill="#a8652f"/>
+    <circle cx="220" cy="150" r="13" fill="#e0843a"/>
+    <circle cx="340" cy="230" r="11" fill="#c07a3c"/>
+    <path d="M150 320 l-10 -34 l26 -4z" fill="#8be04a"/>
+    <path d="M260 316 l6 -36 l22 10z" fill="#8be04a"/>
+  </g>
+
+  <!-- GEM -->
+  <circle cx="860" cy="600" r="120" fill="url(#gemglow)"/>
+  <g transform="translate(860 600) rotate(-12)" stroke="#0b4f74" stroke-width="8" stroke-linejoin="round">
+    <path d="M-62 -24 L -34 -60 L 34 -60 L 62 -24 L 0 66 Z" fill="#2fd7ff"/>
+    <path d="M-62 -24 L 62 -24 L 0 66 Z" fill="#14a6e6" stroke="none"/>
+    <path d="M-34 -60 L -18 -24 L 18 -24 L 34 -60 Z" fill="#a8f6ff" stroke="none"/>
+    <path d="M-18 -24 L 0 66 L 18 -24 Z" fill="#5fe6ff" stroke="none"/>
+    <path d="M-62 -24 L -34 -60 L 34 -60 L 62 -24 L 0 66 Z" fill="none"/>
+    <path d="M-62 -24 L 62 -24" fill="none" stroke-width="5"/>
+  </g>
+  <path d="M818 528 l8 -26 l8 26 l26 8 l-26 8 l-8 26 l-8 -26 l-26 -8z" fill="#ffffff"/>
+
+  <!-- TIP GLOW + SPARKS -->
+  <circle cx="890" cy="935" r="160" fill="url(#glow)"/>
+
+  <!-- DRILL -->
+  <g transform="translate(679 701) rotate(48) scale(1.05)" stroke-linejoin="round">
     <!-- fins -->
-    <path d="M-330 -95 L-250 -95 L-215 -70 L-330 -70Z" fill="#3b3f46"/>
-    <path d="M-330 95 L-250 95 L-215 70 L-330 70Z" fill="#3b3f46"/>
-    <!-- exhaust cap -->
-    <rect x="-360" y="-72" width="60" height="144" rx="16" fill="#2d3036"/>
+    <path d="M-330 -100 L -380 -170 L -300 -170 L -230 -96 Z" fill="url(#fin)" stroke="#2b1608" stroke-width="12"/>
+    <path d="M-330 100 L -380 170 L -300 170 L -230 96 Z" fill="url(#fin)" stroke="#2b1608" stroke-width="12"/>
+    <!-- rear nozzle -->
+    <path d="M-345 -64 L -310 -80 L -310 80 L -345 64 Z" fill="#454b56" stroke="#2b1608" stroke-width="12"/>
     <!-- body -->
-    <rect x="-310" y="-88" width="300" height="176" rx="30" fill="url(#body)" stroke="#5b2c08" stroke-width="10"/>
-    <g fill="#2b2b30">
-      <rect x="-250" y="-88" width="30" height="176"/><rect x="-185" y="-88" width="30" height="176"/><rect x="-120" y="-88" width="30" height="176"/>
+    <rect x="-320" y="-104" width="300" height="208" rx="42" fill="url(#body)" stroke="#2b1608" stroke-width="12"/>
+    <g fill="#2f2a35">
+      <rect x="-262" y="-98" width="26" height="196"/><rect x="-176" y="-98" width="26" height="196"/>
     </g>
-    <g fill="#fff"><circle cx="-235" cy="-60" r="6"/><circle cx="-235" cy="60" r="6"/><circle cx="-170" cy="-60" r="6"/><circle cx="-170" cy="60" r="6"/><circle cx="-105" cy="-60" r="6"/><circle cx="-105" cy="60" r="6"/></g>
-    <path d="M-290 -70 Q -160 -96 -40 -70" stroke="#fff" stroke-opacity=".45" stroke-width="12" fill="none" stroke-linecap="round"/>
+    <!-- window / porthole -->
+    <circle cx="-100" cy="-8" r="38" fill="#3fd3ff" stroke="#2b1608" stroke-width="10"/>
+    <path d="M-120 -22 a26 26 0 0 1 26 -16" stroke="#ffffff" stroke-width="9" fill="none" stroke-linecap="round"/>
+    <path d="M-296 -74 Q -170 -96 -50 -74" stroke="#fff6d0" stroke-opacity=".85" stroke-width="14" fill="none" stroke-linecap="round"/>
     <!-- collar -->
-    <rect x="-30" y="-100" width="40" height="200" rx="10" fill="#8a95a1" stroke="#3a4049" stroke-width="8"/>
-    <!-- conical bit with spiral teeth -->
-    <path d="M10 -95 L 260 0 L 10 95 Z" fill="url(#bit)" stroke="#3a4049" stroke-width="8" stroke-linejoin="round"/>
-    <g stroke="#4b5560" stroke-width="10" stroke-linecap="round">
-      <path d="M40 -80 L 70 70"/><path d="M95 -60 L 120 52"/><path d="M150 -40 L 170 33"/><path d="M200 -20 L 212 15"/>
+    <rect x="-32" y="-118" width="44" height="236" rx="14" fill="url(#steel)" stroke="#2b1608" stroke-width="12"/>
+    <!-- cone -->
+    <path d="M0 -104 L 300 0 L 0 104 Z" fill="url(#steel)"/>
+    <g clip-path="url(#cone)" fill="#5d6a7a">
+      <path d="M20 -110 L 70 -110 L 20 110 L -30 110Z"/>
+      <path d="M100 -110 L 145 -110 L 95 110 L 50 110Z"/>
+      <path d="M180 -110 L 220 -110 L 170 110 L 130 110Z"/>
+      <path d="M255 -110 L 290 -110 L 240 110 L 205 110Z"/>
     </g>
-    <g fill="#e9eef3" stroke="#3a4049" stroke-width="5" stroke-linejoin="round">
-      <path d="M40 -84 l14 -26 l10 30z"/><path d="M95 -64 l14 -24 l8 28z"/><path d="M150 -44 l12 -20 l8 24z"/>
-      <path d="M70 74 l14 26 l10 -30z"/><path d="M120 56 l14 22 l8 -26z"/>
-    </g>
-    <!-- sparks at the tip -->
-    <g fill="#fff3a0"><circle cx="285" cy="-10" r="9"/><circle cx="300" cy="18" r="6"/><circle cx="278" cy="30" r="5"/></g>
+    <path d="M10 -70 L 250 -14" stroke="#ffffff" stroke-width="10" stroke-linecap="round" opacity=".8"/>
+    <path d="M0 -104 L 300 0 L 0 104 Z" fill="none" stroke="#2b1608" stroke-width="12"/>
+    <!-- motion lines behind -->
   </g>
+  <!-- sparks -->
+  <g fill="#fff7b0" stroke="#ff9a1a" stroke-width="4">
+    <path d="M940 840 l60 -40 l-44 56z"/>
+    <path d="M960 900 l64 -6 l-62 22z"/>
+    <path d="M900 960 l40 48 l-56 -36z"/>
+    <path d="M800 960 l-30 50 l14 -60z"/>
+  </g>
+  <g fill="#fffbe0"><circle cx="985" cy="955" r="8"/><circle cx="1000" cy="860" r="6"/><circle cx="760" cy="990" r="7"/></g>
 </svg>
