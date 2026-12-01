@@ -5,7 +5,7 @@
 <!--studio-kit:start--><meta name="studio-game" content="dirtshot">
 <meta name="studio-version" content="1.0">
 <meta name="studio-native" content="">
-<meta name="studio-kit" content="1.2.3"><!--studio-kit:end-->
+<meta name="studio-kit" content="1.2.7"><!--studio-kit:end-->
 <meta charset="utf-8">
 <title>Dirtshot</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -375,7 +375,7 @@ canvas.dshow { display: block; width: 100%; cursor: grab; touch-action: none; } 
     <div class="nrow"><button class="nbs" id="bShop2">Workshop</button><button class="nbs" id="bMenu">Menu</button></div>
   </div>
 </div></div>
-<!--studio-kit:start--><script data-studio-kit>window.STUDIO_CONFIG={"id":"dirtshot","name":"Dirtshot","fullName":"Dirtshot: Drill Dive","storagePrefix":"dirtshot.","version":"1.0","background":"#0E1330","intro":true,"modules":["intro","stats"],"ios":{"bundleId":"app.grane.dirtshot","deviceFamily":"1","phoneOrientations":["Portrait"]},"android":{"package":"app.grane.dirtshot","orientation":"portrait"},"stats":"feedback-only","supabase":{"url":"https://aagsijugicoyvrjpbwfk.supabase.co","key":"sb_publishable_Kzy-J-6VZMON4a6B-4IOqA_ENuDzXmj"},"app":{"buildCmd":"node app/build.mjs","page":"app/dist/index.html"}};
+<!--studio-kit:start--><script data-studio-kit>window.STUDIO_CONFIG={"id":"dirtshot","name":"Dirtshot","fullName":"Dirtshot: Drill Dive","storagePrefix":"dirtshot.","version":"1.0","background":"#0E1330","intro":true,"modules":["intro","stats"],"ios":{"bundleId":"app.grane.dirtshot","deviceFamily":"1","phoneOrientations":["Portrait"]},"android":{"package":"app.grane.dirtshot","orientation":"portrait"},"stats":"feedback-only","supabase":{"url":"https://aagsijugicoyvrjpbwfk.supabase.co","key":"sb_publishable_Kzy-J-6VZMON4a6B-4IOqA_ENuDzXmj"},"app":{"buildCmd":"node app/build.mjs","page":"app/dist/index.html"},"iconBackground":"#7F6D7A"};
 /* ===== Studio.grane kit: core =====
    One global, `Studio`, shared by every Studio.grane game. The build (build/studio-build.mjs) puts
    window.STUDIO_CONFIG (from studio.config.json) in front of these files.
@@ -1011,7 +1011,8 @@ function drawPower(x) { const tw = D && D.tower; if (!tw) return; const bx = VW 
 // ===== asteroids & satellites circling the planet (positions follow from the run clock)
 let ORB = [];
 function mkOrbits() { const o = []; let sd = 4242; const R = () => (sd = (sd * 16807) % 2147483647) / 2147483647; for (let i = 0; i < 40; i++) { const r = RPL + 2600 + R() * 26000, sat = R() < 0.25; o.push({ r, th0: R() * TAU, w: Math.sqrt(G * RPL * RPL / (r * r * r)) * (R() < 0.8 ? 1 : -1), sat, sz: sat ? 46 : 34 + R() * 70, spin: (R() - 0.5) * 1.2, ph: R() * 6, dead: -1, seed: i }); } return o; }
-function orbPos(o) { const th = o.th0 + o.w * (D ? D.runT : 0), u0 = th * RPL; return [u0 + Math.round((cam.x - u0) / CPL) * CPL, RPL - o.r]; }
+let ORBT = 0; /* orbit clock: keeps running after the drill is destroyed, so asteroids and satellites do not freeze in the sky */
+function orbPos(o) { const th = o.th0 + o.w * ORBT, u0 = th * RPL; return [u0 + Math.round((cam.x - u0) / CPL) * CPL, RPL - o.r]; }
 function stepOrbits() { if (!D.air || isMoon(D.x) || D.y > -1500) return; const k = kAt(D.x, D.y), sp = Math.hypot(D.vx, D.vy);
   for (const o of ORB) { if (o.dead > D.runT) continue; let [u, y] = orbPos(o); u += Math.round((D.x - u) / CPL) * CPL; if (Math.hypot((u - D.x) * k, y - D.y) > o.sz + 26) continue;
     o.dead = D.runT + 60; const va = Math.atan2(D.vy, D.vx), side = Math.abs(Math.sin(angDiff(D.ang, va))) > 0.6;
@@ -2611,7 +2612,7 @@ function drawExhaust(x) { if (!D || D.dead || D.tower) return; if (FAST) setAff(
   x.restore(); drawExhaust.pts = pts; }
 function xDraw(x, left, right, t, s) { exposeSweep(left, right); drawExhaust(x); drawCrystalCaves(x, left, right); drawDams(x, left, right); drawVolcanoes(x); drawTraffic(x); drawAir(x); drawAvalanche(x); if (FAST) setAff(x, cam.x, cam.y); }
 
-const VER = 'v300';
+const VER = 'v301';
 /* ================= ANONYMOUS PLAY STATS (Supabase) =================
    A random player id (no name, no account) and short events: session start, a heartbeat each minute (play time, fps),
    one row per run, upgrades bought, progress snapshots, tutorial and errors. Sent in small batches; off in automated
@@ -3208,7 +3209,7 @@ function frameInner(now) { const rawFt = now - last, rd = Math.min(0.05, rawFt /
       else { if (ftE < 36 && workE < 13) { goodT += 1.2; if (goodT > 5) { fps30 = false; goodT = 0; } } else goodT = Math.max(0, goodT - 1.2); } } } budget = Math.max(0, budget - 2);
   { let t = 0; for (const v of touches.values()) t += v; if (keys.ArrowRight || keys.KeyD || keys.ArrowDown || keys.Space) t += 1; if (keys.ArrowLeft || keys.KeyA || keys.ArrowUp) t -= 1; let l = false, r = false; for (const v of touches.values()) { if (v < 0) l = true; else r = true; } if (SLIDE()) { t -= [...touches.values()].reduce((a, v) => a + v, 0); if (STICK()) { steerV = 0; if (slL && stM > 0.3 && D && !D.tower && GV) { const L = 30, a = W2S(D.x, D.y), b = W2S(D.x + Math.cos(D.ang) * L / kAt(D.x, D.y), D.y + Math.sin(D.ang) * L), sa = Math.atan2(b[1] - a[1], b[0] - a[0]) + ctlOff, d = norm(stA - sa); steerV = Math.abs(d) < 0.04 ? 0 : clamp(d * 2.2, -1, 1); } } t += steerV; l = r = false; } brakeOn = !window.__forceTurn && ((l && r) || !!(keys.KeyS || keys.ShiftLeft || keys.ShiftRight)); if (brakeOn) t = 0; if (!window.__forceTurn) turn = clamp(t, -1, 1); hold = turn !== 0 || brakeOn; boostOn = !!(bstHeld || keys.KeyW); }
   HYP.cd = Math.max(0, HYP.cd - rd); if (HYP.pre) { HYP.pt += rd; if (HYP.pt > 2.5 || !D || !D.air) { HYP.pre = 0; HYP.cd = 6; HYP.t = D && !D.air ? HYP.d : 0; } } if (HYP.t > 0) { if (!HYP.pre) HYP.t -= rd; const k = HYP.t / HYP.d; TS = HYP.pre ? 0.06 : k > 0.3 ? 0.025 : 0.025 + (1 - k / 0.3) * 0.6; } else HYP.pre = 0; if (run && !paused) hyperLook(); else if (slowT > 0) { slowT -= rd; TS = 0.33; } else TS = Math.min(1, TS + rd * 2.5);
-  if (D && D.dead && endPending) deadT += rd;
+  if (D && D.dead && endPending) deadT += rd; if (!paused) ORBT += rd * TS;
   if (D) { if (!paused && (run || ev.length || (endPending && deadT < 8))) { { const sp = D.air ? Math.hypot(D.vx || 0, D.vy || 0) : D.s || 0, ns = LOWQ() && !RPY ? (sp > 3000 ? 1 / 90 : 1 / 60) : 1 / 120; if (ns !== STEP) { acc *= ns / STEP; STEP = ns; } } const sdt = rd * TS; if (TS < 0.999 && sdt < STEP) { /* slow motion: move a little every frame instead of a whole step every few frames, so the drill and its tunnel glide instead of jumping */ acc = 0; if (sdt > 1e-6) { D.px = D.x; D.py = D.y; D.pa = D.ang; step(sdt); } } else { acc += sdt; let n = 0; while (acc >= STEP && n < 12) { D.px = D.x; D.py = D.y; D.pa = D.ang; step(STEP); acc -= STEP; n++; } if (n === 12) acc = 0; } } if (RPY) replayTick(rd); try { FLC++; flWork(6000); } catch (e) { FLE = e.message; } try { if (ICQ.size) icWork(); } catch (e) {} try { if (ISS || ISH < ISQ.length) islandWork(LOWQ() ? 2 : 3); } catch (e) { ISH = ISQ.length; } PF.t('sim'); if (!paused) updateFX(rd * TS); if (run && !paused && (misT += rd) > 0.25) { misT = 0; checkMissions(); } PF.t('fx'); }
   try { if (AC) sound(); } catch (e) { muteDrill(); } /* sound runs on its own so a drawing error can never leave the drill noise stuck on */
   try { musicTick(); menuMusicTick(); runTileJobs(run ? 3 : 8); PF.t('jobs'); renderI(); PF.t('overlay'); hud(); PF.t('hud'); } catch (e) { errN++; lastErr = errTxt(e); try { AN.error(lastErr); } catch (e2) {} if (errN < 5) console.error(e); try { evictTiles(cam.x, cam.y, true); } catch (e2) {} } }
