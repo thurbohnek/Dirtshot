@@ -3,7 +3,7 @@
 <html lang="en">
 <head>
 <!--studio-kit:start--><meta name="studio-game" content="dirtshot">
-<meta name="studio-version" content="1.0">
+<meta name="studio-version" content="1.0.1">
 <meta name="studio-native" content="">
 <meta name="studio-kit" content="1.2.8"><!--studio-kit:end-->
 <meta charset="utf-8">
@@ -270,6 +270,14 @@ canvas.dshow { display: block; width: 100%; cursor: grab; touch-action: none; } 
 .nm { font: 800 13px var(--f-b); color: #5e4a3c; }
 .nlist .up button { min-width: 84px; min-height: 44px; font: 400 17px var(--f-d); } .nlist .up button:disabled { background: #e8ded2; color: #5a4e42; box-shadow: 0 4px 0 #cbbcab; }
 .bpcap .bpyd { font: 900 12px var(--f-b); letter-spacing: .12em; text-transform: uppercase; color: #9fc4ee; } .bpcap b.bpdn { font: 400 18px/1.15 var(--f-d); color: #ffd25a; letter-spacing: 0; } .bpcap span.bpst { font: 800 13px var(--f-b); color: #9fc4ee; }
+/* how to play guide + controls picker (4.12) */
+.gdots { display: flex; gap: 6px; justify-content: center; margin: 0 0 2px; } .gdots i { width: 8px; height: 8px; border-radius: 50%; background: #d9c4ae; } .gdots i.on { background: #ff8a1e; width: 22px; border-radius: 5px; }
+.gpage { background: #fff; color: var(--ink); border-radius: 18px; padding: 14px 16px; box-shadow: 0 4px 0 rgba(80,40,20,.2); font: 600 14px/1.45 var(--f-b); text-align: left; min-height: 300px; }
+.gpage h3 { margin: 0 0 6px; font: 900 22px var(--f-h, var(--f-b)); color: #c8541c; } .gpage b { color: #c8541c; } .gpage .gbig { font-size: 40px; text-align: center; margin: 4px 0 6px; }
+.gpage ol { margin: 6px 0 0 18px; padding: 0; } .gpage li { margin: 0 0 6px; } .gpage .gsm { font-size: 12.5px; color: #7a5a40; }
+.ctlc { display: flex; gap: 12px; align-items: center; width: 100%; box-sizing: border-box; text-align: left; border: 3px solid transparent; background: #fff; border-radius: 16px; padding: 10px 12px; margin: 0 0 10px; box-shadow: 0 3px 0 rgba(80,40,20,.18); color: var(--ink); font: 600 13px/1.35 var(--f-b); }
+.ctlc.on { border-color: #ff8a1e; background: #fff6e8; } .ctlc b { display: block; font: 900 16px var(--f-b); color: #2e1e14; margin-bottom: 2px; } .ctlc svg { flex: none; }
+.ctlc .ctick { margin-left: auto; font: 900 18px var(--f-b); color: #ff8a1e; }
 </style>
 </head>
 <body>
@@ -307,9 +315,15 @@ canvas.dshow { display: block; width: 100%; cursor: grab; touch-action: none; } 
 </div></div>
 <div class="ov nv" id="ovHow" hidden><div class="nscr">
   <div class="ntop"><button class="nback" id="bHowOk" aria-label="Back">‹</button><div class="nttl">How to play</div></div>
-  <div class="nsheet nfill"><button class="btn" id="bTut" style="margin:0 0 14px">PLAY THE TUTORIAL</button><div class="how">
-    <b>Left thumb</b> is a joystick: point it where you want the drill to go – let go and it keeps its heading. <b>Right thumb</b> sets the speed from 0 to 100 % of the drill's normal top speed. Speed you build with perfect dives and combos goes on top at 100 %.<br>Pinch with two fingers (or use + / −) to zoom; <b>AUTO</b> gives the camera back.<br>The drill only bites when there's earth ahead – in <b>caverns</b> it falls like a rock. Soft ground <b>caves in</b> behind you.<br>Land nose-first along the slope for a <b>perfect dive</b>. Buy <b>wings</b> to steer your flight.<br>Everything you find only counts once you bring it up to the surface – things from moons and comets must come home to the planet.<br>The earth eats your speed – pop out and fly to get it back. <b>Old bombs</b> blow you sky-high, a hot drill ignites <b>gas</b>, <b>water</b> cools you.<br>Spend gems in the <b>Workshop</b>, build the <b>Rocket</b> to reach new worlds. The <b>Daily run</b> is the same ground for everyone today.
-  </div></div>
+  <div class="nsheet nfill"><div class="gdots" id="gDots"></div><div class="gpage" id="gPage"></div>
+    <div class="nrow"><button class="nbs" id="gPrev">Back</button><button class="btn" id="gNext" style="margin:0">NEXT</button></div>
+    <button class="nlink" id="bTut">Play the tutorial run</button>
+    <div hidden class="how"></div>
+  </div>
+</div></div>
+<div class="ov nv" id="ovCtl" hidden><div class="nscr">
+  <div class="ntop"><button class="nback" id="bCtlOk" aria-label="Back">‹</button><div class="nttl">Controls</div></div>
+  <div class="nsheet nfill"><div class="ncs">Pick how you steer the drill. You can change it any time in Settings.</div><div id="ctlList"></div></div>
 </div></div>
 <div class="ov nv" id="ovShop" hidden><div class="nscr">
   <div class="ntop"><button class="nback" id="bShopOk" aria-label="Back">‹</button><div class="nttl">Workshop</div><span class="nchip"><span class="g">◆</span><b id="shopBank">0</b></span></div>
@@ -356,9 +370,9 @@ canvas.dshow { display: block; width: 100%; cursor: grab; touch-action: none; } 
     <div id="pRocket"></div>
     <div class="nh">Settings</div>
     <div class="ncard nsets" id="setsMain"><button class="tog" id="tCtl">Controls <span></span></button><button class="tog" id="tSnd">Sound <span></span></button><button class="tog" id="tVib">Vibration <span></span></button>
-<button class="tog" id="tStats">Share anonymous play stats <span></span></button><button class="tog" id="tFeedback">Send feedback <span>›</span></button><button class="tog nmore" id="secAdv">More settings <span>Graphics, shake, cave-ins ›</span></button></div>
+<button class="tog" id="tStats">Share play stats <span></span></button><button class="tog" id="tFeedback">Send feedback <span>›</span></button><button class="tog" id="tShk">Screen shake <span></span></button><button class="tog" id="tQ">Graphics <span></span></button></div>
     <div class="ncard nsets" id="setsAdv" hidden>
-      <button class="tog" id="tShk">Screen shake <span></span></button><button class="tog" id="tQ">Graphics <span></span></button><button class="tog" id="tCave">Cave-ins <span></span></button><button class="tog" id="tPock">Gas &amp; water pockets <span></span></button>
+      <button class="tog" hidden id="tCave">Cave-ins <span></span></button><button class="tog" hidden id="tPock">Gas &amp; water pockets <span></span></button>
       <button class="tog" data-dev id="tFps">Show FPS <span></span></button><button class="tog" data-dev id="tRend">Graphics engine <span></span></button><button class="tog" data-dev id="tTcpu">Tile painting <span></span></button><button class="tog" data-dev id="tPf">Performance meter <span></span></button><button class="tog" data-dev id="tRep">Copy performance report <span></span></button><button class="tog" data-dev id="tBench">Run benchmark (55 s) <span></span></button><button class="tog" id="tWReset" style="color:#c8322a">Reset this planet's ground <span></span></button><button class="tog" id="tReset" style="color:#c8322a">Reset all progress <span></span></button>
     </div>
     <button class="nbs nwide" data-dev id="tTest">Test mode <small>unlock everything ›</small></button>
@@ -378,7 +392,7 @@ canvas.dshow { display: block; width: 100%; cursor: grab; touch-action: none; } 
     <div class="nrow"><button class="nbs" id="bShop2">Workshop</button><button class="nbs" id="bMenu">Menu</button></div>
   </div>
 </div></div>
-<!--studio-kit:start--><script data-studio-kit>window.STUDIO_CONFIG={"id":"dirtshot","name":"Dirtshot","fullName":"Dirtshot: Drill Dive","storagePrefix":"dirtshot.","version":"1.0","background":"#0E1330","intro":true,"modules":["intro","stats"],"ios":{"bundleId":"app.grane.dirtshot","deviceFamily":"1","phoneOrientations":["Portrait"]},"android":{"package":"app.grane.dirtshot","orientation":"portrait"},"stats":"feedback-only","supabase":{"url":"https://aagsijugicoyvrjpbwfk.supabase.co","key":"sb_publishable_Kzy-J-6VZMON4a6B-4IOqA_ENuDzXmj"},"app":{"buildCmd":"node app/build.mjs","page":"app/dist/index.html"},"iconBackground":"#7F6D7A"};
+<!--studio-kit:start--><script data-studio-kit>window.STUDIO_CONFIG={"id":"dirtshot","name":"Dirtshot","fullName":"Dirtshot: Drill Dive","storagePrefix":"dirtshot.","version":"1.0.1","background":"#0E1330","intro":true,"modules":["intro","stats"],"ios":{"bundleId":"app.grane.dirtshot","deviceFamily":"1","phoneOrientations":["Portrait"]},"android":{"package":"app.grane.dirtshot","orientation":"portrait"},"stats":"feedback-only","supabase":{"url":"https://aagsijugicoyvrjpbwfk.supabase.co","key":"sb_publishable_Kzy-J-6VZMON4a6B-4IOqA_ENuDzXmj"},"app":{"buildCmd":"node app/build.mjs","page":"app/dist/index.html"},"iconBackground":"#7F6D7A","admob":{"test":false,"iosAppId":"ca-app-pub-8561246068204270~2211370874","androidAppId":"ca-app-pub-8561246068204270~7080554176","rewardedIos":"ca-app-pub-8561246068204270/7957862433","rewardedAndroid":"ca-app-pub-8561246068204270/4179058669","interstitialIos":"","interstitialAndroid":""}};
 /* ===== Studio.grane kit: core =====
    One global, `Studio`, shared by every Studio.grane game. The build (build/studio-build.mjs) puts
    window.STUDIO_CONFIG (from studio.config.json) in front of these files.
@@ -2616,7 +2630,7 @@ function drawExhaust(x) { if (!D || D.dead || D.tower) return; if (FAST) setAff(
   x.restore(); drawExhaust.pts = pts; }
 function xDraw(x, left, right, t, s) { exposeSweep(left, right); drawExhaust(x); drawCrystalCaves(x, left, right); drawDams(x, left, right); drawVolcanoes(x); drawTraffic(x); drawAir(x); drawAvalanche(x); if (FAST) setAff(x, cam.x, cam.y); }
 
-const VER = 'v307';
+const VER = 'v308';
 /* ================= ANONYMOUS PLAY STATS (Supabase) =================
    A random player id (no name, no account) and short events: session start, a heartbeat each minute (play time, fps),
    one row per run, upgrades bought, progress snapshots, tutorial and errors. Sent in small batches; off in automated
@@ -3440,14 +3454,14 @@ function renderGoal() { $('goalBank').textContent = fmtG(SV.bank); const mk = MK
   $('gPlanet').innerHTML = `Planet <b>${PL().n}</b> – ${PL().d}${(SV.pmax || 0) > 0 ? `<div class="planets" style="margin-top:6px">${PLANETS.slice(0, (SV.pmax || 0) + 1).map((q, i) => `<button data-pl="${i}" class="${i === (SV.planet || 0) ? 'on' : ''}">${q.n}</button>`).join('')}</div>` : ''}`;
   const P = PL(), last = (SV.planet || 0) === PLANETS.length - 1; $('gRocket').innerHTML = canFly() ? rocketSVG() : `<div class="nfinal"><canvas id="gPlCv" width="960" height="960"></canvas><div class="nct">${last ? (SV.won ? 'You reached the heart of the Sun!' : 'Final goal: the core of the Sun') : P.n}</div><div class="ncs">${last ? (SV.won ? `Done ${SV.won} time${SV.won > 1 ? 's' : ''}. Keep diving for big gem hauls.` : 'Dig all the way down through Sol. It gets hotter with every metre – get cooling to Lv 15 and a strong hull before you try.') : `${(P.moons || []).filter(id => MOONDEFS[id].twin).map(id => 'Twin planet: ' + MOONDEFS[id].n + ' · ').join('')}Moon${(P.moons || []).filter(id => !MOONDEFS[id].twin).length > 1 ? 's' : ''}: ${(P.moons || []).filter(id => !MOONDEFS[id].twin).map(id => MOONDEFS[id].n).join(', ')} · gems ×${P.gem}<br>${SV.won ? `You reached the heart of the Sun${SV.won > 1 ? ' ' + SV.won + ' times' : ''}. Pick any planet above to travel there.` : 'Final goal: the core of the Sun – pick Sol above to go there.'}`}</div></div>`; if (!canFly()) drawPlanetPic($('gPlCv'));
   $('gParts').parentElement.style.display = canFly() ? '' : 'none';
-  $('gParts').innerHTML = !canFly() ? '' : `<div class="sub2" style="margin:-4px 0 2px">Rocket ${ROCKETS[mk].n} → ${PLANETS[(SV.pmax || 0) + 1].n}${here ? '' : ` · build it on ${PLANETS[SV.pmax || 0].n}`}</div><div style="font:700 11px/1.3 var(--f-b);color:#7a5a40;margin:0 0 4px">Bring finds up to the surface → build every part → fly on.</div>` + RP().map(p => { const ok = partOK(p, mk), done = b[p.k], c = nOf(p.c, mk);
+  $('gParts').innerHTML = !canFly() ? '' : `<div class="sub2" style="margin:-4px 0 2px">Rocket ${ROCKETS[mk].n} → ${PLANETS[(SV.pmax || 0) + 1].n}${here ? '' : ` · build it on ${PLANETS[SV.pmax || 0].n}`}</div><div style="font:700 12px/1.4 var(--f-b);color:#7a5a40;margin:2px 0 6px">Every part has a task (under its name, tap <b style="color:#c8541c">?</b> for a hint). Things you dig up only count once you <b style="color:#c8541c">carry them to the surface</b>. Task done → build the part with gems ◆. When every part is built, launch to the next planet – the last goal is <b style="color:#c8541c">the core of the Sun</b>.</div>` + RP().map(p => { const ok = partOK(p, mk), done = b[p.k], c = nOf(p.c, mk);
     return `<div class="up"><b>${p.n}</b><button data-rp="${p.k}" ${done || !ok || SV.bank < c || !here ? 'disabled' : ''}>${done ? 'BUILT' : '◆ ' + fmtG(c)}</button><small>${p.d}${!done && !ok && hintFor((partReqs(p, mk).find(([st, n]) => statOf(st) < n) || [''])[0]) && hintLv(p) < 2 ? ` <button class="hintB" data-hint="${p.k}" aria-label="Hint">?</button>` : ''}</small>${reqBars(p, mk)}${done ? '' : hintHTML(p)}</div>`; }).join('');
   $('gLaunch').innerHTML = canFly() && RP().every(p => b[p.k]) ? `<button class="btn" id="bLaunch">LAUNCH TO ${PLANETS[(SV.pmax || 0) + 1].n.toUpperCase()}!</button>` : '';
   $('gRank').innerHTML = rankHTML(true); }
 function launchRocket() { const to = (SV.pmax || 0) + 1, svg = rocketSVG(); SV.pmax = to; try { AN.milestone('planet', { to }); } catch (e) {} SV.planet = to; umaxSet(); rankCheck(true); saveSV(); applyPlanet(); worldLoad(); const L = $('ovLaunch'); L.querySelector('.lrk').innerHTML = svg.replace('</svg>', '<path d="M84 186 Q100 260 116 186 Z" fill="#ffb02e"><animate attributeName="d" values="M84 186 Q100 250 116 186 Z;M84 186 Q100 270 116 186 Z;M84 186 Q100 250 116 186 Z" dur=".15s" repeatCount="indefinite"/></path></svg>').replace('width="170" height="196"', 'width="90" height="104"');
   $('lTxt').innerHTML = `Next stop:<br>${PLANETS[to].n}${to === 3 ? '<small style="display:block;font-size:.45em;margin-top:8px">Upgrade levels 11–15 unlocked!</small>' : ''}`; L.hidden = false; for (const e of L.querySelectorAll('.lstars,.lrk,.ltxt')) { e.style.animation = 'none'; void e.offsetWidth; e.style.animation = ''; }
   try { SFX.mach(3, true); } catch (e) {} buzz([60, 40, 120]); setTimeout(() => { L.hidden = true; renderGoal(); show('ovGoal'); }, 3400); }
-const OVS = ['ovProg', 'ovStart', 'ovEnd', 'ovHow', 'ovShop', 'ovSet', 'ovGoal', 'ovDrills', 'ovWin']; let backTo = 'ovStart';
+const OVS = ['ovProg', 'ovStart', 'ovEnd', 'ovHow', 'ovShop', 'ovSet', 'ovGoal', 'ovDrills', 'ovWin', 'ovCtl']; let backTo = 'ovStart';
 /* the tap that changes a screen must not also press a button on the new screen (the click lands after the screen has changed under the finger) */
 var tapGuard = 0; function guardTaps(ms = 450) { tapGuard = performance.now() + ms; }
 document.addEventListener('click', e => { if (performance.now() < tapGuard) { e.stopPropagation(); e.preventDefault(); } }, true);
@@ -3461,7 +3475,7 @@ function navBack() { if (!$('ovLaunch').hidden) { navGuard(); return; } const v 
   if (v === 'ovShop') { if (bpPull) { bpPull = null; renderShop(); navGuard(); } else $('bShopOk').click(); return; }
   if (v === 'ovSet') { if (paused) resume(); else if (!$('setsAdv').hidden) { $('setsAdv').hidden = true; navGuard(); } else showMenu(); return; }
   if (v === 'ovEnd') { $('bMenu').click(); return; } if (v === 'ovWin') { $('bWinGo').click(); return; }
-  const bk = { ovHow: 'bHowOk', ovGoal: 'bGoalOk', ovProg: 'bProgOk', ovDrills: 'bDrOk' }[v]; if (bk) $(bk).click(); else showMenu(); }
+  const bk = { ovHow: 'bHowOk', ovGoal: 'bGoalOk', ovProg: 'bProgOk', ovDrills: 'bDrOk', ovCtl: 'bCtlOk' }[v]; if (bk) $(bk).click(); else showMenu(); }
 addEventListener('popstate', () => { try { navBack(); } catch (e) {} }); addEventListener('pointerdown', () => navGuard(), true); /* Chrome skips history entries made without a tap, so (re)make the guard entry on taps too: the back button then never jumps straight out of the game */
 function showMenu() { endPending = null; $('nDType').textContent = DTY().n; drChip(); fillMissions(); $('sBest').textContent = SV.best + ' m'; $('sDeep').textContent = SV.deep + ' m'; $('sBank').textContent = fmtG(SV.bank); rankCheck(true); $('nRank').textContent = `Rank ${(SV.rank || 0) + 1} · ${RANKS[SV.rank || 0][0]}`; $('nPlanet').innerHTML = (SV.planet || 0) ? `<b>${PL().n}</b> ×${PL().gem}` : ''; $('nNext').innerHTML = goalCardHTML(); try { const h = rocketCardHTML(); $('nRk').innerHTML = h; $('nRk').hidden = !h; } catch (e) { $('nRk').hidden = true; } { const g = nextGoal(); $('shopDot').className = 'ndot' + (g && SV.bank >= g.c ? ' on' : ''); } rankCheck(true); SV.rankUp = []; $('rankS').innerHTML = rankHTML(false) + ((SV.planet || 0) ? `<div style="margin-top:3px;opacity:.85">Planet ${PL().n} · gems ×${PL().gem}</div>` : ''); $('goalDot').className = 'ndot' + (goalReady() ? ' on' : ''); if (SV.ecoMsg) { SV.ecoMsg = 0; saveSV(); const n = document.createElement('div'); n.style.cssText = 'position:fixed;left:16px;right:16px;top:calc(env(safe-area-inset-top,0px) + 70px);z-index:99;background:rgba(255,255,255,.96);color:#3a2414;border-radius:16px;padding:14px 16px;font:600 14px Nunito,sans-serif;box-shadow:0 6px 0 rgba(80,40,20,.35);text-align:center'; n.innerHTML = '<b style="font-size:17px">Upgrades rebalanced</b><br>Each upgrade now has 10 levels and takes real play to earn. Your upgrades and gem bank were reset – records, badges and skins are kept.<br><button style="margin-top:10px;padding:8px 22px;border:0;border-radius:12px;background:#ffb02e;font:800 14px Nunito,sans-serif;color:#3a2414">OK</button>'; n.querySelector('button').onclick = () => n.remove(); document.body.appendChild(n); } $('misS').innerHTML = misHTML(); menuSubs(); $('pz').hidden = true; show('ovStart'); }
 /* ===== BLUEPRINT: a technical drawing of the drill that changes with every upgrade level ===== */
@@ -3753,10 +3767,10 @@ $('setsTest').onclick = e => { const b = e.target.closest('button'); if (!b || b
   else if (d.tu) SV.up[d.tu] = clamp((SV.up[d.tu] || 0) + +d.d, 0, UMAX);
   saveSV(); buzz(10); testRender(); };
 $('bSetBack').onclick = () => showMenu(); $('bRestart').onclick = () => { paused = false; run = false; endRun(); if (MODE === 'daily') { audio(); hold = false; reset(true); } else startFree(); };
-$('secAdv').onclick = () => { $('setsAdv').hidden = !$('setsAdv').hidden; };
+/* 4.12: the advanced card only holds developer tools now (hidden for players) */ { const sa = $('setsAdv'); if (sa && devOK()) sa.hidden = false; }
 function pause() { if (!run || paused || !D || D.dead) return; paused = true; touches.clear(); $('pz').hidden = true; openSet(true); }
 function resume() { if (!paused) { if (!$('ovSet').hidden) showMenu(); return; } paused = false; touches.clear(); last = performance.now(); show(null); $('pz').hidden = false; }
-$('tCtl').onclick = () => { const o = ['stick', 'slide', 'tap'], c = SV.set.ctl || 'stick'; SV.set.ctl = o[(o.indexOf(c) + 1) % 3]; saveSV(); setLbl(); };
+$('tCtl').onclick = () => openCtl('ovSet');
 $('tSnd').onclick = () => { SV.set.snd = SV.set.snd ? 0 : 1; SOUND = !!SV.set.snd; if (master) master.gain.value = SOUND ? 0.8 : 0; if (SOUND) audio(); saveSV(); setLbl(); };
 $('tShk').onclick = () => { SV.set.shk = ((SV.set.shk === undefined ? 1 : SV.set.shk) + 1) % 3; saveSV(); setLbl(); };
 $('tVib').onclick = () => { SV.set.vib = SV.set.vib ? 0 : 1; saveSV(); setLbl(); buzz(30); }; $('tStats').onclick = () => { SV.set.nostats = SV.set.nostats ? 0 : 1; saveSV(); setLbl(); };
@@ -3784,7 +3798,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) pause
 function drChip() { const n = WLD().drills || 0, c = $('bDrills'); if (!c) return; c.className = 'nchip' + (n ? '' : ' out'); $('sDr').textContent = n; menuSubs(); }
 function showDrills(why) { const w = WLD(), n = w.drills || 0, pr = drillPrice(); $('drTxt').innerHTML = (why ? '<b>' + why + '</b><br>' : '') + `You have <b>${n}</b> drill${n === 1 ? '' : 's'} on ${PL().n}. Every crash costs one – and everything you blew up stays blown up.<br>Bank: ◆ ${fmtG(SV.bank)}`; $('bBuyDr').innerHTML = `BUY A DRILL &middot; ◆ ${fmtG(pr)}`; $('bBuyDr').disabled = SV.bank < pr; $('bNewW').textContent = 'NEW WORLD'; $('bNewW').dataset.arm = ''; $('bPlayDr').hidden = n <= 0; /* as soon as there is a drill, play straight from here */ show('ovDrills'); }
 async function startFree() { audio(); hold = false; if (WREADY) await WREADY; if ((WLD().drills || 0) <= 0) { showDrills('Out of drills!'); return; } reset(false); }
-$('bGo').onclick = () => startFree();
+$('bGo').onclick = () => { if (!SV.guide && !SV.tut && !(SV.best > 0)) { openGuide(true); return; } startFree(); };
 $('bDrills').onclick = () => showDrills();
 function menuSubs() { try { const g = nextGoal(); $('tShopS').textContent = g ? `next: ${g.u.n} ◆${fmtG(g.c)}` : 'all maxed'; const b = rkBuilt(), n = RP().filter(q => b[q.k]).length; $('goalSub').textContent = canFly() ? `${ROCKETS[MK()].n} · ${n}/${RP().length} parts` : 'all planets reached'; $('dailyS').textContent = xDailyBtn().replace('DAILY: ', '').toLowerCase(); $('achS').textContent = `${badgeN()}/${ACH.length}`; } catch (e) {} }
 $('bBuyDr').onclick = () => { const pr = drillPrice(), w = WLD(); if (SV.bank < pr) return; SV.bank -= pr; w.drills = (w.drills || 0) + 1; w.bought = (w.bought || 0) + 1; saveSV(); try { SFX.bank(); } catch (e) {} showDrills(); };
@@ -3802,7 +3816,30 @@ $('ovGoal').addEventListener('click', e => { const t = e.target.closest('button'
 $('bShop').onclick = () => { bpPull = null; openShop('ovStart'); }; $('bShop2').onclick = () => { bpPull = null; openShop('ovEnd'); };
 $('bShopOk').onclick = () => backTo === 'ovEnd' ? (show('ovEnd')) : showMenu(); $('shopTabs').onclick = e => { const b = e.target.closest('[data-tab]'); if (!b) return; SHOPTAB = b.dataset.tab; bpPull = null; renderShop(); };
 $('bMenu').onclick = () => showMenu();
-$('bHow').onclick = () => show('ovHow'); $('bHowOk').onclick = () => showMenu(); $('bTut').onclick = () => { TUTREQ = true; startFree(); };
+/* ---- 4.12 How to play: short guide pages (goal, controls, digging, workshop, rocket) + controls picker ---- */
+const CTLS = [
+  ['stick', 'Joystick', 'Left thumb: a joystick – point where the drill should go. Let go and it keeps its heading. Right thumb: speed slider.', 'M9 34a9 9 0 1 0 18 0a9 9 0 1 0-18 0M18 34l6-6', 'M48 22v24'],
+  ['slide', 'Sliders', 'Left thumb: slide right to turn ↻, left to turn ↺. Right thumb: speed slider.', 'M6 34h24M22 30v8', 'M48 22v24'],
+  ['tap', 'Tap sides', 'Hold the right half of the screen to turn ↻, the left half to turn ↺. Hold both to brake. No sliders.', 'M6 18h22v32H6z', 'M36 18h22v32H36z']];
+function ctlSvg(c) { return `<svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true"><rect x="2" y="12" width="60" height="44" rx="8" fill="#2e1e14"/><rect x="5" y="15" width="54" height="38" rx="5" fill="#8fd3ff"/><path d="M0 46h64v10H0z" fill="#8c5129" clip-path="inset(0)"/><path d="${c[3]}" fill="none" stroke="#ffcf3d" stroke-width="3.5" stroke-linecap="round"/><path d="${c[4]}" fill="none" stroke="#ffcf3d" stroke-width="3.5" stroke-linecap="round"/></svg>`; }
+function ctlHTML() { const cur = SV.set.ctl || 'stick'; return CTLS.map(c => `<button class="ctlc ${cur === c[0] ? 'on' : ''}" data-ctl="${c[0]}">${ctlSvg(c)}<span><b>${c[1]}</b>${c[2]}</span>${cur === c[0] ? '<span class="ctick">✓</span>' : ''}</button>`).join(''); }
+function pickCtl(e) { const b = e.target.closest('[data-ctl]'); if (!b) return false; SV.set.ctl = b.dataset.ctl; saveSV(); try { setLbl(); } catch (x) {} try { SFX.gem(0); } catch (x) {} return true; }
+let ctlBack = 'ovStart';
+function openCtl(from) { ctlBack = from || 'ovStart'; $('ctlList').innerHTML = ctlHTML(); show('ovCtl'); }
+$('ctlList').onclick = e => { if (pickCtl(e)) $('ctlList').innerHTML = ctlHTML(); };
+$('bCtlOk').onclick = () => { if (ctlBack === 'ovSet') openSet(paused); else showMenu(); };
+const GUIDE = [
+  () => `<h3>The goal</h3><div class="gbig">⛏️ → ◆</div>Launch the drill from the tower, dive into the ground and get as <b>far</b> and as <b>deep</b> as you can. Grab <b>gems ◆</b> on the way – they are your money.<br><br><b>The big goal:</b> build rockets, fly from planet to planet – and in the end drill into <b>the core of the Sun</b>.`,
+  () => `<h3>Pick your controls</h3><div id="gCtl">${ctlHTML()}</div><div class="gsm">Pinch with two fingers (or + / −) to zoom. AUTO gives the camera back.</div>`,
+  () => `<h3>Digging</h3><ol><li>Hit the ground <b>nose-first along the slope</b> = PERFECT DIVE and extra speed.</li><li>The earth eats your speed. <b>Pop out</b> and fly to get it back.</li><li>Watch <b>HEAT</b> and <b>HULL</b>. Water cools you, a hot drill ignites <b>gas</b>, <b>old bombs</b> blow you sky-high.</li><li>In caverns the drill falls like a rock, and soft ground caves in behind you.</li></ol>`,
+  () => `<h3>Workshop and drills</h3>Spend gems in the <b>Workshop</b>: a harder tip, a stronger engine, a tougher body, wings for steering in the air – and new drill types.<br><br>You have a few <b>drills</b> per world. Every crash costs one, and everything you blew up stays blown up. Buy more drills with gems.`,
+  () => `<h3>Rocket and planets</h3><ol><li><b>Bring finds up to the surface.</b> Things you dig up only count once you carry them up.</li><li><b>Build every rocket part</b> in the Rocket menu. Each part has a task (wreck buildings, find a fuel cell…) and costs gems – tap <b>?</b> for a hint.</li><li><b>Launch</b> to the next planet. Gems are worth more there.</li></ol><div class="gsm">The Daily run is the same ground for everyone today.</div>` ];
+let gI = 0, guideFirst = false;
+function guideDraw() { $('gPage').innerHTML = GUIDE[gI](); $('gDots').innerHTML = GUIDE.map((_, i) => `<i class="${i === gI ? 'on' : ''}"></i>`).join(''); $('gPrev').style.visibility = gI ? 'visible' : 'hidden'; $('gNext').textContent = gI < GUIDE.length - 1 ? 'NEXT' : (guideFirst ? 'DRILL!' : 'DONE'); const gc = $('gCtl'); if (gc) gc.onclick = e => { if (pickCtl(e)) gc.innerHTML = ctlHTML(); }; }
+function openGuide(first) { guideFirst = !!first; gI = 0; guideDraw(); show('ovHow'); }
+$('gPrev').onclick = () => { if (gI > 0) { gI--; guideDraw(); } };
+$('gNext').onclick = () => { if (gI < GUIDE.length - 1) { gI++; guideDraw(); return; } SV.guide = 1; saveSV(); if (guideFirst) { guideFirst = false; startFree(); } else showMenu(); };
+$('bHow').onclick = () => openGuide(false); $('bHowOk').onclick = () => showMenu(); $('bTut').onclick = () => { TUTREQ = true; startFree(); };
 $('bSet').onclick = () => openSet(false);
 let ICONS = null; function openMus(noShow) { if (!ICONS) ICONS = ITEMS.map((it, i) => { const c = document.createElement('canvas'); c.width = c.height = 80; const g = c.getContext('2d'); g.translate(40, 40); drawItem(g, i, 32); return c.toDataURL(); });
   let n = 0; const cell = i => { const it = ITEMS[i], k = SV.coll[it[0]] || 0; if (k) n++; return `<div class="${k ? '' : 'no'}"><img src="${ICONS[i]}" alt=""><span>${k ? it[1] : '???'}<small>${it[2] === 'f' ? 'Fossil' : 'Treasure'}${k > 1 ? ' ×' + k : ''}</small></span></div>`; };
