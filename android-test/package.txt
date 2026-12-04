@@ -1,0 +1,3 @@
+    versionCode=6 minSdk=24 targetSdk=36
+    versionName=1.0.4
+screen 320x640

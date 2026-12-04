@@ -1,0 +1,56 @@
+12-04 22:16:00.730   521   547 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.quickactionsearchwidget.QuickActionSearchWidgetProvider$QuickActionSearchWidgetProviderSearch} won't be persisted.
+12-04 22:16:00.731   521   547 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.quickactionsearchwidget.QuickActionSearchWidgetProvider$QuickActionSearchWidgetProviderDino} won't be persisted.
+12-04 22:16:00.739   521   547 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.searchwidget.SearchWidgetProvider} won't be persisted.
+12-04 22:16:02.514   521   549 I ActivityManager: Start proc 2801:com.android.chrome/u0a150 for service {com.android.chrome/org.chromium.chrome.browser.customtabs.CustomTabsConnectionService}
+12-04 22:16:04.360   521   549 I ActivityManager: Start proc 3112:com.google.android.webview:webview_service/u0a134 for service {com.google.android.webview/org.chromium.android_webview.services.VariationsSeedServer}
+12-04 22:16:05.073   521   549 I ActivityManager: Start proc 3165:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {app.grane.dirtshot/org.chromium.content.app.SandboxedProcessService0:0}
+12-04 22:16:05.132  2934  3162 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-04 22:16:05.471  2934  2934 D Capacitor: Starting BridgeActivity
+12-04 22:16:05.488  3165  3165 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-04 22:16:05.589  2934  2934 D Capacitor: Registering plugin instance: CapacitorCookies
+12-04 22:16:05.592  2934  2934 D Capacitor: Registering plugin instance: WebView
+12-04 22:16:05.593  2934  2934 D Capacitor: Registering plugin instance: CapacitorHttp
+12-04 22:16:05.594  2934  2934 D Capacitor: Registering plugin instance: SystemBars
+12-04 22:16:05.594  2934  2934 D Capacitor: Registering plugin instance: App
+12-04 22:16:05.600  2934  2934 W Capacitor: Unable to read file at path public/plugins
+12-04 22:16:05.604  2934  2934 D Capacitor: Loading app at https://localhost
+12-04 22:16:06.008  2934  2934 D Capacitor: App started
+12-04 22:16:06.019  2934  2934 D Capacitor/AppPlugin: Firing change: true
+12-04 22:16:06.019  2934  2934 V Capacitor/AppPlugin: Notifying listeners for event appStateChange
+12-04 22:16:06.020  2934  2934 D Capacitor/AppPlugin: No listeners found for event appStateChange
+12-04 22:16:06.020  2934  2934 D Capacitor: App resumed
+12-04 22:16:06.109  2934  3160 D Capacitor: Handling local request: https://localhost/
+12-04 22:16:06.280   521   549 I ActivityManager: Start proc 3356:com.google.android.webview:webview_apk/u0a134 for service {com.google.android.webview/org.chromium.android_webview.nonembedded.AwComponentUpdateService}
+12-04 22:16:06.614  2934  2934 V Capacitor/AppPlugin: Notifying listeners for event pause
+12-04 22:16:06.614  2934  2934 D Capacitor/AppPlugin: No listeners found for event pause
+12-04 22:16:06.614  2934  2934 D Capacitor: App paused
+12-04 22:16:06.621  2934  2934 D Capacitor/AppPlugin: Firing change: false
+12-04 22:16:06.621  2934  2934 V Capacitor/AppPlugin: Notifying listeners for event appStateChange
+12-04 22:16:06.621  2934  2934 D Capacitor/AppPlugin: No listeners found for event appStateChange
+12-04 22:16:06.621  2934  2934 D Capacitor: App stopped
+12-04 22:16:06.621  2934  2934 D Capacitor: Saving instance state!
+12-04 22:16:06.622  2934  2934 D Capacitor: App destroyed
+12-04 22:16:06.891  2934  2934 D Capacitor: Starting BridgeActivity
+12-04 22:16:06.950  2934  2934 D Capacitor: Registering plugin instance: CapacitorCookies
+12-04 22:16:06.952  2934  2934 D Capacitor: Registering plugin instance: WebView
+12-04 22:16:06.952  2934  2934 D Capacitor: Registering plugin instance: CapacitorHttp
+12-04 22:16:06.952  2934  2934 D Capacitor: Registering plugin instance: SystemBars
+12-04 22:16:06.953  2934  2934 D Capacitor: Registering plugin instance: App
+12-04 22:16:06.957  2934  2934 W Capacitor: Unable to read file at path public/plugins
+12-04 22:16:06.959  2934  2934 D Capacitor: Loading app at https://localhost
+12-04 22:16:06.966  2934  2934 D Capacitor: App started
+12-04 22:16:06.969  2934  2934 D Capacitor/AppPlugin: Firing change: true
+12-04 22:16:06.970  2934  2934 V Capacitor/AppPlugin: Notifying listeners for event appStateChange
+12-04 22:16:06.970  2934  2934 D Capacitor/AppPlugin: No listeners found for event appStateChange
+12-04 22:16:06.970  2934  2934 D Capacitor: App resumed
+12-04 22:16:06.991  2934  3160 D Capacitor: Handling local request: https://localhost/
+12-04 22:16:07.931  3356  3498 W cr_AWNetworkFetcherTask: 	at org.chromium.android_webview.nonembedded.NetworkFetcherTask.download(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:48)
+12-04 22:16:08.128  2934  2934 E Capacitor/Console: File: https://localhost/ - Line 3308 - Msg: TypeError: Cannot read properties of undefined (reading '0')
+12-04 22:16:09.583  1405  1583 W .gms.persistent: Verification of void org.chromium.net.impl.CronetUrlRequestContext.<init>(hr) took 181.646ms (5560.25 bytecodes/s) (27720B approximate peak alloc)
+12-04 22:16:12.302  2934  2934 E Capacitor/Console: File: https://localhost/ - Line 3308 - Msg: TypeError: Cannot read properties of undefined (reading '0')
+12-04 22:16:13.084  2934  2934 E Capacitor/Console: File: https://localhost/ - Line 3308 - Msg: TypeError: Cannot read properties of undefined (reading '0')
+12-04 22:16:13.228  2934  3160 D Capacitor: Handling local request: https://localhost/favicon.ico
+12-04 22:16:13.388  2934  2934 E Capacitor/Console: File: https://localhost/ - Line 3308 - Msg: TypeError: Cannot read properties of undefined (reading '0')
+12-04 22:16:15.843  2934  3160 D Capacitor: Handling local request: https://localhost/favicon.ico
+12-04 22:16:27.927  2934  3160 D Capacitor: Handling local request: https://localhost/
+12-04 22:16:32.416  2934  3160 D Capacitor: Handling local request: https://localhost/
