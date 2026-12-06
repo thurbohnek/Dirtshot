@@ -5,7 +5,7 @@
 <!--studio-kit:start--><meta name="studio-game" content="dirtshot">
 <meta name="studio-version" content="1.0.1">
 <meta name="studio-native" content="">
-<meta name="studio-kit" content="1.3.0"><!--studio-kit:end-->
+<meta name="studio-kit" content="1.3.1"><!--studio-kit:end-->
 <meta charset="utf-8">
 <title>Dirtshot</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -401,7 +401,7 @@ canvas.dshow { display: block; width: 100%; cursor: grab; touch-action: none; } 
   const cfg=window.STUDIO_CONFIG||{};
   const S=window.Studio=window.Studio||{};
   S.cfg=cfg;
-  S.kitVersion='1.2.4';
+  S.kitVersion='1.3.1';
   S.demo=!!window.STUDIO_DEMO;
 
   /* ---- platform ---- */
@@ -456,6 +456,28 @@ canvas.dshow { display: block; width: 100%; cursor: grab; touch-action: none; } 
     grant:()=>{},owned:()=>{},back:()=>false,deepLink:()=>{},audioReset:()=>{},toast:null
   },S.hooks||{});
   S.hook=(name,...a)=>{try{const f=S.hooks[name];return typeof f==='function'?f(...a):undefined;}catch(e){S.log('hook',name,e);return undefined;}};
+
+  /* ---- (1.3.1) how hooked the player is: seconds actually played (hooks.isPlaying) and number of sessions ---- */
+  S.play={start:Date.now(),sec:()=>+S.store.get('kit.ad.play','0')||0,sess:()=>+S.store.get('kit.ad.sess','0')||0};
+  S.store.set('kit.ad.sess',String(S.play.sess()+1));
+  setInterval(()=>{if(S.hook('isPlaying')&&!document.hidden)S.store.set('kit.ad.play',String(S.play.sec()+5));},5000);
+  /* (1.3.1, Ørjan 6.12) ask for a rating only on a good moment, once the player is hooked: the store's own box,
+     never a fallback page. Defaults (cfg.rate): 15 min played, 2nd session, not in the first 2 min, at most every 60 days.
+     Apple/Google decide themselves whether the box is really shown (Apple: max 3 times a year). */
+  S.rateMoment=async kind=>{
+    if(!S.native||!kind||kind==='loss')return false;const R=S.plugin('AppReview');if(!R)return false;
+    const P=Object.assign({minMin:15,sessions:2,graceMin:2,gapDays:60},S.cfg.rate||{});
+    if(S.play.sec()<P.minMin*60||S.play.sess()<P.sessions||Date.now()-S.play.start<P.graceMin*60000)return false;
+    if(Date.now()-(+S.store.get('kit.rate.at','0')||0)<P.gapDays*864e5||S.hook('isPlaying'))return false;
+    S.store.set('kit.rate.at',String(Date.now()));
+    try{if(S.stats&&S.stats.event)S.stats.event('rate',{at:String(kind).slice(0,20)});}catch(e){}
+    try{await R.requestReview();return true;}catch(e){return false;}};
+  /* One call for every good moment (win, goal, record …): a full-screen ad if the ad rules allow it, otherwise maybe the
+     store's own rating box. Never call it after a loss. */
+  S.goodMoment=async kind=>{let shown=false;
+    try{if(S.ads&&S.ads.moment)shown=await S.ads.moment(kind);}catch(e){}
+    try{if(!shown)await S.rateMoment(kind);}catch(e){}
+    return shown;};
 
   /* ---- a plain toast, used when the game has none ---- */
   S.toast=(text,ms)=>{
@@ -1934,7 +1956,7 @@ function muteDrill() { if (!hum || !AC) return; const t = AC.currentTime; for (c
 function die(why) { if (D.dead) return; breakChain(true); FLY = []; D.dead = true; D.why = why; run = false; if (MODE === 'free' && !BENCH && !window.__film) { const w = WLD(); w.drills = Math.max(0, (w.drills || 0) - 1); saveSV(); wreckLeave(); } try { worldSave(); } catch (e) {} muteDrill(); PV = null; SFX.over(); if (why === 'Hull destroyed') nuke(D.x, D.y);
   $('pz').hidden = true; $('bst').hidden = true; $('zm').hidden = true; bstHeld = false; const r = endRun(); try { AN.runEnd(why, r); } catch (e) {} slowmo(0.6); deadT = 0; endPending = () => { $('endWhy').textContent = (MODE === 'daily' ? 'Daily run · ' : '') + why; $('endDist').textContent = r.m + ' m';
     $('endBest').textContent = (r.nb ? (MODE === 'daily' ? 'New daily best distance!' : 'New best distance!') : (MODE === 'daily' ? 'Daily best ' + SV.daily.best + '\u00a0m' : 'Best distance ' + best + '\u00a0m')) + ' · ' + r.dm + '\u00a0m deep' + (r.nd ? ' – depth\u00a0record!' : '');
-    $('endGems').innerHTML = '◆ ' + fmtG(gems) + (runReward ? ` <span class="ncs nok">+ ◆ ${fmtG(runReward)} missions</span>` : ''); $('endBank').textContent = fmtG(SV.bank); $('endDr').textContent = WLD().drills || 0; $('endDrills').hidden = MODE !== 'free'; $('endBest').classList.toggle('new', !!r.nb); { const g = nextGoal(), el = $('endNext'); if (el && SV.rankUp && SV.rankUp.length) { const r = SV.rankUp.pop(); SV.rankUp = []; saveSV(); el.innerHTML = `<div class="nct" style="color:#b4561c">★ Rank up: ${RANKS[r][0]}!</div><div class="ncs nok">◆+${fmtG(rankRew(r))}</div>`; } else if (el) el.innerHTML = goalCardHTML(); } { const rc = SV.rec || {}, fm = t => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0'), bits = []; if (S.laps) bits.push(`${S.laps} lap${S.laps > 1 ? 's' : ''} round the planet`); if (rc.lap) bits.push('best lap ' + fm(rc.lap)); if (S.coreN) bits.push(`through the core ×${S.coreN}`); if (S.moonLand) bits.push('moon landing'); xEndBits(bits); $('endRec').textContent = bits.join(' · '); try { const hs = hintStale(); if (hs) { const d = document.createElement('div'); d.className = 'hintT'; d.textContent = hs; $('endRec').appendChild(d); } } catch (e) {} } $('misE').innerHTML = misHTML(); show('ovEnd'); }; }
+    $('endGems').innerHTML = '◆ ' + fmtG(gems) + (runReward ? ` <span class="ncs nok">+ ◆ ${fmtG(runReward)} missions</span>` : ''); $('endBank').textContent = fmtG(SV.bank); $('endDr').textContent = WLD().drills || 0; $('endDrills').hidden = MODE !== 'free'; $('endBest').classList.toggle('new', !!r.nb); { const g = nextGoal(), el = $('endNext'); if (el && SV.rankUp && SV.rankUp.length) { const r = SV.rankUp.pop(); SV.rankUp = []; saveSV(); el.innerHTML = `<div class="nct" style="color:#b4561c">★ Rank up: ${RANKS[r][0]}!</div><div class="ncs nok">◆+${fmtG(rankRew(r))}</div>`; } else if (el) el.innerHTML = goalCardHTML(); } { const rc = SV.rec || {}, fm = t => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0'), bits = []; if (S.laps) bits.push(`${S.laps} lap${S.laps > 1 ? 's' : ''} round the planet`); if (rc.lap) bits.push('best lap ' + fm(rc.lap)); if (S.coreN) bits.push(`through the core ×${S.coreN}`); if (S.moonLand) bits.push('moon landing'); xEndBits(bits); $('endRec').textContent = bits.join(' · '); try { const hs = hintStale(); if (hs) { const d = document.createElement('div'); d.className = 'hintT'; d.textContent = hs; $('endRec').appendChild(d); } } catch (e) {} } $('misE').innerHTML = misHTML(); show('ovEnd'); if ((r.nb || r.nd || runReward) && window.Studio && Studio.goodMoment) setTimeout(() => { if (!run) Studio.goodMoment(r.nb || r.nd ? 'record' : 'missions'); }, 1500); }; }
 let endPending = null, deadT = 0; const MACH1 = 3430; // 343 m/s at 10 px per metre
 let shocks = [], pathT = 0;
 function supImpact(x, sy, ang, out) { if (!thr('supimp', 0.8)) return; const M = Math.min(3, D.mach || 1), R = 70 + 45 * (M - 1), C = colOf(TOPM[biome(x)]); { /* an impact scoop: a half-ellipse dug into the ground square to the local slope, open to the sky (no hollow under the surface, no strip peeled off a hillside). Going in, it lies behind the entry point with its front wall at the bit, so the drill bores straight on into solid ground */ const rx = R * 1.3, ry = R * 0.85, dir = Math.cos(ang) >= 0 ? 1 : -1, /* tilt from the slope across the whole crater, kept gentle: a single steep step (a cliff edge) used to turn the oval into a long diagonal slash */ sa = clamp(Math.atan2(surf(Math.round(x + rx)) - surf(Math.round(x - rx)), 2 * rx), -0.4, 0.4), tx = Math.cos(sa), ty = Math.sin(sa), nx = -ty, ny = tx, /* a straight dive down gets a bowl centred on the hit; a shallow dive gets it shifted back behind the bit */ off = out ? 0 : -dir * (rx * 0.92 - 75) * Math.abs(Math.cos(ang)), ccx = Math.round(x + tx * off), ccy = sy + ty * off, P = [];
