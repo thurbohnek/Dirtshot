@@ -1355,12 +1355,17 @@ function chunkAt(wx) { return getChunk(Math.floor(wx / CW)); }
 /* blasted ground (pd 2) becomes see-through (pd 3) only where it links up with the sky through other blasted ground: a blast under the
    ground keeps its dark back wall until a crater from above breaks into it, then both open. Worked off a queue, a slice per frame */
 const FLQ = []; let FLH = 0, FLC = 0, FLE = ''; const FLS = new Set(); function flPush(...a) { for (let q = 0; q < a.length; q += 2) { const k = a[q] * 1048576 + a[q + 1]; if (FLS.has(k)) continue; FLS.add(k); FLQ.push(a[q], a[q + 1]); } } /* each cell waits in the queue once */
+/* allocation-free cell lookup for the flood: sets QCH/QI instead of returning a new object per cell (that was tens of thousands of objects a frame after a crater, and the garbage collector froze the game for a moment) */
+let QCH = null, QI = 0;
+function cellQ(gx, gy) { if (gy < 0 || gy >= MROWS) return false; const ci = Math.floor(gx / MCOLS), ch = getChunk(ci); ensureBand(ch, (gy / RPT) | 0); QCH = ch; QI = gy * MCOLS + (gx - ci * MCOLS); return true; }
+const isBq = (gx, gy) => cellQ(gx, gy) && QCH.pd && QCH.pd[QI] === 2 && QCH.mask[QI] <= 1, is3q = (gx, gy) => cellQ(gx, gy) && QCH.pd && QCH.pd[QI] === 3;
+function flPush1(gx, gy) { const k = gx * 1048576 + gy; if (FLS.has(k)) return; FLS.add(k); FLQ.push(gx, gy); }
+const flWake = (gx, gy) => { if (isBq(gx, gy)) flPush1(gx, gy); };
 function flWork(budget) { if (FLH >= FLQ.length) { if (FLQ.length) { FLQ.length = 0; FLH = 0; FLS.clear(); } return; } const touched = new Map(); let n = 0;
-  const isB = c => c && c.ch.pd && c.ch.pd[c.i] === 2 && c.ch.mask[c.i] <= 1, is3 = (gx, gy) => { const c = cellAt(gx, gy); return c && c.ch.pd && c.ch.pd[c.i] === 3; };
-  while (FLH < FLQ.length && n++ < budget) { const gx = FLQ[FLH++], gy = FLQ[FLH++]; FLS.delete(gx * 1048576 + gy); const c = cellAt(gx, gy); if (!isB(c)) { if (c && c.ch.pd && c.ch.pd[c.i] === 3) for (const [nx, ny] of [[gx, gy - 1], [gx, gy + 1], [gx - 1, gy], [gx + 1, gy]]) { const d = cellAt(nx, ny); if (isB(d)) flPush(nx, ny); } continue; } /* an open cell wakes the blasted cells next to it */
-    const wy = Y0 + gy * CELL + 4, sky = wy - 72 < surf(gx * CELL + 4); /* the crater's cut reaches past its marked cells (0.82 r): within 72 units of the surface it has broken through */ if (!sky && !is3(gx, gy - 1) && !is3(gx, gy + 1) && !is3(gx - 1, gy) && !is3(gx + 1, gy)) continue;
-    c.ch.pd[c.i] = 3; c.ch.lodV = (c.ch.lodV || 0) + 1; const k = (gy / RPT) | 0, key = c.ch.ci + ':' + k; let L = touched.get(key); if (!L) touched.set(key, L = [c.ch, k, []]); L[2].push(c.i);
-    for (const [nx, ny] of [[gx, gy - 1], [gx, gy + 1], [gx - 1, gy], [gx + 1, gy]]) if (isB(cellAt(nx, ny))) flPush(nx, ny); }
+  while (FLH < FLQ.length && n++ < budget) { const gx = FLQ[FLH++], gy = FLQ[FLH++]; FLS.delete(gx * 1048576 + gy); if (!isBq(gx, gy)) { if (is3q(gx, gy)) { flWake(gx, gy - 1); flWake(gx, gy + 1); flWake(gx - 1, gy); flWake(gx + 1, gy); } continue; } /* an open cell wakes the blasted cells next to it */
+    const wy = Y0 + gy * CELL + 4, sky = wy - 72 < surf(gx * CELL + 4); /* the crater's cut reaches past its marked cells (0.82 r): within 72 units of the surface it has broken through */ if (!sky && !is3q(gx, gy - 1) && !is3q(gx, gy + 1) && !is3q(gx - 1, gy) && !is3q(gx + 1, gy)) continue;
+    cellQ(gx, gy); const ch = QCH, ci = QI; ch.pd[ci] = 3; ch.lodV = (ch.lodV || 0) + 1; const k = (gy / RPT) | 0, key = ch.ci * 65536 + k; let L = touched.get(key); if (!L) touched.set(key, L = [ch, k, []]); L[2].push(ci);
+    flWake(gx, gy - 1); flWake(gx, gy + 1); flWake(gx - 1, gy); flWake(gx + 1, gy); }
   for (const [ch, k, L] of touched.values()) { icMark(ch, k); const t = ch.tiles[k]; if (!t) continue; const bg = ensureBg(t); if (!bg) continue; const b = bg.getContext('2d'); b.save(); b.globalCompositeOperation = 'destination-out'; b.fillStyle = '#000'; b.beginPath(); for (const i of L) { const cc = i % MCOLS, rr = (i / MCOLS) | 0, cx = (cc * CELL + 4) / 2, cy = (Y0 + rr * CELL + 4 - t.top) / 2; b.moveTo(cx + 4, cy); b.arc(cx, cy, 4, 0, TAU); b.rect(cx - 2.5, cy - 2.5, 5, 5); } b.fill(); b.restore(); }
   if (FLH > 200000) { FLQ.splice(0, FLH); FLH = 0; } }
 const markDug = (ch, i) => { (ch.dug || (ch.dug = {}))[(i / MCOLS / RPT) | 0] = 1; { const pd = ch.pd || (ch.pd = new Uint8Array(MCOLS * MROWS)); pd[i] = pd[i] >= 2 ? pd[i] : ch.mask[i]; } ch.lodV = (ch.lodV || 0) + 1; };
@@ -2662,7 +2667,7 @@ function drawExhaust(x) { if (!D || D.dead || D.tower) return; if (FAST) setAff(
   x.restore(); drawExhaust.pts = pts; }
 function xDraw(x, left, right, t, s) { exposeSweep(left, right); drawExhaust(x); drawCrystalCaves(x, left, right); drawDams(x, left, right); drawVolcanoes(x); drawTraffic(x); drawAir(x); drawAvalanche(x); if (FAST) setAff(x, cam.x, cam.y); }
 
-const VER = 'v313';
+const VER = 'v314';
 /* ================= ANONYMOUS PLAY STATS (Supabase) =================
    A random player id (no name, no account) and short events: session start, a heartbeat each minute (play time, fps),
    one row per run, upgrades bought, progress snapshots, tutorial and errors. Sent in small batches; off in automated
