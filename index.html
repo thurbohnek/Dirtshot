@@ -858,7 +858,7 @@ function chunkSaveTo(ch, puts) { if (ch.dug) for (const k in ch.dug) { const a =
 function chunkDrop(ch) { if (WLIVE && MODE === 'free' && !BENCH && !window.__film && !window.__nuked) { const puts = []; try { chunkSaveTo(ch, puts); if (WDB && puts.length) { const st = WDB.transaction('w', 'readwrite').objectStore('w'); for (const [k, v] of puts) st.put(v, k[0] === '#' ? k.slice(1) : WID + '|' + k); } } catch (e) {} } for (let q = 0; q < NT; q++) freeTile(ch, q); chunks.delete(ch.ci); }
 function worldSave() { if (window.__nuked || !WLIVE || MODE !== 'free' || BENCH || window.__film) return; const puts = [];
   for (const ch of chunks.values()) chunkSaveTo(ch, puts);
-  for (const L of BLDC.values()) for (const B of L) if (B.mod && B.cell0 && B.cell) { const r = []; for (let k = 0; k < B.cell0.length; k++) if (B.cell0[k] && !B.cell[k]) r.push(k); WSG.bld[B.id] = { r, g: B.gone, a: B.awarded ? 1 : 0 }; }
+  for (const L of BLDC.values()) for (const B of L) if (B.mod && B.cell0 && B.cell) { const r = []; for (let k = 0; k < B.cell0.length; k++) if (B.cell0[k] && !B.cell[k]) r.push(k); WSG.bld[B.id] = { r, g: B.gone, a: B.awarded ? 1 : 0, t: B.snapT ?? 0 }; }
   if (XC) { WSG.city = [...new Set([...WSG.city, ...XC.cityDone])]; WSG.seen = [...new Set([...WSG.seen, ...XC.xcSeen])]; WSG.avl = [...new Set([...WSG.avl, ...XC.avl])]; }
   for (const [r, dm] of DAMC) if (dm && dm.broke) { const o = {}; for (const q in dm) if (isPrim(dm[q])) o[q] = dm[q]; WSG.dams[r] = o; }
   puts.push(['g', WSG]); if (!WDB) return; try { const st = WDB.transaction('w', 'readwrite').objectStore('w'); for (const [k, v] of puts) st.put(v, k[0] === '#' ? k.slice(1) : WID + '|' + k); } catch (e) {} }
@@ -952,7 +952,7 @@ function bldMoving(x, B, t) { x.save(); if (B.type === 'mill') { x.translate(0, 
    Blasts knock blocks out and throw whole sections sideways. ===== */
 let BOD = [];
 const BCOL = { house: ['#c8302a', '#3a3a40', '#f2efe6'], barn: ['#b02a22', '#ffffff'], mill: ['#e8e4da', '#f4f0e6', '#c8302a'], sky: ['#5a7090', '#8ab4d8', '#2a2e38'], wtow: ['#9ab8d0', '#6a6e78'], derr: ['#3a3a3e', '#e8b030'], igloo: ['#eef6fb', '#bcd4e2'], radar: ['#f2f4f6', '#8a9098'], obs: ['#d8d2c6', '#c6ccd4'], wheel: ['#d8dce4', '#e8402a', '#ffcf3a'], adobe: ['#d9a86a', '#c08a50'], cabin: ['#8a3a2a', '#e8eef4'], mstat: ['#6a4a3a', '#3a3a3e', '#b8622a'], silo: ['#7a5a46', '#3a3a3e'], rig: ['#4a3a36', '#c8702a'] };
-function bldCells(B) { if (B.cell) return; const sp = bldSprite(B), F = document.createElement('canvas'); F.width = sp.W; F.height = sp.H; const fx = F.getContext('2d', { willReadFrequently: true }); fx.drawImage(sp.c, 0, 0); fx.translate(sp.ox, sp.oy); bldMoving(fx, B, T); B.spF = F;
+function bldCells(B) { if (B.cell) return; const sp = bldSprite(B), F = document.createElement('canvas'); F.width = sp.W; F.height = sp.H; const fx = F.getContext('2d', { willReadFrequently: true }); fx.drawImage(sp.c, 0, 0); fx.translate(sp.ox, sp.oy); { const sv0 = WAPPLY && WSG.bld[B.id]; B.snapT = sv0 ? (sv0.t ?? 0) : T; } bldMoving(fx, B, B.snapT); B.spF = F; /* moving parts (ferris wheel gondolas, windmill blades) are frozen at the moment of the first hit, and that moment is saved: before, each run froze them at another angle, so the saved missing blocks no longer matched and loose gondolas fell off again every run */
   const cs = B.type === 'sky' ? 32 : B.type === 'wheel' ? 36 : clamp(Math.round(Math.min(B.w, B.h) / 5), 14, 28), nc = Math.max(1, Math.round(sp.W / cs)), nr = Math.max(1, Math.round(sp.oy / cs)), cw = sp.W / nc, chh = sp.oy / nr; Object.assign(B, { nc, nr, cw, chh });
   const im = fx.getImageData(0, 0, sp.W, Math.ceil(sp.oy)).data, cell = new Uint8Array(nc * nr); let tot = 0;
   for (let j = 0; j < nr; j++) for (let i = 0; i < nc; i++) { let n = 0, m = 0; for (let yy = Math.floor(j * chh) + 1; yy < (j + 1) * chh; yy += 3) for (let xx = Math.floor(i * cw) + 1; xx < (i + 1) * cw; xx += 3) { m++; if (im[(yy * sp.W + xx) * 4 + 3] > 40) n++; } if (m && n / m > 0.16) { cell[j * nc + i] = 1; tot++; } }
@@ -2679,7 +2679,7 @@ function drawExhaust(x) { if (!D || D.dead || D.tower) return; if (FAST) setAff(
   x.restore(); drawExhaust.pts = pts; }
 function xDraw(x, left, right, t, s) { exposeSweep(left, right); drawExhaust(x); drawCrystalCaves(x, left, right); drawDams(x, left, right); drawVolcanoes(x); drawTraffic(x); drawAir(x); drawAvalanche(x); if (FAST) setAff(x, cam.x, cam.y); }
 
-const VER = 'v319';
+const VER = 'v320';
 /* ================= ANONYMOUS PLAY STATS (Supabase) =================
    A random player id (no name, no account) and short events: session start, a heartbeat each minute (play time, fps),
    one row per run, upgrades bought, progress snapshots, tutorial and errors. Sent in small batches; off in automated
