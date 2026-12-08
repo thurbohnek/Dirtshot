@@ -25,7 +25,7 @@ UPGRADE AND EXPLORE
 • Build a rocket part by part and fly to new planets with their own moons
 • The final goal: upgrade your drill enough to dig into the core of the sun
 
-Plays offline. No account needed. Made by the small indie studio Studio.grane."""),
+Plays offline. No account needed. Free to play with optional reward videos and one optional purchase. Made by the small indie studio Studio.grane."""),
 'no-NO': dict(
  title="Dirtshot: Borespill", short="Styr en rakettbor ned i jorda, grav tunneler og fly til nye planeter!",
  sub="Stup, bor og fly ut i rommet", promo="Styr et tungt bor fra himmelen ned i bakken, jakt på edelsteiner og bygg en rakett til nye planeter – helt inn til sola.",
@@ -50,7 +50,7 @@ OPPGRADER OG UTFORSK
 • Bygg en rakett del for del og fly til nye planeter med egne måner
 • Det store målet: oppgrader boret nok til å bore inn i kjernen av sola
 
-Kan spilles uten nett. Ingen konto trengs. Laget av det lille indiestudioet Studio.grane."""),
+Kan spilles uten nett. Ingen konto trengs. Gratis å spille med valgfrie belønningsvideoer og ett valgfritt kjøp. Laget av det lille indiestudioet Studio.grane."""),
 'de-DE': dict(
  title="Dirtshot: Bohr-Abenteuer", short="Steuere einen Raketenbohrer in die Erde, grabe Tunnel, fliege zu Planeten!",
  sub="Tauchen, bohren, ab ins All", promo="Steuere einen schweren Bohrer vom Himmel in den Boden, sammle Edelsteine und baue eine Rakete zu neuen Planeten – bis zur Sonne.",
@@ -75,7 +75,7 @@ AUFRÜSTEN UND ERKUNDEN
 • Baue Stück für Stück eine Rakete und fliege zu neuen Planeten mit eigenen Monden
 • Das große Ziel: rüste deinen Bohrer auf, bis er in den Kern der Sonne bohrt
 
-Offline spielbar. Kein Konto nötig. Vom kleinen Indie-Studio Studio.grane."""),
+Offline spielbar. Kein Konto nötig. Kostenlos spielbar mit optionalen Belohnungsvideos und einem optionalen Kauf. Vom kleinen Indie-Studio Studio.grane."""),
 'fr-FR': dict(
  title="Dirtshot : Foreuse plongeante", short="Plonge une foreuse-fusée sous terre, creuse des tunnels, vise les planètes !",
  sub="Plonge, fore et vole loin", promo="Pilote une lourde foreuse du ciel jusque sous terre, ramasse des gemmes et construis une fusée vers de nouvelles planètes – jusqu'au Soleil.",
@@ -100,7 +100,7 @@ AMÉLIORE ET EXPLORE
 • Construis une fusée pièce par pièce et vole vers de nouvelles planètes et leurs lunes
 • Le but ultime : améliorer ta foreuse jusqu'à creuser le cœur du Soleil
 
-Jouable hors ligne. Aucun compte requis. Créé par le petit studio indépendant Studio.grane."""),
+Jouable hors ligne. Aucun compte requis. Gratuit, avec des vidéos bonus facultatives et un achat facultatif. Créé par le petit studio indépendant Studio.grane."""),
 'es-ES': dict(
  title="Dirtshot: Taladro en picado", short="¡Lanza un taladro cohete bajo tierra, cava túneles y vuela a otros planetas!",
  sub="Bucea, perfora y vuela lejos", promo="Guía un taladro pesado desde el cielo hasta el subsuelo, consigue gemas y construye un cohete hacia nuevos planetas, hasta el Sol.",
@@ -125,7 +125,7 @@ MEJORA Y EXPLORA
 • Construye un cohete pieza a pieza y vuela a nuevos planetas con sus propias lunas
 • El gran objetivo: mejorar tu taladro hasta perforar el núcleo del Sol
 
-Se juega sin conexión. Sin cuenta. Hecho por el pequeño estudio indie Studio.grane."""),
+Se juega sin conexión. Sin cuenta. Gratis, con videos de recompensa opcionales y una compra opcional. Hecho por el pequeño estudio indie Studio.grane."""),
 'es-419': dict(
  title="Dirtshot: Taladro en picada", short="¡Lanza un taladro cohete bajo tierra, cava túneles y vuela a otros planetas!",
  sub="Clávate, perfora y vuela lejos", promo="Guía un taladro pesado desde el cielo hasta el subsuelo, junta gemas y construye un cohete hacia nuevos planetas, hasta el Sol.",
@@ -150,7 +150,7 @@ MEJORA Y EXPLORA
 • Construye un cohete pieza por pieza y vuela a nuevos planetas con sus propias lunas
 • La gran meta: mejorar tu taladro hasta perforar el núcleo del Sol
 
-Se juega sin conexión. Sin cuenta. Hecho por el pequeño estudio indie Studio.grane."""),
+Se juega sin conexión. Sin cuenta. Gratis, con videos de recompensa opcionales y una compra opcional. Hecho por el pequeño estudio indie Studio.grane."""),
 'pt-BR': dict(
  title="Dirtshot: Broca Mergulhadora", short="Mergulhe uma broca-foguete na terra, cave túneis e voe para novos planetas!",
  sub="Mergulhe, perfure, voe longe", promo="Guie uma broca pesada do céu para dentro da terra, colete gemas e construa um foguete rumo a novos planetas – até o Sol.",
@@ -175,7 +175,7 @@ MELHORE E EXPLORE
 • Construa um foguete peça por peça e voe para novos planetas com suas próprias luas
 • O grande objetivo: melhorar sua broca até perfurar o núcleo do Sol
 
-Joga offline. Sem conta. Feito pelo pequeno estúdio indie Studio.grane."""),
+Joga offline. Sem conta. Grátis, com vídeos de recompensa opcionais e uma compra opcional. Feito pelo pequeno estúdio indie Studio.grane."""),
 }
 LIM = dict(title=30, short=80, sub=30, promo=170, kw=100, body=4000)
 out = {}; bad = 0

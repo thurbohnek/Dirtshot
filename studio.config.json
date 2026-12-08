@@ -39,7 +39,8 @@
   },
   "site": {
     "$comment": "live = where the apps fetch quiet updates of the game (Cloudflare Pages, studio.grane.app/<path>/); the page there is app/dist/index.html from branch live (Stable .github/games-live.json).",
-    "live": "https://studio.grane.app/dirtshot/"
+    "live": "https://studio.grane.app/dirtshot/",
+    "privacy": "https://studio.grane.app/dirtshot/privacy.html"
   },
   "stats": "feedback-only",
   "statsAsk": true,
