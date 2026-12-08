@@ -37,6 +37,7 @@
     "orientation": "portrait"
   },
   "stats": "feedback-only",
+  "statsAsk": true,
   "products": {
     "$comment": "Store product ids. consumable = can be bought again.",
     "consumable": [],
