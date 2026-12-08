@@ -5,7 +5,7 @@
 //    - anonymous stats: the app runs at https://localhost (Android) / capacitor://localhost (iPhone), which the game treats as
 //      a developer machine and turns stats off. In the app they stay on.
 //    - the "start" event reports app-android / app-ios instead of localhost as host.
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -23,22 +23,31 @@ const NATIVE = `(window.Capacitor && window.Capacitor.isNativePlatform && window
 patch(`/^(localhost|127\\.)/.test(location.hostname)`, `(!${NATIVE} && /^(localhost|127\\.)/.test(location.hostname))`, 'stats on in app');
 patch(`host: location.hostname || 'artifact'`, `host: (${NATIVE} ? 'app-' + window.Capacitor.getPlatform() : location.hostname) || 'artifact'`, 'host label');
 
-// Fonts
+// Fonts. app/fonts-cache.css keeps the built-in font CSS for the current Google Fonts link (first line = the link), so the
+// page can be rebuilt where Google Fonts can't be reached (chats) and comes out byte-identical. A new link fetches again.
 const link = html.match(/<link rel="stylesheet" href="(https:\/\/fonts\.googleapis\.com\/[^"]+)">/);
 if (link && !process.env.SKIP_FONTS) {
-  const UA = 'Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Mobile Safari/537.36';
-  const css = await (await fetch(link[1].replace(/&amp;/g, '&'), { headers: { 'User-Agent': UA } })).text();
-  // keep only the latin and latin-ext subsets (the game's text is English; ext covers accented letters)
-  const blocks = css.split(/(?=\/\* )/).filter(b => /^\/\* (latin|latin-ext) \*\//.test(b));
-  if (!blocks.length) throw new Error('No font blocks found:\n' + css.slice(0, 400));
+  const cacheFile = join(here, 'fonts-cache.css');
+  const cached = existsSync(cacheFile) ? readFileSync(cacheFile, 'utf8') : '';
   let out = '';
-  for (const b of blocks) {
-    const url = (b.match(/url\((https:[^)]+)\)/) || [])[1];
-    const buf = Buffer.from(await (await fetch(url)).arrayBuffer());
-    out += b.replace(url, `data:font/woff2;base64,${buf.toString('base64')}`);
+  if (cached.startsWith('/*@' + link[1] + '*/\n')) {
+    out = cached.slice(cached.indexOf('\n') + 1);
+    console.log(`Fonts built in from app/fonts-cache.css (${Math.round(out.length / 1024)} KB)`);
+  } else {
+    const UA = 'Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Mobile Safari/537.36';
+    const css = await (await fetch(link[1].replace(/&amp;/g, '&'), { headers: { 'User-Agent': UA } })).text();
+    // keep only the latin and latin-ext subsets (the game's text is English; ext covers accented letters)
+    const blocks = css.split(/(?=\/\* )/).filter(b => /^\/\* (latin|latin-ext) \*\//.test(b));
+    if (!blocks.length) throw new Error('No font blocks found:\n' + css.slice(0, 400));
+    for (const b of blocks) {
+      const url = (b.match(/url\((https:[^)]+)\)/) || [])[1];
+      const buf = Buffer.from(await (await fetch(url)).arrayBuffer());
+      out += b.replace(url, `data:font/woff2;base64,${buf.toString('base64')}`);
+    }
+    writeFileSync(cacheFile, '/*@' + link[1] + '*/\n' + out);
+    console.log(`Fonts built in: ${blocks.length} files, ${Math.round(out.length / 1024)} KB (saved to app/fonts-cache.css)`);
   }
-  html = html.replace(link[0], `<style>/* fonts built in for the app */\n${out}</style>`);
-  console.log(`Fonts built in: ${blocks.length} files, ${Math.round(out.length / 1024)} KB`);
+  html = html.replace(link[0], () => `<style>/* fonts built in for the app */\n${out}</style>`);
 } else if (!link) console.log('No Google Fonts link found (nothing to build in)');
 
 mkdirSync(join(here, 'dist'), { recursive: true });

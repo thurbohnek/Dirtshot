@@ -16,7 +16,8 @@
     "flags",
     "age",
     "ads",
-    "iap"
+    "iap",
+    "live-update"
   ],
   "game": {
     "buildCmd": "",
@@ -35,6 +36,10 @@
     "package": "app.grane.dirtshot",
     "playLive": false,
     "orientation": "portrait"
+  },
+  "site": {
+    "$comment": "live = where the apps fetch quiet updates of the game (Cloudflare Pages, studio.grane.app/<path>/); the page there is app/dist/index.html from branch live (Stable .github/games-live.json).",
+    "live": "https://studio.grane.app/dirtshot/"
   },
   "stats": "feedback-only",
   "statsAsk": true,

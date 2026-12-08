@@ -1,4 +1,5 @@
-app/dist/
+app/dist/*
+!app/dist/index.html
 app/android/www/
 app/android/android/
 app/android/node_modules/
