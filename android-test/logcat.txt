@@ -1,0 +1,100 @@
+12-08 23:05:26.500   522   550 I ActivityManager: Start proc 2682:com.android.chrome/u0a149 for service {com.android.chrome/org.chromium.chrome.browser.customtabs.CustomTabsConnectionService}
+12-08 23:05:27.079   522   550 I ActivityManager: Start proc 2773:com.google.android.webview:webview_service/u0a134 for service {com.google.android.webview/org.chromium.android_webview.services.VariationsSeedServer}
+12-08 23:05:30.318   522   788 W JobServiceContext: Sending onNetworkChanged for a job that isn't started. JobStatus{9e47cc #u0a134/83 com.google.android.webview/org.chromium.android_webview.services.AwVariationsSeedFetcher u=0 s=10134 NET CHARGING READY}
+12-08 23:05:33.697   522   550 I ActivityManager: Start proc 3515:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {app.grane.dirtshot/org.chromium.content.app.SandboxedProcessService0:0}
+12-08 23:05:33.978  3515  3515 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-08 23:05:34.300   522   550 I ActivityManager: Start proc 3585:com.google.android.webview:webview_apk/u0a134 for service {com.google.android.webview/org.chromium.android_webview.nonembedded.AwComponentUpdateService}
+12-08 23:05:34.550  3411  3411 D Capacitor: Starting BridgeActivity
+12-08 23:05:34.564  3411  3411 D Capacitor: Registering plugin instance: CapacitorCookies
+12-08 23:05:34.566  3411  3411 D Capacitor: Registering plugin instance: WebView
+12-08 23:05:34.571  3411  3411 D Capacitor: Registering plugin instance: CapacitorHttp
+12-08 23:05:34.571  3411  3411 D Capacitor: Registering plugin instance: SystemBars
+12-08 23:05:34.571  3411  3411 D Capacitor: Registering plugin instance: AdMob
+12-08 23:05:34.574  3411  3411 D Capacitor: Registering plugin instance: App
+12-08 23:05:34.574  3411  3411 D Capacitor: Registering plugin instance: Filesystem
+12-08 23:05:34.575  3411  3411 D Capacitor: Registering plugin instance: AgeSignals
+12-08 23:05:34.575  3411  3411 D Capacitor: Registering plugin instance: AppReview
+12-08 23:05:34.575  3411  3411 D Capacitor: Registering plugin instance: Purchases
+12-08 23:05:34.585  3411  3411 W Capacitor: Unable to read file at path public/plugins
+12-08 23:05:34.588  3411  3411 D Capacitor: Loading app at https://localhost
+12-08 23:05:34.625  3411  3411 D Capacitor: App started
+12-08 23:05:34.628  3411  3411 D Capacitor/AppPlugin: Firing change: true
+12-08 23:05:34.628  3411  3411 V Capacitor/AppPlugin: Notifying listeners for event appStateChange
+12-08 23:05:34.628  3411  3411 D Capacitor/AppPlugin: No listeners found for event appStateChange
+12-08 23:05:34.628  3411  3411 D Capacitor: App resumed
+12-08 23:05:34.716  3411  3501 D Capacitor: Handling local request: https://localhost/
+12-08 23:05:35.018  3411  3411 V Capacitor/AppPlugin: Notifying listeners for event pause
+12-08 23:05:35.018  3411  3411 D Capacitor/AppPlugin: No listeners found for event pause
+12-08 23:05:35.031  3411  3411 D Capacitor: App paused
+12-08 23:05:35.034  3411  3411 D Capacitor/AppPlugin: Firing change: false
+12-08 23:05:35.037  3411  3411 V Capacitor/AppPlugin: Notifying listeners for event appStateChange
+12-08 23:05:35.037  3411  3411 D Capacitor/AppPlugin: No listeners found for event appStateChange
+12-08 23:05:35.037  3411  3411 D Capacitor: App stopped
+12-08 23:05:35.037  3411  3411 D Capacitor: Saving instance state!
+12-08 23:05:35.041  3411  3411 D Capacitor: App destroyed
+12-08 23:05:35.212  3585  3679 W cr_AWNetworkFetcherTask: 	at org.chromium.android_webview.nonembedded.NetworkFetcherTask.download(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:48)
+12-08 23:05:35.228  3411  3411 D Capacitor: Starting BridgeActivity
+12-08 23:05:35.230  3411  3411 D Capacitor: Registering plugin instance: CapacitorCookies
+12-08 23:05:35.230  3411  3411 D Capacitor: Registering plugin instance: WebView
+12-08 23:05:35.231  3411  3411 D Capacitor: Registering plugin instance: CapacitorHttp
+12-08 23:05:35.231  3411  3411 D Capacitor: Registering plugin instance: SystemBars
+12-08 23:05:35.231  3411  3411 D Capacitor: Registering plugin instance: AdMob
+12-08 23:05:35.231  3411  3411 D Capacitor: Registering plugin instance: App
+12-08 23:05:35.231  3411  3411 D Capacitor: Registering plugin instance: Filesystem
+12-08 23:05:35.231  3411  3411 D Capacitor: Registering plugin instance: AgeSignals
+12-08 23:05:35.231  3411  3411 D Capacitor: Registering plugin instance: AppReview
+12-08 23:05:35.231  3411  3411 D Capacitor: Registering plugin instance: Purchases
+12-08 23:05:35.279  3411  3411 W Capacitor: Unable to read file at path public/plugins
+12-08 23:05:35.283  3411  3411 D Capacitor: Loading app at https://localhost
+12-08 23:05:35.336  3411  3500 D Capacitor: Handling local request: https://localhost/
+12-08 23:05:35.342  3411  3411 D Capacitor: App started
+12-08 23:05:35.344  3411  3411 D Capacitor/AppPlugin: Firing change: true
+12-08 23:05:35.344  3411  3411 V Capacitor/AppPlugin: Notifying listeners for event appStateChange
+12-08 23:05:35.344  3411  3411 D Capacitor/AppPlugin: No listeners found for event appStateChange
+12-08 23:05:35.344  3411  3411 D Capacitor: App resumed
+12-08 23:05:35.504  3411  3411 W cr_AwContents: 	at org.chromium.android_webview.AwContents.m(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:10)
+12-08 23:05:35.504  3411  3411 W cr_AwContents: 	at org.chromium.android_webview.AwContents.h(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:2)
+12-08 23:05:35.504  3411  3411 W cr_AwContents: 	at com.android.webview.chromium.WebViewChromium.evaluateJavaScript(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:37)
+12-08 23:05:35.504  3411  3411 W cr_AwContents: 	at com.getcapacitor.plugin.SystemBars.lambda$injectSafeAreaCSS$5(SystemBars.java:278)
+12-08 23:05:35.504  3411  3411 W cr_AwContents: 	at com.getcapacitor.plugin.SystemBars.$r8$lambda$TNHKhinwCcf5MkP4ahZdrUqtU1k(Unknown Source:0)
+12-08 23:05:35.504  3411  3411 W cr_AwContents: 	at com.getcapacitor.plugin.SystemBars$$ExternalSyntheticLambda2.run(D8$$SyntheticClass:0)
+12-08 23:05:35.533  3411  3411 W cr_AwContents: 	at org.chromium.android_webview.AwContents.m(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:10)
+12-08 23:05:35.533  3411  3411 W cr_AwContents: 	at org.chromium.android_webview.AwContents.h(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:2)
+12-08 23:05:35.533  3411  3411 W cr_AwContents: 	at com.android.webview.chromium.WebViewChromium.evaluateJavaScript(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:37)
+12-08 23:05:35.533  3411  3411 W cr_AwContents: 	at com.getcapacitor.plugin.SystemBars.lambda$injectSafeAreaCSS$5(SystemBars.java:278)
+12-08 23:05:35.533  3411  3411 W cr_AwContents: 	at com.getcapacitor.plugin.SystemBars.$r8$lambda$TNHKhinwCcf5MkP4ahZdrUqtU1k(Unknown Source:0)
+12-08 23:05:35.533  3411  3411 W cr_AwContents: 	at com.getcapacitor.plugin.SystemBars$$ExternalSyntheticLambda2.run(D8$$SyntheticClass:0)
+12-08 23:05:35.533  3411  3411 W cr_AwContents: 	at org.chromium.android_webview.AwContents.m(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:10)
+12-08 23:05:35.533  3411  3411 W cr_AwContents: 	at org.chromium.android_webview.AwContents.h(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:2)
+12-08 23:05:35.533  3411  3411 W cr_AwContents: 	at com.android.webview.chromium.WebViewChromium.evaluateJavaScript(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:37)
+12-08 23:05:35.533  3411  3411 W cr_AwContents: 	at com.getcapacitor.cordova.MockCordovaWebViewImpl.lambda$eval$0(MockCordovaWebViewImpl.java:189)
+12-08 23:05:35.533  3411  3411 W cr_AwContents: 	at com.getcapacitor.cordova.MockCordovaWebViewImpl.$r8$lambda$4KdV8CYlWQxu6zbahMKlKsvDFpM(Unknown Source:0)
+12-08 23:05:35.533  3411  3411 W cr_AwContents: 	at com.getcapacitor.cordova.MockCordovaWebViewImpl$$ExternalSyntheticLambda1.run(D8$$SyntheticClass:0)
+12-08 23:05:35.811  3411  3411 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-08 23:05:35.811  3411  3411 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 33729865, pluginId: WebView, methodName: getServerBasePath
+12-08 23:05:35.811  3411  3411 V Capacitor: callback: 33729865, pluginId: WebView, methodName: getServerBasePath, methodData: {}
+12-08 23:05:37.750  3411  3411 I Capacitor/Console: File:  - Line 333 - Msg: {"path":"public"}
+12-08 23:05:37.751  3411  3411 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-08 23:05:37.752  3411  3411 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 33729866, pluginId: Filesystem, methodName: readdir
+12-08 23:05:37.752  3411  3411 V Capacitor: callback: 33729866, pluginId: Filesystem, methodName: readdir, methodData: {"path":"snapshots","directory":"DATA"}
+12-08 23:05:37.821  3411  3411 D Capacitor: Sending plugin error: {"save":false,"callbackId":"33729866","pluginId":"Filesystem","methodName":"readdir","success":false,"error":{"message":"'readdir' failed because file at '\/data\/user\/0\/app.grane.dirtshot\/files\/snapshots\/' does not exist.","code":"OS-PLUG-FILE-0008"}}
+12-08 23:05:43.858  3411  3411 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-08 23:05:43.862  3411  3411 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 33729867, pluginId: AgeSignals, methodName: isAvailable
+12-08 23:05:43.862  3411  3411 V Capacitor: callback: 33729867, pluginId: AgeSignals, methodName: isAvailable, methodData: {}
+12-08 23:05:43.891  3411  3411 E Capacitor/Console: File:  - Line 330 - Msg: [object Object]
+12-08 23:05:44.248  3411  3500 D Capacitor: Handling local request: https://localhost/favicon.ico
+12-08 23:05:45.187  3411  3411 I Capacitor/Console: File:  - Line 333 - Msg: {"available":true}
+12-08 23:05:45.187  3411  3411 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-08 23:05:45.188  3411  3411 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 33729868, pluginId: AgeSignals, methodName: getRegulatoryRequirements
+12-08 23:05:45.188  3411  3411 V Capacitor: callback: 33729868, pluginId: AgeSignals, methodName: getRegulatoryRequirements, methodData: {}
+12-08 23:05:45.311  3411  3411 E AgeSignals: io.capawesome.capacitorjs.plugins.agesignals.classes.CustomException: The Play Store app needs to be updated.
+12-08 23:05:45.311  3411  3411 E AgeSignals: 	at io.capawesome.capacitorjs.plugins.agesignals.classes.CustomExceptions.<clinit>(CustomExceptions.java:22)
+12-08 23:05:45.311  3411  3411 E AgeSignals: 	at io.capawesome.capacitorjs.plugins.agesignals.AgeSignals.mapException(AgeSignals.java:238)
+12-08 23:05:45.311  3411  3411 E AgeSignals: 	at io.capawesome.capacitorjs.plugins.agesignals.AgeSignals.lambda$getRegulatoryRequirements$3(AgeSignals.java:57)
+12-08 23:05:45.311  3411  3411 E AgeSignals: 	at io.capawesome.capacitorjs.plugins.agesignals.AgeSignals.$r8$lambda$etW3LBPLSGFDHlxpNAsAKbdN8O4(Unknown Source:0)
+12-08 23:05:45.311  3411  3411 E AgeSignals: 	at io.capawesome.capacitorjs.plugins.agesignals.AgeSignals$$ExternalSyntheticLambda5.onFailure(D8$$SyntheticClass:0)
+12-08 23:05:45.315  3411  3411 D Capacitor: Sending plugin error: {"save":false,"callbackId":"33729868","pluginId":"AgeSignals","methodName":"getRegulatoryRequirements","success":false,"error":{"message":"The Play Store app needs to be updated.","code":"PLAY_STORE_VERSION_OUTDATED"}}
+12-08 23:05:45.638  3411  3411 E Capacitor/Console: File:  - Line 330 - Msg: [object Object]
+12-08 23:05:46.416  3411  3500 D Capacitor: Handling local request: https://localhost/index.html
+12-08 23:05:55.833  3411  3500 D Capacitor: Handling local request: https://localhost/
+12-08 23:05:59.535  4277  4801 I cr_CronetUrlRequestContext: destroyNativeStreamLocked org.chromium.net.impl.CronetBidirectionalStream@ed901d2
