@@ -1,5 +1,5 @@
 {
-  "$comment": "Studio kit settings (studio-kit/README.md). Everything here is public. Dirtshot uses the kit's Studio.grane intro and the Send feedback box (\"stats\": \"feedback-only\" – Dirtshot sends its own play stats, AN in index.html); the rest of the kit comes when the apps move to the kit. Build: node studio-kit/build/studio-build.mjs (puts the kit into index.html between <!--studio-kit:start/end--> – run it after changing index.html).",
+  "$comment": "Studio kit settings (studio-kit/README.md). Everything here is public. Dirtshot uses the kit's intro, the Send feedback box (\"stats\": \"feedback-only\" – Dirtshot sends its own play stats, AN in index.html), cloud backup + restore code (the save dirtshot.v2 is under the prefix), switches, age support, AdMob ads and RevenueCat purchases (all off until studio_flags ads_*/store_* are on). Build: node studio-kit/build/studio-build.mjs (puts the kit into index.html between <!--studio-kit:start/end--> – run it after changing index.html).",
   "id": "dirtshot",
   "name": "Dirtshot",
   "fullName": "Dirtshot: Drill Dive",
@@ -10,7 +10,13 @@
   "intro": true,
   "modules": [
     "intro",
-    "stats"
+    "stats",
+    "cloud",
+    "cloud-ui",
+    "flags",
+    "age",
+    "ads",
+    "iap"
   ],
   "game": {
     "buildCmd": "",
@@ -31,6 +37,13 @@
     "orientation": "portrait"
   },
   "stats": "feedback-only",
+  "products": {
+    "$comment": "Store product ids. consumable = can be bought again.",
+    "consumable": [],
+    "oneTime": [
+      "dirtshot_gems2x"
+    ]
+  },
   "supabase": {
     "url": "https://aagsijugicoyvrjpbwfk.supabase.co",
     "key": "sb_publishable_Kzy-J-6VZMON4a6B-4IOqA_ENuDzXmj"

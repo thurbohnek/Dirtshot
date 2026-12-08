@@ -16,6 +16,14 @@ on:
         description: 'versionName'
         required: true
         default: '1.0'
+      purchases:
+        description: 'Include purchases (RevenueCat plugin)'
+        type: boolean
+        default: false
+      ads:
+        description: 'Include AdMob ads (admob.androidAppId in studio.config.json)'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -45,6 +53,8 @@ jobs:
         env:
           VERSION_CODE: ${{ inputs.version_code }}
           VERSION_NAME: ${{ inputs.version_name }}
+          WITH_PURCHASES: ${{ inputs.purchases && '1' || '' }}
+          WITH_ADS: ${{ inputs.ads && '1' || '' }}
         run: |
           set -o pipefail
           { npm install --no-audit --no-fund && bash scripts/prepare.sh; } 2>&1 | tee build.log
