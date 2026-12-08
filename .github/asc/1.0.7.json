@@ -1,0 +1,15 @@
+{
+ "build": "2612081203",
+ "whatsNew": {
+  "en-US": "• Much smoother: big performance pass, especially when drilling through buildings and big blasts\n• A faster start: pick your controls and dive straight in\n• New: optional video for extra gems after a run, Double Gems, and a backup & restore code\n• You choose whether to share anonymous play stats",
+  "no": "• Mye jevnere: stor ytelsesrunde, særlig når du borer gjennom bygninger og store smell\n• Raskere start: velg styring og stup rett inn\n• Nytt: valgfri video for ekstra edelsteiner etter et løp, Double Gems og kode for sikkerhetskopi\n• Du velger selv om du vil dele anonym spillstatistikk",
+  "de-DE": "• Viel flüssiger: große Leistungsrunde, besonders beim Bohren durch Gebäude und bei großen Explosionen\n• Schnellerer Start: Steuerung wählen und direkt loslegen\n• Neu: optionales Video für Extra-Edelsteine nach einem Lauf, Double Gems und ein Backup-Code\n• Du entscheidest, ob du anonyme Spielstatistiken teilst",
+  "fr-FR": "• Beaucoup plus fluide : grosse optimisation, surtout en perçant les bâtiments et lors des grosses explosions\n• Démarrage plus rapide : choisissez vos contrôles et plongez\n• Nouveau : vidéo facultative pour des gemmes en plus, Double Gems et un code de sauvegarde\n• Vous choisissez de partager ou non des statistiques anonymes",
+  "es-ES": "• Mucho más fluido: gran mejora de rendimiento, sobre todo al perforar edificios y en grandes explosiones\n• Inicio más rápido: elige los controles y lánzate\n• Nuevo: vídeo opcional para gemas extra tras una partida, Double Gems y código de copia de seguridad\n• Tú decides si compartes estadísticas anónimas",
+  "es-MX": "• Mucho más fluido: gran mejora de rendimiento, sobre todo al perforar edificios y en grandes explosiones\n• Inicio más rápido: elige los controles y lánzate\n• Nuevo: video opcional para gemas extra tras una partida, Double Gems y código de respaldo\n• Tú decides si compartes estadísticas anónimas",
+  "pt-BR": "• Muito mais fluido: grande melhoria de desempenho, principalmente ao perfurar prédios e em grandes explosões\n• Início mais rápido: escolha os controles e mergulhe\n• Novo: vídeo opcional para gemas extras após uma corrida, Double Gems e código de backup\n• Você escolhe se compartilha estatísticas anônimas"
+ },
+ "iaps": [
+  "dirtshot_gems2x"
+ ]
+}
