@@ -5,5 +5,5 @@ app/android/android/
 app/android/node_modules/
 app/android/package-lock.json
 .studio/
-dist/
+/dist/
 studio-kit/node_modules/
