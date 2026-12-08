@@ -1,0 +1,42 @@
+{
+  "products": [
+    {
+      "id": "dirtshot_gems2x",
+      "type": "NON_CONSUMABLE",
+      "ref": "Double gems (permanent)",
+      "price": "4.99",
+      "reviewNote": "One-time purchase. Every run gives twice the gems, forever, and full-screen ads are no longer shown. Buy it in Settings (gear on the main menu) under 'Double gems forever'. 'Restore purchases' is in the same list.",
+      "screenshot": ".github/asc/iap/dirtshot_gems2x.png",
+      "loc": {
+        "en-US": {
+          "name": "Double Gems",
+          "desc": "Twice the gems from every run, forever. No pop-up ads."
+        },
+        "no": {
+          "name": "Doble edelsteiner",
+          "desc": "Dobbelt så mange edelsteiner, for alltid. Uten reklame."
+        },
+        "de-DE": {
+          "name": "Doppelte Edelsteine",
+          "desc": "Doppelte Edelsteine für immer. Ohne Vollbild-Werbung."
+        },
+        "fr-FR": {
+          "name": "Gemmes doublées",
+          "desc": "Deux fois plus de gemmes, à vie. Sans pubs plein écran."
+        },
+        "es-ES": {
+          "name": "Gemas dobles",
+          "desc": "El doble de gemas para siempre. Sin anuncios completos."
+        },
+        "es-MX": {
+          "name": "Gemas dobles",
+          "desc": "El doble de gemas para siempre. Sin anuncios completos."
+        },
+        "pt-BR": {
+          "name": "Gemas em dobro",
+          "desc": "O dobro de gemas para sempre. Sem anúncios em tela."
+        }
+      }
+    }
+  ]
+}
