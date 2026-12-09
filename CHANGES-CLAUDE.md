@@ -1,5 +1,13 @@
 # Endringer fra Claude-chatter (nyeste øverst)
 
+## 2026-12-09 – reklamesjekk (v322, studio-kit 1.4.7)
+- studio-kit 1.4.7 installert (`Studio.ads.busy`, live-oppdatering laster aldri på nytt bak en reklame).
+- Video etter en runde (+◆): belønningen gis bare én gang og bare når videoen ble sett ferdig, med beløpet knappen lovet. Etter videoen kommer et tydelig kort («Thanks for watching! + ◆ X, added to your bank – now ◆ Y»). Før var det bare en liten linje i sluttkortet.
+- Video som ikke blir sett ferdig: et kort sier at ingenting ble lagt til, og knappen kommer tilbake.
+- Fullskjermsreklame (`Studio.goodMoment`) etter rekord/oppdrag hoppes over når en video nettopp har vist (`adBusy`/`Studio.ads.busy`). Før kunne den komme rett etter belønningsvideoen.
+- Sjekket i koden: videoen vises bare på sluttskjermen (`run` er false). `visibilitychange` → `pause()` gjør derfor ingenting under videoen, og Dirtshot betaler ikke for tid borte.
+- Testet med Playwright (iPhone 14, falsk video som skjuler siden i 70 s): fullført og avbrutt video, ingen dobbel belønning, ingen pausemeny, ny runde starter. Dirtshot har ingen egne testskript.
+
 ## 2026-12-09 – Dirtshot-chatten (spillfeil og ytelse, v307–v320)
 Alt dette er allerede i `main` og `live` (v321 bygget av den felles chatten).
 - v320: Pariserhjul og vindmøller fryses i vinkelen fra første treff, og vinkelen lagres (`t` i `WSG.bld`). Før falt gondoler ned igjen hver runde.
