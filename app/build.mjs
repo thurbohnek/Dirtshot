@@ -1,10 +1,8 @@
 // Builds the app version of Dirtshot: app/dist/index.html from ../index.html (the web game stays untouched).
 //   node app/build.mjs
 // 1. Google Fonts are downloaded and put inside the file, so the app looks right offline (the web version keeps the link).
-// 2. Small app-only patches (each must match exactly, otherwise the build stops so a game change cannot silently break it):
-//    - anonymous stats: the app runs at https://localhost (Android) / capacitor://localhost (iPhone), which the game treats as
-//      a developer machine and turns stats off. In the app they stay on.
-//    - the "start" event reports app-android / app-ios instead of localhost as host.
+// 2. (v323) No app-only patches any more: anonymous stats are sent by the kit's stats module, which knows the app itself
+//    (S.native: stats on at https://localhost / capacitor://localhost, host and device = app-ios / app-android).
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -19,9 +17,6 @@ function patch(from, to, what) {
   if (n !== 1) throw new Error(`App patch "${what}": expected 1 match, found ${n}`);
   html = html.replace(from, to);
 }
-const NATIVE = `(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform())`;
-patch(`/^(localhost|127\\.)/.test(location.hostname)`, `(!${NATIVE} && /^(localhost|127\\.)/.test(location.hostname))`, 'stats on in app');
-patch(`host: location.hostname || 'artifact'`, `host: (${NATIVE} ? 'app-' + window.Capacitor.getPlatform() : location.hostname) || 'artifact'`, 'host label');
 
 // Fonts. app/fonts-cache.css keeps the built-in font CSS for the current Google Fonts link (first line = the link), so the
 // page can be rebuilt where Google Fonts can't be reached (chats) and comes out byte-identical. A new link fetches again.

@@ -1,5 +1,5 @@
 {
-  "$comment": "Studio kit settings (studio-kit/README.md). Everything here is public. Dirtshot uses the kit's intro, the Send feedback box (\"stats\": \"feedback-only\" – Dirtshot sends its own play stats, AN in index.html), cloud backup + restore code (the save dirtshot.v2 is under the prefix), switches, age support, AdMob ads and RevenueCat purchases (all off until studio_flags ads_*/store_* are on). Build: node studio-kit/build/studio-build.mjs (puts the kit into index.html between <!--studio-kit:start/end--> – run it after changing index.html).",
+  "$comment": "Studio kit settings (studio-kit/README.md). Everything here is public. Dirtshot uses the kit's intro, anonymous play stats (start/beat/hide from the kit since v323; Dirtshot adds hooks.statsInfo and its own run/progress/upgrade rows via Studio.stats.event, AN in index.html), the Send feedback box, cloud backup + restore code (the save dirtshot.v2 is under the prefix), switches, age support, AdMob ads and RevenueCat purchases (all off until studio_flags ads_*/store_* are on). Build: node studio-kit/build/studio-build.mjs (puts the kit into index.html between <!--studio-kit:start/end--> – run it after changing index.html).",
   "id": "dirtshot",
   "name": "Dirtshot",
   "fullName": "Dirtshot: Drill Dive",
@@ -42,7 +42,6 @@
     "live": "https://studio.grane.app/dirtshot/",
     "privacy": "https://studio.grane.app/dirtshot/privacy.html"
   },
-  "stats": "feedback-only",
   "statsAsk": true,
   "products": {
     "$comment": "Store product ids. consumable = can be bought again.",

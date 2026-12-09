@@ -1,5 +1,14 @@
 # Endringer fra Claude-chatter (nyeste øverst)
 
+## 2026-12-09 – riktig statistikk (v323)
+- Dirtshot bruker nå kitets statistikkmodul som Molten/Quack/Crusher: `"stats": "feedback-only"` er fjernet fra `studio.config.json` (`"statsAsk": true` beholdt). Kitet sender `start`, `beat` hvert 60. s og `hide` med `play` (synlige sekunder i økta, menyer med, står stille når appen er skjult) og `game` (sekunder i en runde), samme player/session/device/ver som de andre spillene, og host/device `app-ios`/`app-android` i appene.
+- `Studio.hooks.statsInfo` gir gv (spillversjon), best, deep, bank, planet, pmax, tut, runs, where og fps.
+- Egne rader (run, progress, upgrade, tutorial, milestone, error, ad) går via `Studio.stats.event` (samme spiller og økt). Egen sending, egen beat/start, egne flush- og feillyttere er fjernet (ingen dobbeltsending). `ad`-raden ble aldri sendt før (`AN.ev` fantes ikke) – nå gjør den det.
+- `run` sendes nå også ved Quit og Restart (før bare når boret døde).
+- Gammel spillerkode `dirtshot.pid` kan ikke bli kitets kode i samme økt (kitet leser sin før spillet kjører), så en rad `pid-merge` {old} kobler den gamle koden til den nye én gang (bare etter Ja), og så slettes `dirtshot.pid`.
+- `app/build.mjs`: app-patchene for statistikk er fjernet (kitet kjenner appen selv).
+- Testet med Playwright (iPhone 14, page.clock): ingenting før samtykke; etter Ja: stats-on, start, pid-merge, beat play=60, run+progress med samme spiller/økt, hide; skjult tid telles ikke. Ja-knappen gir én start; falsk Capacitor gir `app-ios`.
+
 ## 2026-12-09 – reklamesjekk (v322, studio-kit 1.4.7)
 - studio-kit 1.4.7 installert (`Studio.ads.busy`, live-oppdatering laster aldri på nytt bak en reklame).
 - Video etter en runde (+◆): belønningen gis bare én gang og bare når videoen ble sett ferdig, med beløpet knappen lovet. Etter videoen kommer et tydelig kort («Thanks for watching! + ◆ X, added to your bank – now ◆ Y»). Før var det bare en liten linje i sluttkortet.
