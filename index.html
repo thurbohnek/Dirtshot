@@ -300,7 +300,7 @@ canvas.dshow { display: block; width: 100%; cursor: grab; touch-action: none; } 
   <div class="nsheet">
     <div class="nbest"><span>Best <b id="sBest">0 m</b></span><span id="nPlanet"></span><span>Deepest <b id="sDeep">0 m</b></span></div>
     <button class="btn" id="bGo">DRILL!</button>
-    <button class="nbs nwide" id="bDaily"><span>Daily run</span><small id="dailyS"></small></button>
+    <button class="nbs nwide" id="bDaily" hidden style="display:none"><span>Daily run</span><small id="dailyS"></small></button>
     <button class="ncard nrkc" id="nRk" hidden></button>
     <button class="ncard ngoalc" id="nNext" hidden></button>
     <div class="nnav">
@@ -2342,7 +2342,7 @@ const ACH = [['wreck', 'Wrecking Ball', 'Knock down your first building', s => s
   ['avl3', 'Snowball', 'Set off 3 avalanches', s => s.avl >= 3, 200], ['ride5', 'Lava Surfer', 'Ride 5 volcano eruptions', s => s.ride >= 5, 300], ['xc10', 'Crystal Hunter', 'Find 10 crystal caves', s => s.xcav >= 10, 300],
   ['sty1k', 'Showboat', 'Score 1000 style points in total', s => s.style >= 1000, 300], ['perf100', 'Perfectionist', 'Land 100 perfect dives', s => s.perf >= 100, 300], ['core', 'Core Breaker', "Drill through the Earth's core", s => s.coreN >= 1, 300],
   ['mach3', 'Hypersonic', 'Hit Mach 3 in the atmosphere', s => s.maxMach >= 3, 400], ['moon', 'One Small Step', 'Land on the moon', s => s.moonLand >= 1, 500], ['orbit', 'Orbiter', 'Complete a full orbit', s => s.orbits >= 1, 300],
-  ['deep1k', 'Deep Digger', 'Drill 1000 m deep', () => SV.deep >= 1000, 200], ['far10k', 'Long Hauler', 'Travel 10 000 m in one run', () => SV.best >= 10000, 300], ['daily7', 'Regular', 'Play 7 daily challenges', s => s.daily >= 7, 300],
+  ['deep1k', 'Deep Digger', 'Drill 1000 m deep', () => SV.deep >= 1000, 200], ['far10k', 'Long Hauler', 'Travel 10 000 m in one run', () => SV.best >= 10000, 300],
   ['pl3', 'Heavyweight', 'Fly the rocket to Titan', () => (SV.pmax || 0) >= 3, 2000], ['pl4', 'Double Trouble', 'Reach the twin worlds of Gemini', () => (SV.pmax || 0) >= 4, 3000], ['pl5', 'Into the Fire', 'Fly the rocket to the Sun', () => (SV.pmax || 0) >= 5, 5000], ['sun', 'Heart of the Sun', 'Drill to the core of the Sun', () => !!SV.won, 20000]];
 const STK = ['bld', 'sky', 'mill', 'city', 'domino', 'under', 'veh', 'airc', 'dam', 'avl', 'ride', 'xcav', 'style', 'perf', 'flips', 'coreN', 'moonLand', 'orbits', 'daily'];
 function lifeStats() { const st = SV.st || {}, o = {}; for (const k of STK) o[k] = (st[k] || 0) + (S && !S._banked ? (S[k] || 0) : 0); o.maxMach = Math.max(st.maxMach || 0, S && S.maxMach || 0); return o; }
@@ -2386,7 +2386,7 @@ function drawExhaust(x) { if (!D || D.dead || D.tower) return; if (FAST) setAff(
   x.restore(); drawExhaust.pts = pts; }
 function xDraw(x, left, right, t, s) { exposeSweep(left, right); drawExhaust(x); drawCrystalCaves(x, left, right); drawDams(x, left, right); drawVolcanoes(x); drawTraffic(x); drawAir(x); drawAvalanche(x); if (FAST) setAff(x, cam.x, cam.y); }
 
-const VER = 'v324';
+const VER = 'v325';
 /* ================= ANONYMOUS PLAY STATS (Supabase, shared table studio_events) =================
    (v323) The kit's stats module (studio-kit/runtime/25-stats.js) sends the standard rows, exactly as in Molten Mill,
    Quackpocalypse and Crusher Run: 'start' (host = app-ios / app-android in the apps), 'beat' every 60 s and 'hide' when the app
@@ -3623,6 +3623,7 @@ $('bBuyDr').onclick = () => { const pr = drillPrice(), w = WLD(); if (SV.bank < 
 $('bAdDr').onclick = () => { const w = WLD(); w.drills = (w.drills || 0) + 3; saveSV(); try { SFX.bank(); } catch (e) {} showDrills(); };
 $('bNewW').onclick = async () => { const b = $('bNewW'); if (!b.dataset.arm) { b.dataset.arm = '1'; b.textContent = 'TAP AGAIN: WIPE THIS WORLD?'; return; } b.disabled = true; await worldWipe(); b.disabled = false; showDrills('A fresh world is ready'); };
 $('bDrOk').onclick = () => showMenu(); $('bPlayDr').onclick = () => startFree();
+/* 11.12 (v325, Ørjan): Daily run removed from the menu, its badge and its How-to-play line. The daily code stays but nothing starts it. */
 $('bDaily').onclick = () => { audio(); hold = false; reset(true); };
 $('bAgain').onclick = () => { if (MODE === 'daily') { audio(); hold = false; reset(true); } else startFree(); };
 $('nRk').onclick = () => $('bGoal').click(); $('bGoal').onclick = () => { renderGoal(); show('ovGoal'); }; $('bGoalOk').onclick = () => showMenu();
@@ -3650,7 +3651,7 @@ const GUIDE = [
   () => `<h3>Pick your controls</h3><div id="gCtl">${ctlHTML()}</div><div class="gsm">Pinch with two fingers (or + / −) to zoom. AUTO gives the camera back.</div>`,
   () => `<h3>Digging</h3><ol><li>Hit the ground <b>nose-first along the slope</b> = PERFECT DIVE and extra speed.</li><li>The earth eats your speed. <b>Pop out</b> and fly to get it back.</li><li>Watch <b>HEAT</b> and <b>HULL</b>. Water cools you, a hot drill ignites <b>gas</b>, <b>old bombs</b> blow you sky-high.</li><li>In caverns the drill falls like a rock, and soft ground caves in behind you.</li></ol>`,
   () => `<h3>Workshop and drills</h3>Spend gems in the <b>Workshop</b>: a harder tip, a stronger engine, a tougher body, wings for steering in the air – and new drill types.<br><br>You have a few <b>drills</b> per world. Every crash costs one, and everything you blew up stays blown up. Buy more drills with gems.`,
-  () => `<h3>Rocket and planets</h3><ol><li><b>Bring finds up to the surface.</b> Things you dig up only count once you carry them up.</li><li><b>Build every rocket part</b> in the Rocket menu. Each part has a task (wreck buildings, find a fuel cell…) and costs gems – tap <b>?</b> for a hint.</li><li><b>Launch</b> to the next planet. Gems are worth more there.</li></ol><div class="gsm">The Daily run is the same ground for everyone today.</div>` ];
+  () => `<h3>Rocket and planets</h3><ol><li><b>Bring finds up to the surface.</b> Things you dig up only count once you carry them up.</li><li><b>Build every rocket part</b> in the Rocket menu. Each part has a task (wreck buildings, find a fuel cell…) and costs gems – tap <b>?</b> for a hint.</li><li><b>Launch</b> to the next planet. Gems are worth more there.</li></ol>` ];
 let gI = 0, guideFirst = false;
 /* first DRILL: only the goal and the controls, then straight into the tutorial run – new players play first (most new players opened the app and never finished a run); the rest is under How to play */
 const gN = () => guideFirst ? 2 : GUIDE.length;

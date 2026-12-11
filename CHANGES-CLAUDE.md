@@ -1,5 +1,9 @@
 # Endringer fra Claude-chatter (nyeste øverst)
 
+## 2026-12-11 – Daily fjernet (v325, main + live)
+- Ørjan: «Ta bort daily». Knappen «Daily run» er skjult i menyen, merket «Regular – Play 7 daily challenges» er tatt ut av Badges (merker lagres per nøkkel, så ingenting annet flytter seg), og linjen om Daily er fjernet fra How to play. Daily-koden ligger igjen, men ingenting starter den.
+- Testet med Playwright (390×844): meny uten Daily, How to play og Progress uten «daily», ingen feil.
+
 ## 2026-12-11 – første DRILL! starter opplæringsrunden (v324, main + live)
 - Ny spiller (ikke guide, ikke tut, best 0): DRILL! starter nå opplæringsrunden (TUTREQ) med en gang. Før kom to sider «How to play»-tekst først, og den trinnvise opplæringen kjørte bare hvis man valgte «Play the tutorial run». How to play ligger fortsatt i menyen.
 - Hvorfor: statistikken (fra 1.12) har 35 spillere som aldri fullførte en runde mot 33 som gjorde det.
