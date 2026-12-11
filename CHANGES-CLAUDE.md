@@ -1,5 +1,10 @@
 # Endringer fra Claude-chatter (nyeste øverst)
 
+## 2026-12-11 – første DRILL! starter opplæringsrunden (v324, main + live)
+- Ny spiller (ikke guide, ikke tut, best 0): DRILL! starter nå opplæringsrunden (TUTREQ) med en gang. Før kom to sider «How to play»-tekst først, og den trinnvise opplæringen kjørte bare hvis man valgte «Play the tutorial run». How to play ligger fortsatt i menyen.
+- Hvorfor: statistikken (fra 1.12) har 35 spillere som aldri fullførte en runde mot 33 som gjorde det.
+- Testet med Playwright (390×844): DRILL! → tårnet med «HOLD ANYWHERE TO CHARGE», «TUTORIAL 1/4 – Point the LEFT joystick…» vises, styring virker, ingen feil. Bygget med komprimert kit.
+
 ## 2026-12-09 – riktig statistikk (v323)
 - Dirtshot bruker nå kitets statistikkmodul som Molten/Quack/Crusher: `"stats": "feedback-only"` er fjernet fra `studio.config.json` (`"statsAsk": true` beholdt). Kitet sender `start`, `beat` hvert 60. s og `hide` med `play` (synlige sekunder i økta, menyer med, står stille når appen er skjult) og `game` (sekunder i en runde), samme player/session/device/ver som de andre spillene, og host/device `app-ios`/`app-android` i appene.
 - `Studio.hooks.statsInfo` gir gv (spillversjon), best, deep, bank, planet, pmax, tut, runs, where og fps.
