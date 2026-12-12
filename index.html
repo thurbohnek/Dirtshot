@@ -1198,7 +1198,10 @@ function mat(wx, wy) { const s = surf(wx); if (wy < s) return AIR; if (wy > bed(
 /* ================= AUDIO ================= */
 let AC = null, master = null, NB = null, SOUND = true, hum = null, wind = null, budget = 0;
 SOUND = !!SV.set.snd;
-function audio() { if (!SOUND) return null; if (!AC) { try { const AC_ = window.AudioContext || window.webkitAudioContext; try { AC = new AC_({ latencyHint: 'playback' }); } catch (e) { AC = new AC_(); } const comp = AC.createDynamicsCompressor(); comp.threshold.value = -12; comp.ratio.value = 5; master = AC.createGain(); master.gain.value = 0.8; master.connect(comp).connect(AC.destination); NB = AC.createBuffer(1, AC.sampleRate * 2, AC.sampleRate); const d = NB.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; startLoops(); } catch (e) { return null; } } if (AC.state === 'suspended') AC.resume(); return AC; }
+function audio() { if (!SOUND) return null; if (!AC) { try { const AC_ = window.AudioContext || window.webkitAudioContext; try { AC = new AC_({ latencyHint: 'playback' }); } catch (e) { AC = new AC_(); } const comp = AC.createDynamicsCompressor(); comp.threshold.value = -12; comp.ratio.value = 5; master = AC.createGain(); master.gain.value = 0.8; master.connect(comp).connect(AC.destination); NB = AC.createBuffer(1, AC.sampleRate * 2, AC.sampleRate); const d = NB.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; startLoops(); } catch (e) { return null; } } if (AC.state === 'suspended' && !document.hidden) AC.resume(); return AC; }
+/* (v326, 12.12) the app put away = silence: suspend the sound when the page is hidden or goes away, wake it when it is back */
+document.addEventListener('visibilitychange', () => { try { if (!AC) return; if (document.hidden) AC.suspend(); else if (SOUND) AC.resume(); } catch (e) {} });
+addEventListener('pagehide', () => { try { AC && AC.suspend(); } catch (e) {} });
 function startLoops() { // drill: smooth motor whine + grinding noise + sub rumble (no low-frequency pulses = no tapping)
   const mk = (type, f) => { const o = AC.createOscillator(); o.type = type; o.frequency.value = f; o.start(); return o; };
   const o = mk('triangle', 170), o2 = mk('sine', 340); const f = AC.createBiquadFilter(); f.type = 'lowpass'; f.Q.value = 0.7; f.frequency.value = 900; const g = AC.createGain(); g.gain.value = 0; o.connect(f); o2.connect(f); f.connect(g); g.connect(master);
@@ -2386,7 +2389,7 @@ function drawExhaust(x) { if (!D || D.dead || D.tower) return; if (FAST) setAff(
   x.restore(); drawExhaust.pts = pts; }
 function xDraw(x, left, right, t, s) { exposeSweep(left, right); drawExhaust(x); drawCrystalCaves(x, left, right); drawDams(x, left, right); drawVolcanoes(x); drawTraffic(x); drawAir(x); drawAvalanche(x); if (FAST) setAff(x, cam.x, cam.y); }
 
-const VER = 'v325';
+const VER = 'v326';
 /* ================= ANONYMOUS PLAY STATS (Supabase, shared table studio_events) =================
    (v323) The kit's stats module (studio-kit/runtime/25-stats.js) sends the standard rows, exactly as in Molten Mill,
    Quackpocalypse and Crusher Run: 'start' (host = app-ios / app-android in the apps), 'beat' every 60 s and 'hide' when the app

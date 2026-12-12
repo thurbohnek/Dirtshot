@@ -1,5 +1,9 @@
 # Endringer fra Claude-chatter (nyeste øverst)
 
+## 2026-12-12 – ingen lyd når appen er lagt bort (main + live)
+- Samme feil som Ørjan fant i Crusher: lyden gikk videre når appen ble lagt bort. AudioContext settes nå på pause ved `visibilitychange` (skjult) og `pagehide`, og vekkes igjen når siden er synlig. I `audio()` vekkes lyden ikke lenger mens siden er skjult. Spillversjon v326.
+- Testet i Playwright: running → suspended når skjult → running når synlig, ingen feil.
+
 ## 2026-12-11 – Daily fjernet (v325, main + live)
 - Ørjan: «Ta bort daily». Knappen «Daily run» er skjult i menyen, merket «Regular – Play 7 daily challenges» er tatt ut av Badges (merker lagres per nøkkel, så ingenting annet flytter seg), og linjen om Daily er fjernet fra How to play. Daily-koden ligger igjen, men ingenting starter den.
 - Testet med Playwright (390×844): meny uten Daily, How to play og Progress uten «daily», ingen feil.
