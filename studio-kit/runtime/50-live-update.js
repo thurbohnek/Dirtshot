@@ -21,6 +21,10 @@
     WV={setServerBasePath:call('WebView','setServerBasePath'),getServerBasePath:call('WebView','getServerBasePath'),persistServerBasePath:call('WebView','persistServerBasePath')};
   const SNAP=S.ios?'NoCloud/ionic_built_snapshots':'snapshots',DIR=S.ios?'LIBRARY':'DATA';
   const url=()=>{const b=S.cfg.site.live.replace(/\/?$/,'/');return S.store.get('kit.channel','')==='beta'?b+'beta/':b;};
+  /* (1.4.10) an app whose own web origin IS the live host (Crusher Android: server.hostname studio.grane.app) never reaches
+     the website – the app serves those requests from its own files. site.livePageAndroid / site.livePageIos is then the
+     full address of the same page somewhere else (e.g. raw.githubusercontent.com of the Stable repo). */
+  const page=()=>{const o=S.android?S.cfg.site.livePageAndroid:S.ios?S.cfg.site.livePageIos:null;if(!o)return url();return S.store.get('kit.channel','')==='beta'?o.replace(/index\.html$/,'beta/index.html'):o;};
   let busy=false,cur=null,freshUntil=Date.now()+30000,hiddenAt=0;
   const hash=async t=>{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return Array.from(new Uint8Array(b).slice(0,10),x=>x.toString(16).padStart(2,'0')).join('');};
   const meta=(t,n)=>{const m=t.match(new RegExp('<meta name="'+n+'" content="([^"]*)"'));return m?m[1]:null;};
@@ -31,7 +35,7 @@
   L.check=async function(force){
     if(busy||(L.ready&&!force)||navigator.onLine===false)return false;busy=true;
     try{const ac=new AbortController(),to=setTimeout(()=>ac.abort(),20000);
-      const r=await fetch(url(),{cache:'no-store',signal:ac.signal});clearTimeout(to);if(!r.ok){log('http',r.status);return false;}
+      const r=await fetch(page(),{cache:'no-store',signal:ac.signal});clearTimeout(to);if(!r.ok){log('http',r.status);return false;}
       const t=await r.text();
       if(meta(t,'studio-game')!==S.cfg.id){log('not this game');return false;}
       const v=meta(t,'studio-version');
@@ -75,7 +79,7 @@
       const n=document.createElement('button');n.textContent='Later';n.style.cssText='border:0;border-radius:10px;padding:8px 10px;background:transparent;color:#cfd3ff;font:600 14px system-ui,sans-serif';
       const stop=e=>{e.stopPropagation();};['pointerdown','touchstart','mousedown','keydown'].forEach(k=>d.addEventListener(k,stop));
       b.onclick=e=>{e.stopPropagation();d.remove();onYes&&onYes();};n.onclick=e=>{e.stopPropagation();d.remove();onNo&&onNo();};
-      d.append(t,b,n);document.body.appendChild(d);}catch(e){}};
+      d._kitClose=()=>n.click();d.append(t,b,n);document.body.appendChild(d);}catch(e){}};
   L.restartNow=()=>{try{S.hook('save');}catch(e){}try{window.dispatchEvent(new Event('pagehide'));}catch(e){}setTimeout(()=>L.apply(),400);};
   let readyShown=null;
   setInterval(()=>{const r=L.ready;if(!r||readyShown===r||document.hidden||S.hook('canReload')===false)return;

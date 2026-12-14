@@ -1,5 +1,17 @@
 # Endringer fra Claude-chatter (nyeste øverst)
 
+## 2026-12-14 – studio-kit 1.4.11 (felles chat)
+Rettinger fra Crusher-chattens QA-liste:
+- **Tilbakeknappen:** `Studio.kitBack()` lukker kitets egne vinduer (feedback, «your stats», gjenopprettingskode og oppdateringsstriper). Statistikkspørsmålet blir stående til spilleren har svart.
+- **Skylagring:** `kit.noads` står i `KIT_KEYS`, så en gjenopprettingskode kopierer aldri «ingen reklame» videre.
+- **Uten nett ved oppstart:** reklame og butikk starter også fra bryteren som er lagret på telefonen.
+- **Belønningsvideo:** lastingen gir opp etter 15 s, med melding, og visningen etter 120 s.
+- **Gjenopprett kjøp:** `iap.restore()` gir `{ok, found}` og sier «No purchases to restore» når det ikke er noe å hente.
+- **Kjøpssperren** på 10 s gjelder bare etter et ekte kjøp, ikke etter et avbrutt kjøp.
+- **Kitets egen toast** ligger øverst, ikke over spillknappene.
+- Merk: Dirtshot har ingen egen håndtering av tilbakeknappen, og kitets app-modul er ikke med i `modules`. `kitBack` brukes derfor ikke av tilbakeknappen ennå.
+- Bygget på nytt og røyktestet: kit 1.4.11, ingen feil i konsollen, og feedback-vinduet lukkes med `kitBack`.
+
 ## 2026-12-12 – ingen lyd når appen er lagt bort (main + live)
 - Samme feil som Ørjan fant i Crusher: lyden gikk videre når appen ble lagt bort. AudioContext settes nå på pause ved `visibilitychange` (skjult) og `pagehide`, og vekkes igjen når siden er synlig. I `audio()` vekkes lyden ikke lenger mens siden er skjult. Spillversjon v326.
 - Testet i Playwright: running → suspended når skjult → running når synlig, ingen feil.
