@@ -1,5 +1,15 @@
 # Endringer fra Claude-chatter (nyeste øverst)
 
+## 2026-12-21 (2) – lettere start for nye spillere (v327, bare main/beta – ikke live)
+Ørjan ba om dette etter en gjennomgang. Bakgrunn: 32 av 50 spillere med statistikk stoppet etter høyst 3 runder, og 281 av 285 runder endte med «Hull destroyed».
+- **Opplæringen:** ingen skade så lenge den varer (`hurt()` gjør ingenting når `tut`), høyst 300 gems i den. Den henger ikke lenger på steg 1 når drillen går i bakken. Uten styring snur drillen selv opp. Den kommer tilbake (høyst 3 ganger) til spilleren har styrt selv, fra alle startknapper.
+- **Driller:** 10 i en ny verden (før 3), +7 én gang i eksisterende verdener. Pris 200 × 1,12 per kjøp, høyst 1 500 (før 1 500 × 1,15). Tom for driller: én gratis med en gang, deretter én hvert 10. minutt (`SV.fdr`). «Watch ad · +3 drills» er som før.
+- **Første runde:** banken fylles til 250 gems hvis ingen oppgradering er kjøpt (`SV.frb`, én gang).
+- **Dødsårsak:** all skade går gjennom `hurt(kind, d)`. Sluttskjermen viser f.eks. «Overheated», «Crooked hit», «Crash landing» med et tips. Statistikken `run` har nye felt `by` (årsak) og `tutr` (opplæringsrunde). `why` er uendret.
+- **Utseende:** mindre mørke i dypet (0,8 → 0,62), tydeligere opplæringstekst (vises ikke på tårnet), rekordlinjen vises bare før start, større dybde/fart, kortere tekst på Rocket.
+- **Ytelse:** oppløsningsnivået huskes mellom starter (`SV.rl`), og senkes to trinn om gangen når det er svært tregt (over 30 ms per bilde).
+- Testet med Playwright: passiv ny spiller, overoppheting, krasj, eldre lagring, tom for driller, pause, sprengninger. Ikke testet på telefon.
+
 ## 2026-12-21 – «Watch ad · +3 drills» viser nå en ekte video (felles chat)
 - Før ga knappen på Drills-skjermen 3 bor uten å vise noen reklame, og den var alltid synlig.
 - Nå: knappen vises bare når en video kan vises (`kitAds()`), +3 bor bare for en ferdig sett video (`Studio.ads.rewarded()`), kort «Thanks for watching!» / «No drills this time», hendelse `ad` med `what: 'drills'`.
