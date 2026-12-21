@@ -1,5 +1,10 @@
 # Endringer fra Claude-chatter (nyeste øverst)
 
+## 2026-12-21 – «Watch ad · +3 drills» viser nå en ekte video (felles chat)
+- Før ga knappen på Drills-skjermen 3 bor uten å vise noen reklame, og den var alltid synlig.
+- Nå: knappen vises bare når en video kan vises (`kitAds()`), +3 bor bare for en ferdig sett video (`Studio.ads.rewarded()`), kort «Thanks for watching!» / «No drills this time», hendelse `ad` med `what: 'drills'`.
+- Testet i nettleser med etterlignet reklame: skjult uten reklame, 3→6 bor etter ferdig video, ingen endring når videoen ikke fullføres, ingen feil.
+
 ## 2026-12-14 (2) – kjøpet tilbys på et godt øyeblikk (studio-kit 1.4.12, felles chat)
 - Ørjan: kjøpet («dobbel for alltid») lå bare i innstillingene. Nå tilbys det rolig i `Studio.goodMoment` via `hooks.offer`: et kort nederst med tittel, tekst, pris og «No thanks».
 - Kitets regler:
