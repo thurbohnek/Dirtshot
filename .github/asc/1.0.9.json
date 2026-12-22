@@ -1,0 +1,15 @@
+{
+  "build": "",
+  "whatsNew": {
+    "en-US": "• An easier start for new players: a safe tutorial and more drills\n• New optional one-time purchase: Double Gems\n• Small improvements and bug fixes",
+    "no": "• Lettere start for nye spillere: trygg opplæring og flere bor\n• Nytt valgfritt engangskjøp: Doble edelsteiner\n• Små forbedringer og feilrettinger",
+    "de-DE": "• Leichterer Einstieg für neue Spieler: sicheres Tutorial und mehr Bohrer\n• Neuer optionaler Einmalkauf: Doppelte Edelsteine\n• Kleine Verbesserungen und Fehlerbehebungen",
+    "fr-FR": "• Un début plus facile pour les nouveaux joueurs : tutoriel sans danger et plus de foreuses\n• Nouvel achat unique facultatif : Gemmes doublées\n• Petites améliorations et corrections",
+    "es-ES": "• Un comienzo más fácil para nuevos jugadores: tutorial sin riesgo y más taladros\n• Nueva compra única opcional: Gemas dobles\n• Pequeñas mejoras y correcciones",
+    "es-MX": "• Un comienzo más fácil para nuevos jugadores: tutorial sin riesgo y más taladros\n• Nueva compra única opcional: Gemas dobles\n• Pequeñas mejoras y correcciones",
+    "pt-BR": "• Um começo mais fácil para novos jogadores: tutorial seguro e mais brocas\n• Nova compra única opcional: Gemas em dobro\n• Pequenas melhorias e correções"
+  },
+  "iaps": [
+    "dirtshot_gems2x"
+  ]
+}

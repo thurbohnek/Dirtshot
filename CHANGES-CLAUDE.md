@@ -1,5 +1,12 @@
 # Endringer fra Claude-chatter (nyeste øverst)
 
+## 2026-12-22 – v327 lagt ut på live, kit 1.4.13, app 1.0.9 (felles chat)
+- Ørjan sa ja 22.12. Siden er bygget på nytt med studio-kit 1.4.13. Spillkoden er ikke endret.
+- Nytt i kitet: `Studio.haptic('light'|'medium'|'heavy'|'success'|'warning'|'error')` og `Studio.canHaptic()`. Virker på iPhone fra app 1.0.9, gjør ingenting ellers.
+- `dirtshot_gems2x` var aldri sendt til Apple. Sendes med iPhone-versjon 1.0.9.
+- Supabase: høyst 300 hendelser per spiller per time (resten forkastes stille), testtelefoner er filtrert bort i `studio_daily` og `studio_player_days`.
+- Testet i nettleser: starter og kan spilles uten feil.
+
 ## 2026-12-21 (2) – lettere start for nye spillere (v327, bare main/beta – ikke live)
 Ørjan ba om dette etter en gjennomgang. Bakgrunn: 32 av 50 spillere med statistikk stoppet etter høyst 3 runder, og 281 av 285 runder endte med «Hull destroyed».
 - **Opplæringen:** ingen skade så lenge den varer (`hurt()` gjør ingenting når `tut`), høyst 300 gems i den. Den henger ikke lenger på steg 1 når drillen går i bakken. Uten styring snur drillen selv opp. Den kommer tilbake (høyst 3 ganger) til spilleren har styrt selv, fra alle startknapper.
