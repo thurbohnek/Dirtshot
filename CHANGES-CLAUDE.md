@@ -1,7 +1,7 @@
 # Endringer fra Claude-chatter (nyeste øverst)
 
-## 2026-12-22 (2) – «Delete my data» i Settings (v328, bare main/beta – ikke live)
-Ørjan sa ja til denne 22.12.
+## 2026-12-22 (2) – «Delete my data» i Settings (v328, lagt ut på live 22.12)
+Ørjan sa ja til denne 22.12, og til live samme kveld. Spillkoden er commit 35ac860. «Games live» må kjøres av den felles chatten.
 - **Settings → Delete my data** (skjult når spillet er på pause i en runde), med bekreftelse. Sletter først på serveren med kitets `Studio.cloud.deleteMyData()`, deretter alt på telefonen (fremgang, innstillinger, gravde verdener), og starter spillet på nytt.
 - Feiler serveren, slettes ingenting på telefonen, og spilleren kan prøve igjen. Det regnes også som feil hvis bare statistikken ikke ble slettet.
 - Sikkerhetskopi og statistikk er stanset mens slettingen pågår, så ingenting sendes opp igjen.
