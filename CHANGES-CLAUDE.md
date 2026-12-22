@@ -1,5 +1,14 @@
 # Endringer fra Claude-chatter (nyeste øverst)
 
+## 2026-12-22 (2) – «Delete my data» i Settings (v328, bare main/beta – ikke live)
+Ørjan sa ja til denne 22.12.
+- **Settings → Delete my data** (skjult når spillet er på pause i en runde), med bekreftelse. Sletter først på serveren med kitets `Studio.cloud.deleteMyData()`, deretter alt på telefonen (fremgang, innstillinger, gravde verdener), og starter spillet på nytt.
+- Feiler serveren, slettes ingenting på telefonen, og spilleren kan prøve igjen. Det regnes også som feil hvis bare statistikken ikke ble slettet.
+- Sikkerhetskopi og statistikk er stanset mens slettingen pågår, så ingenting sendes opp igjen.
+- Beholdes: kjøp (`own2x`, `kit.iap-*`, `kit.noads`), alderssvar og tekniske nøkler (`DELKEEP`). Spørsmålet om statistikk stilles på nytt.
+- `privacy.html`: knappen er beskrevet, dato 22. desember. Tilbakemeldinger sendt med statistikk av er ikke knyttet til koden og må fortsatt slettes på e-post.
+- Testet med Playwright mot en etterlignet server: vellykket, uten nett, og feil på statistikken. Ikke testet mot den ekte databasen eller på telefon.
+
 ## 2026-12-22 – v327 lagt ut på live, kit 1.4.13, app 1.0.9 (felles chat)
 - Ørjan sa ja 22.12. Siden er bygget på nytt med studio-kit 1.4.13. Spillkoden er ikke endret.
 - Nytt i kitet: `Studio.haptic('light'|'medium'|'heavy'|'success'|'warning'|'error')` og `Studio.canHaptic()`. Virker på iPhone fra app 1.0.9, gjør ingenting ellers.
