@@ -6,7 +6,7 @@
 - **Målt** (testmaskin uten grafikkort, CPU bremset 4×, graving i 14 s, snitt av tre): Classic 52 ms per bilde, Realistic v329 67 ms, v330 58 ms. Det tegnes ca. 4 skjermer per bilde mot 7,6 før (Classic 1,7). Ikke målt på telefon.
 - **Gynging:** åsene fulgte det høyeste av sju punkter som flyttet seg med kameraet, og ble rundet av til hele piksler. Nå følger de et jevnt snitt av landet. Bevegelse mot bakken på 8 s jevn flukt: fra 214–290 til 26–56 piksler. Kamera og zoom følger nå tiden og ikke antall bilder (`K60`), i begge stiler. Uendret ved jevne 60 bilder i sekundet.
 - **Look** bytter med en gang, uten å laste siden på nytt, også fra pause midt i en runde. Testet med og uten lagring i nettleseren.
-- Prøvesiden viser bilder per sekund nederst, så tallene kan leses av på telefon.
+- Prøvesiden viser bilder per sekund i en boks øverst til venstre, så tallene kan leses av på telefon.
 
 ## 2026-12-25 – Realistisk grafikk som valg (v329, bare main/beta – ikke live)
 Ørjan ba om å få hele spillet i realistisk stil (Blender), med valg i Settings.
