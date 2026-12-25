@@ -1,5 +1,13 @@
 # Endringer fra Claude-chatter (nyeste øverst)
 
+## 2026-12-25 – Realistisk grafikk som valg (v329, bare main/beta – ikke live)
+Ørjan ba om å få hele spillet i realistisk stil (Blender), med valg i Settings.
+- **Settings → Look: Classic / Realistic.** Classic er standard og uendret. Ved første bytte trykker spilleren to ganger (viser størrelsen, ca. 13 MB), bildene hentes, og siden lastes på nytt. Bildene lagres i IndexedDB `dirtshot-gfx`, så de hentes bare én gang og virker uten nett etterpå. «Delete my data» sletter dem også.
+- Alt er med: 14 driller (med lakk og stiler), bakke, tunneler, huler, krystaller, vann, lava, funn, gems, tårn, 15 bygningstyper, biler, tog, fly, demninger, flamme, røyk, eksplosjoner, vær, himmel med dag og natt, alle seks planeter, måner, komet og rom.
+- **Til den felles chatten:** mappa `gfx/*.js` (8 filer) må kopieres til nettsiden sammen med spillet: `studio.grane.app/dirtshot/gfx/` (og `dirtshot/beta/gfx/` for beta). Appene henter bildene derfra. Uten filene står det «No connection – try again» når noen velger Realistic. Ingen ny butikkversjon trengs.
+- Koden: blokken «Realistic graphics» i `index.html` (`KIT`), bilder i `gfx/img/<pakke>/`, Blender-skript i `gfx/blender/`. Etter endring av bilder: `python3 gfx/build.py`, så vanlig bygg. Skjermbilder: `node gfx/dev/shot.js <mappe> gfx/dev/all.json`. Prøveside: `python3 gfx/build.py --test ut.html`.
+- Testet i nettleser: begge stiler på alle planeter uten sidefeil, nedlasting, uten nett, bytte fram og tilbake, planetbytte. Realistic bruker 10–17 % mer tid per bilde på testmaskinen (ett sted mindre). Ikke testet på telefon.
+
 ## 2026-12-22 (2) – «Delete my data» i Settings (v328, lagt ut på live 22.12)
 Ørjan sa ja til denne 22.12, og til live samme kveld. Spillkoden er commit 35ac860. «Games live» må kjøres av den felles chatten.
 - **Settings → Delete my data** (skjult når spillet er på pause i en runde), med bekreftelse. Sletter først på serveren med kitets `Studio.cloud.deleteMyData()`, deretter alt på telefonen (fremgang, innstillinger, gravde verdener), og starter spillet på nytt.

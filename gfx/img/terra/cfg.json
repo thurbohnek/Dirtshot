@@ -1,0 +1,195 @@
+{
+ "terra": {
+  "propGap": 170,
+  "propSkip": 0.18,
+  "props": {
+   "0": [
+    {
+     "f": "terra_prop_0",
+     "w": 125,
+     "sink": 5
+    },
+    {
+     "f": "terra_prop_1",
+     "w": 92,
+     "sink": 5
+    },
+    {
+     "f": "terra_prop_2",
+     "w": 78,
+     "sink": 5
+    },
+    {
+     "f": "terra_prop_3",
+     "w": 80,
+     "sink": 6
+    },
+    {
+     "f": "terra_prop_4",
+     "w": 170,
+     "sink": 5
+    },
+    {
+     "f": "terra_prop_1",
+     "w": 74,
+     "sink": 5
+    },
+    {
+     "f": "terra_prop_5",
+     "w": 120,
+     "sink": 5
+    },
+    {
+     "f": "terra_prop_0",
+     "w": 105,
+     "sink": 5
+    }
+   ],
+   "1": [
+    {
+     "f": "terra_prop_10",
+     "w": 72,
+     "sink": 6,
+     "tall": 1
+    },
+    {
+     "f": "terra_prop_12",
+     "w": 85,
+     "sink": 5
+    },
+    {
+     "f": "terra_prop_13",
+     "w": 105,
+     "sink": 8,
+     "tall": 1
+    },
+    {
+     "f": "terra_prop_11",
+     "w": 92,
+     "sink": 6
+    },
+    {
+     "f": "terra_prop_14",
+     "w": 235,
+     "sink": 12
+    },
+    {
+     "f": "terra_prop_10",
+     "w": 52,
+     "sink": 6,
+     "tall": 1
+    },
+    {
+     "f": "terra_prop_12",
+     "w": 64,
+     "sink": 5
+    },
+    {
+     "f": "terra_prop_11",
+     "w": 74,
+     "sink": 6
+    },
+    {
+     "f": "terra_prop_13",
+     "w": 72,
+     "sink": 7,
+     "tall": 1
+    }
+   ],
+   "2": [
+    {
+     "f": "terra_prop_20",
+     "w": 92,
+     "sink": 9,
+     "tall": 1
+    },
+    {
+     "f": "terra_prop_22",
+     "w": 125,
+     "sink": 9
+    },
+    {
+     "f": "terra_prop_21",
+     "w": 140,
+     "sink": 10,
+     "tall": 1
+    },
+    {
+     "f": "terra_prop_24",
+     "w": 95,
+     "sink": 9,
+     "tall": 1
+    },
+    {
+     "f": "terra_prop_23",
+     "w": 130,
+     "sink": 9
+    },
+    {
+     "f": "terra_prop_20",
+     "w": 70,
+     "sink": 8,
+     "tall": 1
+    },
+    {
+     "f": "terra_prop_21",
+     "w": 110,
+     "sink": 9,
+     "tall": 1
+    },
+    {
+     "f": "terra_prop_22",
+     "w": 85,
+     "sink": 7
+    }
+   ],
+   "3": [
+    {
+     "f": "terra_prop_30",
+     "w": 100,
+     "sink": 6,
+     "tall": 1
+    },
+    {
+     "f": "terra_prop_33",
+     "w": 100,
+     "sink": 6
+    },
+    {
+     "f": "terra_prop_31",
+     "w": 150,
+     "sink": 9
+    },
+    {
+     "f": "terra_prop_32",
+     "w": 130,
+     "sink": 8,
+     "steam": 1
+    },
+    {
+     "f": "terra_prop_34",
+     "w": 95,
+     "sink": 6,
+     "tall": 1
+    },
+    {
+     "f": "terra_prop_30",
+     "w": 78,
+     "sink": 6,
+     "tall": 1
+    },
+    {
+     "f": "terra_prop_33",
+     "w": 68,
+     "sink": 6
+    },
+    {
+     "f": "terra_prop_34",
+     "w": 66,
+     "sink": 6,
+     "tall": 1
+    }
+   ]
+  }
+ }
+}

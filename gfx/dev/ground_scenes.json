@@ -1,0 +1,12 @@
+[{"n":"turns","x":4300,"dy":500,"ang":0.1,"s":500,"wait":400,"js":"let x=D.x-300,y=D.y-120,a=0;for(let i=0;i<60;i++){a=Math.sin(i/7)*0.9;const nx=x+Math.cos(a)*16,ny=y+Math.sin(a)*16;carve(x,y,20,nx,ny);x=nx;y=ny;}carve(D.x-250,D.y+180,20,D.x+300,D.y-160);D.x-=260;D.y+=0;"},
+{"n":"crater","x":6900,"dy":-160,"ang":0.0,"s":30,"air":true,"wait":1200,"js":"crater(D.x+120,surf(D.x+120)+30,90);mound(D.x-60,1,true);bigCrater(D.x+60,surf(D.x)+330,130,80,false);D.y-=200;D.vy=-300;D.vx=10;"},
+{"n":"mtn","x":3000,"dy":-160,"ang":-0.2,"s":400,"air":true,"wait":300,"js":"let x=3000;while(surf(x)>-560)x+=50;D.x=x;D.y=surf(x)-120;cam.x=x;cam.y=D.y;D.vy=-400;D.vx=60;"},
+{"n":"peak","x":3000,"dy":-160,"ang":-0.2,"s":400,"air":true,"wait":300,"js":"let x=3000;while(surf(x)>-1000)x+=50;D.x=x;D.y=surf(x)-120;cam.x=x;cam.y=D.y;D.vy=-400;D.vx=60;GZ=1.5"},
+{"n":"wide","x":9000,"dy":1200,"ang":0.3,"s":600,"wait":1500,"js":"GZ=3;"},
+{"n":"far","x":9000,"dy":1200,"ang":0.3,"s":600,"wait":2500,"js":"GZ=9;"},
+{"n":"mag","x":9000,"dy":6500,"ang":0.3,"s":600,"wait":900,"js":"GZ=null;"},
+{"n":"crys","x":9000,"dy":9500,"ang":0.3,"s":600,"wait":900},
+{"n":"core","x":9000,"dy":15000,"ang":0.3,"s":600,"wait":900},
+{"n":"desert","biome":1,"dy":90,"ang":0.2,"s":500,"wait":700},
+{"n":"tundra","biome":2,"dy":90,"ang":0.2,"s":500,"wait":700},
+{"n":"volc","biome":3,"dy":90,"ang":0.2,"s":500,"wait":700}]

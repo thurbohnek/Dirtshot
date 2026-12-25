@@ -1,0 +1,122 @@
+[
+{
+"n": "cave",
+"x": 7457,
+"dy": 265,
+"s": 10,
+"wait": 1100,
+"zoom": 620,
+"js": "clearInterval(window.__h);const X=7457,Y=surf(X)+(265);D.x=X;D.y=Y;window.__h=setInterval(()=>{D.x=X;D.y=Y;D.s=60;D.ang=.3;D.air=false;D.dead=false;D.hull=99;D.heat=0;cam.vh=620},8);"
+},
+{
+"n": "water",
+"x": 17712,
+"dy": 180,
+"s": 10,
+"wait": 1100,
+"zoom": 620,
+"js": "clearInterval(window.__h);const X=17712,Y=surf(X)+(180);D.x=X;D.y=Y;window.__h=setInterval(()=>{D.x=X;D.y=Y;D.s=60;D.ang=.3;D.air=false;D.dead=false;D.hull=99;D.heat=0;cam.vh=620},8);"
+},
+{
+"n": "xtal",
+"x": 13931,
+"dy": 4159,
+"s": 10,
+"wait": 1100,
+"zoom": 1000,
+"js": "clearInterval(window.__h);const X=13931,Y=surf(X)+(4159);D.x=X;D.y=Y;window.__h=setInterval(()=>{D.x=X;D.y=Y;D.s=60;D.ang=.3;D.air=false;D.dead=false;D.hull=99;D.heat=0;cam.vh=1000},8);"
+},
+{
+"n": "lake",
+"x": 7127,
+"dy": 13380,
+"s": 10,
+"wait": 1100,
+"zoom": 1100,
+"js": "clearInterval(window.__h);const X=7127,Y=surf(X)+(13380);D.x=X;D.y=Y;window.__h=setInterval(()=>{D.x=X;D.y=Y;D.s=60;D.ang=.3;D.air=false;D.dead=false;D.hull=99;D.heat=0;cam.vh=1100},8);"
+},
+{
+"n": "shaft",
+"x": 19580,
+"dy": 650,
+"s": 10,
+"wait": 1100,
+"zoom": 600,
+"js": "clearInterval(window.__h);const X=19580,Y=surf(X)+(650);D.x=X;D.y=Y;window.__h=setInterval(()=>{D.x=X;D.y=Y;D.s=60;D.ang=.3;D.air=false;D.dead=false;D.hull=99;D.heat=0;cam.vh=600},8);"
+},
+{
+"n": "items",
+"x": 25500,
+"dy": 1500,
+"s": 10,
+"wait": 1100,
+"zoom": 760,
+"js": "clearInterval(window.__h);const X=25500,Y=surf(X)+(1500);D.x=X;D.y=Y;window.__h=setInterval(()=>{D.x=X;D.y=Y;D.s=60;D.ang=.3;D.air=false;D.dead=false;D.hull=99;D.heat=0;cam.vh=760},8);const F=getChunk(Math.floor(D.x/CW)).F;for(let c=-3;c<4;c++){const G=getChunk(Math.floor(D.x/CW)+c).F;G.gems.length=0;G.fos.length=0;G.nitro.length=0;G.water.length=0;G.gas.length=0}for(let i=0;i<25;i++)F.fos.push({x:D.x-60+(i%5)*56,y:D.y-270+Math.floor(i/5)*48,id:i,alive:true,ph:i});for(let i=0;i<8;i++)F.gems.push({x:D.x-60+i*32,y:D.y+110,k:i%4,alive:true,ph:i});F.nitro.push({x:D.x-70,y:D.y+170,alive:true,ph:1,rot:.3});window.__h2=setInterval(()=>{RKIT.length=0;RKIT.push({x:25530,y:Y+170,ph:1,t:0})},1);F.mst=[{x:D.x+95,y:D.y+170,alive:true,ph:1}];"
+},
+{
+"n": "play1",
+"x": 12000,
+"dy": 900,
+"ang": 0.4,
+"s": 700,
+"wait": 900,
+"js": "clearInterval(window.__h);clearInterval(window.__h2)"
+},
+{
+"n": "play2",
+"x": 9000,
+"dy": 3000,
+"ang": 0.4,
+"s": 700,
+"wait": 900,
+"js": "clearInterval(window.__h)"
+},
+{
+"n": "mus",
+"x": 3200,
+"dy": -100,
+"s": 100,
+"fresh": true,
+"wait": 700,
+"js": "for(const i of ITEMS)SV.coll[i[0]]=1;openMus(true);progTab('finds');show('ovProg')"
+},
+{
+"n": "eriver",
+"x": 6000,
+"dy": -20,
+"s": 10,
+"wait": 1100,
+"zoom": 900,
+"js": "clearInterval(window.__h);const X=6000,Y=surf(X)+(-20);D.x=X;D.y=Y;window.__h=setInterval(()=>{D.x=X;D.y=Y;D.s=60;D.ang=.3;D.air=false;D.dead=false;D.hull=99;D.heat=0;cam.vh=900},8);let q=4000;while(riverD(q)<40&&q<200000)q+=60;clearInterval(window.__h);const Y2=surf(q)-60;window.__h=setInterval(()=>{D.x=q;D.y=Y2;D.vx=20;D.vy=0;D.air=true;D.hull=99;D.heat=0;cam.vh=900},8);",
+"planet": "ember"
+},
+{
+"n": "elake",
+"x": 6000,
+"dy": -20,
+"s": 10,
+"wait": 1100,
+"zoom": 1100,
+"js": "clearInterval(window.__h);const X=6000,Y=surf(X)+(-20);D.x=X;D.y=Y;window.__h=setInterval(()=>{D.x=X;D.y=Y;D.s=60;D.ang=.3;D.air=false;D.dead=false;D.hull=99;D.heat=0;cam.vh=1100},8);let L=null;for(let r=3;!L;r++)L=lakeOf(r);clearInterval(window.__h);window.__h=setInterval(()=>{D.x=L.x;D.y=L.y-60;D.s=60;D.air=false;D.hull=99;D.heat=0;cam.vh=1100},8);",
+"planet": "ember"
+},
+{
+"n": "sun",
+"planet": "sol",
+"x": 6000,
+"dy": -100,
+"s": 300,
+"air": true,
+"ang": 0.1,
+"wait": 500
+},
+{
+"n": "glac",
+"planet": "glacia",
+"x": 9000,
+"dy": 700,
+"s": 500,
+"ang": 0.4,
+"wait": 900
+}
+]

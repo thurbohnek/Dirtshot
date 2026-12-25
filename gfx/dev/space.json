@@ -1,0 +1,232 @@
+[
+{
+"n": "t_space",
+"planet": "terra",
+"x": 3200,
+"dy": -22000,
+"ang": -1.2,
+"s": 1500,
+"air": true,
+"wait": 500
+},
+{
+"n": "t_far",
+"planet": "terra",
+"x": 11000,
+"dy": -70000,
+"ang": -1.2,
+"s": 1500,
+"air": true,
+"wait": 1800
+},
+{
+"n": "t_moon",
+"planet": "terra",
+"x": 16777816,
+"dy": -90,
+"ang": 0.3,
+"s": 300,
+"air": true,
+"wait": 300
+},
+{
+"n": "t_moonin",
+"planet": "terra",
+"x": 16778616,
+"dy": 500,
+"ang": 0.6,
+"s": 500,
+"wait": 700
+},
+{
+"n": "t_moonfar",
+"planet": "terra",
+"x": 16778616,
+"dy": -14000,
+"ang": -1.2,
+"s": 600,
+"air": true,
+"wait": 1800
+},
+{
+"n": "t_comet",
+"planet": "terra",
+"x": 3200,
+"dy": -17000,
+"ang": -1.2,
+"s": 600,
+"air": true,
+"wait": 700,
+"js": "const p=toCart(D.x,D.y);COMET={X:p[0]+2600,Y:p[1]-900,vx:700,vy:200,r:MOONDEFS.comet.C/TAU,rot:0,vr:0,t:44,life:95,seed:33,got:false}"
+},
+{
+"n": "s_surf",
+"planet": "sol",
+"x": 3200,
+"dy": -120,
+"ang": 0.35,
+"s": 420,
+"air": true,
+"wait": 350
+},
+{
+"n": "s_b0",
+"planet": "sol",
+"biome": 0,
+"dy": -200,
+"ang": 0.35,
+"s": 420,
+"air": true,
+"wait": 350
+},
+{
+"n": "s_b1",
+"planet": "sol",
+"biome": 1,
+"dy": -200,
+"ang": 0.35,
+"s": 420,
+"air": true,
+"wait": 350
+},
+{
+"n": "s_b2",
+"planet": "sol",
+"biome": 2,
+"dy": -200,
+"ang": 0.35,
+"s": 420,
+"air": true,
+"wait": 350
+},
+{
+"n": "s_b3",
+"planet": "sol",
+"biome": 3,
+"dy": -200,
+"ang": 0.35,
+"s": 420,
+"air": true,
+"wait": 350
+},
+{
+"n": "s_deep",
+"planet": "sol",
+"x": 9000,
+"dy": 1500,
+"ang": 0.3,
+"s": 600,
+"wait": 900
+},
+{
+"n": "s_space",
+"planet": "sol",
+"x": 3200,
+"dy": -26000,
+"ang": -1.2,
+"s": 1500,
+"air": true,
+"wait": 700
+},
+{
+"n": "t_cground",
+"planet": "terra",
+"x": 3200,
+"dy": -17000,
+"ang": -1.2,
+"s": 300,
+"air": true,
+"wait": 900,
+"js": "const p=toCart(D.x,D.y);COMET={X:p[0]+2600,Y:p[1]-900,vx:300,vy:100,r:MOONDEFS.comet.C/TAU,rot:0,vr:0,t:44,life:95,seed:33,got:false};setMoon('comet',true);const x=M0U+900;D.x=x;D.y=surf(x)-60;D.vx=60;D.vy=0;cam.x=x;cam.y=D.y;cam.vh=1100;BGS=1e12;"
+},
+{
+"n": "t_near",
+"planet": "terra",
+"fresh": 1,
+"x": 3200,
+"dy": -20000,
+"ang": -1.2,
+"s": 300,
+"air": true,
+"wait": 900,
+"js": "setMoon('luna');const a=MANG,d=MDIST-RMN*5;const [u,y]=fromCart(Math.sin(a)*d,-Math.cos(a)*d,0);D.x=u;D.y=y;D.vx=0;D.vy=-200;cam.x=u;cam.y=y;cam.vh=26000;"
+},
+{
+"n": "t_home",
+"planet": "terra",
+"x": 3200,
+"dy": -20000,
+"ang": -1.2,
+"s": 300,
+"air": true,
+"wait": 1600,
+"js": "const x=M0U+(MANG+Math.PI)*RMN+500;D.x=x;D.y=surf(x)-60;D.vx=80;D.vy=0;cam.x=x;cam.y=D.y;cam.vh=1100;BGS=1e12;"
+},
+{
+"n": "t_vfar",
+"planet": "terra",
+"fresh": 1,
+"x": 9000,
+"dy": -95000,
+"ang": 0,
+"s": 300,
+"air": true,
+"wait": 2500,
+"js": "cam.vh=160000;"
+},
+{
+"n": "t_win",
+"planet": "terra",
+"x": 9000,
+"dy": -300,
+"ang": 0,
+"s": 300,
+"air": true,
+"wait": 600,
+"js": "$('winSun').innerHTML=sunSVG(true);$('ovWin').hidden=false;paused=true;"
+},
+{
+"n": "m_nix",
+"planet": "gemini",
+"x": 16780316,
+"dy": -70,
+"ang": 0.2,
+"s": 260,
+"air": true,
+"wait": 450,
+"js": "if(AMID!=='nix'){setMoon('nix');}const x=M0U+3100;D.x=x;D.y=surf(x)-70;cam.x=x;cam.y=D.y;BGS=1e12;"
+},
+{
+"n": "m_rime",
+"planet": "glacia",
+"x": 16780316,
+"dy": -70,
+"ang": 0.2,
+"s": 260,
+"air": true,
+"wait": 450,
+"js": "if(AMID!=='rime'){setMoon('rime');}const x=M0U+3100;D.x=x;D.y=surf(x)-70;cam.x=x;cam.y=D.y;BGS=1e12;"
+},
+{
+"n": "m_shard",
+"planet": "glacia",
+"x": 16780316,
+"dy": -70,
+"ang": 0.2,
+"s": 260,
+"air": true,
+"wait": 450,
+"js": "if(AMID!=='shard'){setMoon('shard');}const x=M0U+3100;D.x=x;D.y=surf(x)-70;cam.x=x;cam.y=D.y;BGS=1e12;"
+},
+{
+"n": "m_husk",
+"planet": "titan",
+"x": 16780316,
+"dy": -70,
+"ang": 0.2,
+"s": 260,
+"air": true,
+"wait": 450,
+"js": "if(AMID!=='husk'){setMoon('husk');}const x=M0U+3100;D.x=x;D.y=surf(x)-70;cam.x=x;cam.y=D.y;BGS=1e12;"
+}
+]

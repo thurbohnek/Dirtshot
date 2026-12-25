@@ -1,0 +1,7 @@
+[{"n":"menu_std","ui":"menu"},
+{"n":"fly_gold","x":3200,"dy":-120,"ang":0.35,"s":420,"air":true,"wait":600,"js":"SV.skin='gold'; SV.dt='heavy'; D.fin=1;"},
+{"n":"dive_neon","x":5200,"dy":120,"ang":0.6,"s":700,"wait":900,"js":"SV.skin='neon'; SV.look='rig'; SV.dt='bomb'; SV.eng='plasma';"},
+{"n":"dive_split","x":7200,"dy":160,"ang":0.6,"s":500,"wait":500,"dt":"split","js":"SV.skin='chrome'; SV.look='borer'; SPL.push({ x: D.x + 60, y: D.y - 90, ang: 0.2, s: 200, t: 0, life: 9, spin: 0 }, { x: D.x + 60, y: D.y + 110, ang: 0.9, s: 200, t: 0, life: 9, spin: 0 });"},
+{"n":"shop_drill","ui":"shop","fresh":1,"wait":2500},
+{"n":"shop_style","ui":"shop","fresh":1,"wait":3000,"js":"SV.skin='gold'; SV.look='classic'; SHOPTAB='style'; renderShop();"},
+{"n":"shop_skins","ui":"shop","fresh":1,"wait":3000,"js":"SV.dt='light'; SHOPTAB='style'; PVSKIN='comet'; renderShop(); const e=document.querySelector('[data-pvskin=chrome]'); e.scrollIntoView({block:'start'});"}]

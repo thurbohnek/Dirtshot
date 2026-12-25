@@ -1,0 +1,28 @@
+[
+ {
+  "n": "shop_comet",
+  "ui": "shop",
+  "fresh": 1,
+  "wait": 3000,
+  "js": "SV.dt='light'; SHOPTAB='style'; PVSKIN='comet'; renderShop();"
+ },
+ {
+  "n": "shop_neon",
+  "ui": "shop",
+  "fresh": 1,
+  "wait": 3000,
+  "js": "SV.dt='glider'; SV.eng='plasma'; SHOPTAB='style'; PVSKIN='neon'; PVLOOK='rig'; DSH.yaw=2.2; renderShop();"
+ },
+ {
+  "n": "mini",
+  "fresh": 1,
+  "x": 7200,
+  "dy": 200,
+  "ang": 0.0,
+  "s": 120,
+  "air": false,
+  "wait": 60,
+  "dt": "split",
+  "js": "SV.skin='rocket'; SPL.push({ x: D.x + 60, y: D.y - 70, ang: 0.2, s: 5, t: 0, life: 9, spin: 0 }, { x: D.x + 60, y: D.y + 70, ang: 0.9, s: 5, t: 0, life: 9, spin: 0 });"
+ }
+]

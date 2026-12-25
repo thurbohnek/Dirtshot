@@ -1,0 +1,147 @@
+{
+ "glacia": {
+  "propGap": 190,
+  "propSkip": 0.28,
+  "tunnel": "rgba(7,20,38,0.62)",
+  "dark": 0.34,
+  "duskTint": "#ffcdc8",
+  "nightTint": "#6a86b4",
+  "props": {
+   "0": [
+    {
+     "f": "glacia_prop_2",
+     "w": 112,
+     "sink": 5
+    },
+    {
+     "f": "glacia_prop_1",
+     "w": 84,
+     "sink": 5
+    },
+    {
+     "f": "glacia_prop_2",
+     "w": 84,
+     "sink": 5
+    },
+    {
+     "f": "glacia_prop_5",
+     "w": 62,
+     "sink": 4,
+     "flip": false
+    },
+    {
+     "f": "glacia_prop_0",
+     "w": 96,
+     "sink": 5
+    },
+    {
+     "f": "glacia_prop_3",
+     "w": 62,
+     "sink": 5
+    }
+   ],
+   "1": [
+    {
+     "f": "glacia_prop_1",
+     "w": 118,
+     "sink": 5
+    },
+    {
+     "f": "glacia_prop_1",
+     "w": 80,
+     "sink": 5
+    },
+    {
+     "f": "glacia_prop_5",
+     "w": 62,
+     "sink": 4,
+     "flip": false
+    },
+    {
+     "f": "glacia_prop_1",
+     "w": 98,
+     "sink": 5
+    },
+    {
+     "f": "glacia_prop_2",
+     "w": 80,
+     "sink": 5
+    }
+   ],
+   "2": [
+    {
+     "f": "glacia_prop_0",
+     "w": 135,
+     "sink": 5
+    },
+    {
+     "f": "glacia_prop_4",
+     "w": 215,
+     "sink": 6
+    },
+    {
+     "f": "glacia_prop_3",
+     "w": 86,
+     "sink": 5
+    },
+    {
+     "f": "glacia_prop_0",
+     "w": 105,
+     "sink": 5
+    },
+    {
+     "f": "glacia_prop_2",
+     "w": 118,
+     "sink": 5
+    },
+    {
+     "f": "glacia_prop_3",
+     "w": 64,
+     "sink": 5
+    }
+   ]
+  },
+  "mcol": {
+   "12": [
+    "#a2cbe1",
+    "#86b7d4",
+    "#bfdded"
+   ],
+   "11": [
+    "#dce8f1",
+    "#cdddea",
+    "#eaf2f7"
+   ],
+   "4": [
+    "#556d88",
+    "#3f536d",
+    "#6d86a0"
+   ],
+   "10": [
+    "#24486a",
+    "#18334e",
+    "#366188"
+   ],
+   "16": [
+    "#306598",
+    "#1e4777",
+    "#5798c5"
+   ],
+   "9": [
+    "#1f2734",
+    "#131822",
+    "#283241"
+   ],
+   "17": [
+    "#213f61",
+    "#142a46",
+    "#355d82"
+   ],
+   "1": [
+    "#b4cadb",
+    "#8fa9be",
+    "#dbe8f1"
+   ]
+  }
+ }
+}

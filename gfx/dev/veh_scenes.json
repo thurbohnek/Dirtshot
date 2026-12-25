@@ -1,0 +1,122 @@
+[
+{
+"n": "cars",
+"x": 3200,
+"dy": -90,
+"ang": -0.1,
+"s": 150,
+"air": true,
+"wait": 120,
+"js": "XC.vehT=99;let x0=D.x+1500;const ok=x=>{for(let q=-500;q<=500;q+=30)if(!vehOK(x+q))return false;return !bldsIn(x-300,x+300).length};while(!ok(x0)&&x0<90000)x0+=60;D.x=x0;D.y=surf(x0)-150;cam.x=D.x;cam.y=D.y+60;cam.vh=560;VEH=[0,1,2,3].map(i=>({x:x0-170+i*110,dir:i%2?1:-1,v:[294.15,300.0,281.3,287.3][i],train:false,n:1,c:CARC[i],cs:[CARC[i],CARC[1]],fall:0,vy:0,y:surf(x0-170+i*110)}));D.vx=20;D.vy=-120"
+},
+{
+"n": "train",
+"x": 3200,
+"dy": -90,
+"ang": -0.1,
+"s": 150,
+"air": true,
+"wait": 120,
+"js": "XC.vehT=99;let x0=D.x+1500;const ok=x=>{for(let q=-500;q<=500;q+=30)if(!vehOK(x+q))return false;return !bldsIn(x-300,x+300).length};while(!ok(x0)&&x0<90000)x0+=60;D.x=x0;D.y=surf(x0)-150;cam.x=D.x;cam.y=D.y+60;cam.vh=560;VEH=[{x:x0+150,dir:1,v:420,train:true,n:4,c:CARC[1],cs:['#2f7de0','#2fb860','#e8402a','#f2c230','#8a4ad8'],fall:0,vy:0,y:surf(x0)}];D.vx=20;D.vy=-120"
+},
+{
+"n": "train2",
+"x": 3200,
+"dy": -90,
+"ang": -0.1,
+"s": 150,
+"air": true,
+"wait": 120,
+"js": "XC.vehT=99;let x0=D.x+1500;const ok=x=>{for(let q=-500;q<=500;q+=30)if(!vehOK(x+q))return false;return !bldsIn(x-300,x+300).length};while(!ok(x0)&&x0<90000)x0+=60;D.x=x0;D.y=surf(x0)-150;cam.x=D.x;cam.y=D.y+60;cam.vh=560;VEH=[{x:x0-150,dir:-1,v:420,train:true,n:4,c:CARC[1],cs:['#e8402a','#e8402a','#2fb860','#f2c230','#8a4ad8'],fall:0,vy:0,y:surf(x0)}];D.vx=20;D.vy=-120"
+},
+{
+"n": "air",
+"x": 3400,
+"dy": -900,
+"ang": -0.1,
+"s": 200,
+"air": true,
+"wait": 120,
+"js": "D.vx=60;D.vy=-60;XC.airT=99;const X=D.x,Y=D.y;AIRC=[{x:X-60,y:Y-190,dir:1,v:300,heli:false,ph:0,c:CARC[0],miss:2},{x:X+60,y:Y+200,dir:-1,v:300,heli:false,ph:0,c:CARC[1],miss:2},{x:X-80,y:Y-330,dir:1,v:100,heli:true,ph:0,c:CARC[2],miss:2},{x:X+70,y:Y+330,dir:-1,v:100,heli:true,ph:0,c:CARC[0],miss:2}];AWR=[{x:X-90,y:Y+80,vx:0,vy:0,a:.4,va:0,heli:true,dir:1,c:CARC[0]},{x:X+90,y:Y-90,vx:0,vy:0,a:.3,va:0,heli:false,dir:1,c:CARC[0]}]"
+},
+{
+"n": "crash",
+"x": 3300,
+"dy": -150,
+"ang": 0.2,
+"s": 200,
+"air": true,
+"wait": 300,
+"js": "XC.vehT=99;const x0=D.x;for(let i=0;i<3;i++)wreckVeh({x:x0-120+i*110,dir:1,v:300,train:i==2,n:1,c:CARC[i],cs:[CARC[i]],fall:0},100,-200);D.vx=10;D.vy=-100"
+},
+{
+"n": "dam",
+"x": 3300,
+"dy": -150,
+"ang": 0.2,
+"s": 200,
+"air": true,
+"wait": 350,
+"zoom": 520,
+"js": "let d=null;for(let r=2;r<60&&!d;r++){const q=damOf(r);if(q&&!q.broke)d=q}window.__dam=d;D.x=d.x+d.sd*150;D.y=d.g-430;D.vx=0;D.vy=-120;cam.x=D.x;cam.y=D.y;cam.vh=520"
+},
+{
+"n": "flood",
+"x": 3300,
+"dy": -150,
+"ang": 0.2,
+"s": 200,
+"air": true,
+"wait": 600,
+"js": "const d=window.__dam;D.x=d.x-d.sd*330;D.y=d.g-430;D.vx=0;D.vy=-240;cam.x=D.x;cam.y=D.y;damBreak(d)"
+},
+{
+"n": "avl",
+"x": 3300,
+"dy": -150,
+"ang": 0.2,
+"s": 200,
+"air": true,
+"wait": 350,
+"js": "let x=3000;while(surf(x)>-900&&x<200000)x+=200;const dir=Math.sign(surf(x+200)-surf(x-200))||1;D.x=x+dir*330;D.y=surf(D.x)-420;D.vx=dir*120;D.vy=-200;cam.x=D.x;cam.y=D.y;AVL.push({x0:x-dir*300,f:x+dir*60,dir,v:300,t:0,h:110,hit:new Set()})"
+},
+{
+"n": "orbit",
+"x": 3300,
+"dy": -9000,
+"ang": 0.2,
+"s": 200,
+"air": true,
+"wait": 60,
+"js": "D.vx=300;D.vy=-100;const L=ORB.filter(o=>o.sat).slice(0,2).concat(ORB.filter(o=>!o.sat).slice(0,3));L.forEach((o,i)=>{o.r=RPL-(D.y-300+i*150);o.w=0;o.th0=(D.x-110+(i%2)*200)/RPL});cam.x=D.x;cam.y=D.y;cam.vh=520"
+},
+{
+"n": "wreckU",
+"x": 5200,
+"dy": 260,
+"ang": 0.1,
+"s": 140,
+"wait": 100,
+"js": "WSG.wrecks=[{x:Math.round(D.x+30),y:Math.round(D.y-170),a:0.6,g:50,c:null,n:5}]"
+},
+{
+"n": "dead",
+"x": 3300,
+"dy": -160,
+"ang": 0.1,
+"s": 140,
+"air": true,
+"wait": 260,
+"js": "wreck=[];spawnWreck();for(const w of wreck){w.vx*=.45;w.vy*=.45}"
+},
+{
+"n": "split",
+"dt": "split",
+"x": 5200,
+"dy": 500,
+"ang": 0.5,
+"s": 500,
+"wait": 200,
+"js": "D.x+=700;D.y=surf(D.x)+260;SPL=[];for(const da of [-0.5,0.5])SPL.push({x:D.x+90,y:D.y+da*150,ang:D.ang+da,s:400,t:0,life:9,spin:0});XC.splT=T"
+}
+]

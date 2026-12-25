@@ -1,0 +1,104 @@
+[
+{
+"n": "day",
+"x": 3200,
+"dy": -260,
+"ang": 0.35,
+"s": 600,
+"air": true,
+"wait": 350
+},
+{
+"n": "dive",
+"x": 5200,
+"dy": 300,
+"ang": 0.9,
+"s": 700,
+"wait": 700
+},
+{
+"n": "deep",
+"x": 9000,
+"dy": 1500,
+"ang": 0.3,
+"s": 600,
+"wait": 900,
+"js": "boostOn=true;D.boostM=D.boostM||5;D.boostF=5;"
+},
+{
+"n": "hot",
+"x": 9500,
+"dy": 900,
+"ang": 0.6,
+"s": 500,
+"wait": 500,
+"js": "const q=setInterval(()=>{D.heat=0.9},30);setTimeout(()=>clearInterval(q),900)"
+},
+{
+"n": "impact",
+"x": 5200,
+"dy": -110,
+"ang": 1.2,
+"s": 1500,
+"air": true,
+"wait": 180
+},
+{
+"n": "mach",
+"x": 4200,
+"dy": -1500,
+"ang": 0.1,
+"s": 4200,
+"air": true,
+"wait": 260
+},
+{
+"n": "mach3",
+"x": 4200,
+"dy": -3500,
+"ang": 0.3,
+"s": 10800,
+"air": true,
+"wait": 420
+},
+{
+"n": "boom",
+"x": 3600,
+"dy": -200,
+"ang": 0.1,
+"s": 500,
+"air": true,
+"wait": 260,
+"js": "for(let i=0;i<1;i++){const Q={x:D.x+130,y:D.y+60};for(let j=0;j<16;j++){const a=j/16*TAU;parts.push({k:'fire',x:Q.x,y:Q.y,vx:Math.cos(a)*300,vy:Math.sin(a)*300,t:0,life:.9,s:30});parts.push({k:'spark',x:Q.x,y:Q.y,vx:Math.cos(a)*900,vy:Math.sin(a)*900,t:0,life:.8,s:3});parts.push({k:'smoke',x:Q.x,y:Q.y,vx:Math.cos(a)*120,vy:Math.sin(a)*120-30,t:0,life:1.6,s:24});}parts.push({k:'core',x:Q.x,y:Q.y,vx:0,vy:0,t:0,life:.9,s:110});rings.push({x:Q.x,y:Q.y,r:400,t:0,d:.6});}"
+},
+{
+"n": "night",
+"x": 3200,
+"dy": -300,
+"ang": 0.2,
+"s": 500,
+"air": true,
+"wait": 300,
+"js": "T=300"
+},
+{
+"n": "dusk",
+"x": 3200,
+"dy": -300,
+"ang": 0.2,
+"s": 500,
+"air": true,
+"wait": 300,
+"js": "T=150"
+},
+{
+"n": "jet",
+"x": 3200,
+"dy": -420,
+"ang": -0.5,
+"s": 700,
+"air": true,
+"wait": 300,
+"js": "T=20;SV.up.boost=8;bstHeld=true;D.boostM=5;D.boostF=5;const q=setInterval(()=>{bstHeld=true;boostOn=true;D.boostF=5},5);setTimeout(()=>{clearInterval(q);bstHeld=false},1200)"
+}
+]

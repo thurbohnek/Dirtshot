@@ -1,0 +1,167 @@
+{
+ "gemini": {
+  "propGap": 165,
+  "propSkip": 0.22,
+  "tunnel": "rgba(20,8,38,0.62)",
+  "dark": 0.34,
+  "duskTint": "#ffb4bc",
+  "nightTint": "#7a6cae",
+  "props": {
+   "0": [
+    {
+     "f": "gemini_prop_0",
+     "w": 92,
+     "sink": 6
+    },
+    {
+     "f": "gemini_prop_1",
+     "w": 62,
+     "sink": 6
+    },
+    {
+     "f": "gemini_prop_1",
+     "w": 84,
+     "sink": 6
+    },
+    {
+     "f": "gemini_prop_0",
+     "w": 68,
+     "sink": 6
+    },
+    {
+     "f": "gemini_prop_5",
+     "w": 84,
+     "sink": 6
+    }
+   ],
+   "1": [
+    {
+     "f": "gemini_prop_3",
+     "w": 128,
+     "sink": 5
+    },
+    {
+     "f": "gemini_prop_2",
+     "w": 82,
+     "sink": 5
+    },
+    {
+     "f": "gemini_prop_2",
+     "w": 64,
+     "sink": 5
+    },
+    {
+     "f": "gemini_prop_3",
+     "w": 104,
+     "sink": 5
+    },
+    {
+     "f": "gemini_prop_2",
+     "w": 92,
+     "sink": 5
+    },
+    {
+     "f": "gemini_prop_1",
+     "w": 48,
+     "sink": 6
+    }
+   ],
+   "2": [
+    {
+     "f": "gemini_prop_4",
+     "w": 112,
+     "sink": 5
+    },
+    {
+     "f": "gemini_prop_1",
+     "w": 54,
+     "sink": 6
+    },
+    {
+     "f": "gemini_prop_4",
+     "w": 86,
+     "sink": 5
+    },
+    {
+     "f": "gemini_prop_4",
+     "w": 124,
+     "sink": 5
+    }
+   ],
+   "3": [
+    {
+     "f": "gemini_prop_5",
+     "w": 118,
+     "sink": 7
+    },
+    {
+     "f": "gemini_prop_0",
+     "w": 118,
+     "sink": 7
+    },
+    {
+     "f": "gemini_prop_5",
+     "w": 92,
+     "sink": 7
+    },
+    {
+     "f": "gemini_prop_1",
+     "w": 72,
+     "sink": 6
+    },
+    {
+     "f": "gemini_prop_0",
+     "w": 86,
+     "sink": 6
+    }
+   ]
+  },
+  "mcol": {
+   "16": [
+    "#4f3690",
+    "#38236f",
+    "#7458be"
+   ],
+   "1": [
+    "#8c4d80",
+    "#693462",
+    "#ac6e9d"
+   ],
+   "11": [
+    "#c8c0de",
+    "#b3aace",
+    "#dcd6ec"
+   ],
+   "4": [
+    "#6b648e",
+    "#534d73",
+    "#857ea5"
+   ],
+   "10": [
+    "#283a67",
+    "#1a264d",
+    "#3b5587"
+   ],
+   "12": [
+    "#bbc7e8",
+    "#a3b1db",
+    "#d3dbf3"
+   ],
+   "3": [
+    "#737d99",
+    "#5a6380",
+    "#8f98b2"
+   ],
+   "9": [
+    "#28203a",
+    "#191426",
+    "#332947"
+   ],
+   "17": [
+    "#3d2368",
+    "#29164e",
+    "#5c3889"
+   ]
+  }
+ }
+}

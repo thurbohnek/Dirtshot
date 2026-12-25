@@ -1,0 +1,13 @@
+[{"n":"g0","planet":"glacia","biome":0,"dy":-150,"ang":0.3,"s":420,"air":true,"wait":350},
+{"n":"g1","planet":"glacia","biome":1,"dy":-150,"ang":0.3,"s":420,"air":true,"wait":350},
+{"n":"g2","planet":"glacia","biome":2,"x":3000,"dy":-150,"ang":0.3,"s":420,"air":true,"wait":350},
+{"n":"gdusk","planet":"glacia","biome":2,"x":1500,"dy":-220,"ang":0.2,"s":420,"air":true,"wait":350,"js":"T = 150;"},
+{"n":"gnight","planet":"glacia","biome":0,"x":2500,"dy":-220,"ang":0.2,"s":420,"air":true,"wait":350,"js":"T = 276;"},
+{"n":"gd1","planet":"glacia","biome":0,"dy":300,"ang":0.9,"s":600,"wait":700,"js":"T = 0;"},
+{"n":"m0","planet":"gemini","biome":0,"x":-2500,"dy":-150,"ang":0.3,"s":420,"air":true,"wait":350,"js":"T = 0;"},
+{"n":"m1","planet":"gemini","biome":1,"x":1200,"dy":-150,"ang":0.3,"s":420,"air":true,"wait":350},
+{"n":"m2","planet":"gemini","biome":2,"x":3000,"dy":-150,"ang":0.3,"s":420,"air":true,"wait":350},
+{"n":"m3","planet":"gemini","biome":3,"x":1500,"dy":-150,"ang":0.3,"s":420,"air":true,"wait":350},
+{"n":"mdusk","planet":"gemini","biome":3,"x":-2500,"dy":-220,"ang":0.2,"s":420,"air":true,"wait":350,"js":"T = 150;"},
+{"n":"mnight","planet":"gemini","biome":1,"x":-1500,"dy":-220,"ang":0.2,"s":420,"air":true,"wait":350,"js":"T = 276;"},
+{"n":"msp","planet":"gemini","x":20000,"dy":-9000,"ang":0,"s":500,"air":true,"wait":300,"zoom":60000,"js":"T = 20;"}]

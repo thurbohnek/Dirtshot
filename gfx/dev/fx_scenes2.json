@@ -1,0 +1,9 @@
+[{"n":"nuke1","x":5200,"dy":-30,"ang":0.6,"s":300,"air":true,"wait":1500,"fresh":1,"js":"D.hull=0;die('Hull destroyed')"},
+{"n":"nuke3","x":5200,"dy":-30,"ang":0.6,"s":300,"air":true,"wait":4500,"fresh":1,"js":"D.hull=0;die('Hull destroyed')"},
+{"n":"reentry","x":8000,"dy":-9000,"ang":1.1,"s":9000,"air":true,"wait":300,"fresh":1,"js":"const q=setInterval(()=>{D.reQ=0.4},10);setTimeout(()=>clearInterval(q),1500)"},
+{"n":"ember","planet":"ember","x":3200,"dy":-260,"ang":0.3,"s":500,"air":true,"wait":400},
+{"n":"glacia","planet":"glacia","x":3200,"dy":-260,"ang":0.3,"s":500,"air":true,"wait":400},
+{"n":"glacian","planet":"glacia","x":3200,"dy":-260,"ang":0.3,"s":500,"air":true,"wait":400,"js":"T=300"},
+{"n":"titan","planet":"titan","x":3200,"dy":-260,"ang":0.3,"s":500,"air":true,"wait":400},
+{"n":"gemini","planet":"gemini","x":3200,"dy":-260,"ang":0.3,"s":500,"air":true,"wait":400},
+{"n":"sol","planet":"sol","x":3200,"dy":-260,"ang":0.3,"s":500,"air":true,"wait":400}]
