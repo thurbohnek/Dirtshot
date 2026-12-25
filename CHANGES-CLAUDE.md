@@ -1,12 +1,20 @@
 # Endringer fra Claude-chatter (nyeste øverst)
 
+## 2026-12-25 (2) – Realistic: mindre hakking, rolige åser, bytte uten omstart (v330, bare main/beta – ikke live)
+Ørjan testet v329 på telefon: hakket mye, verden gynget opp og ned, og Look kunne ikke byttes.
+- **Hakking:** himmel, sol, måne og stjerner males i ett bilde 2–4 ganger i sekundet i stedet for opptil åtte lag i hvert bilde. Åser og skyer har dagslyset i seg i stedet for tre kopier oppå hverandre. Bildene holdes utpakket (ImageBitmap). Halvparten så mye røyk når det er trangt, og høyst én ny vann- eller gasslomme per bilde.
+- **Målt** (testmaskin uten grafikkort, CPU bremset 4×, graving i 14 s, snitt av tre): Classic 52 ms per bilde, Realistic v329 67 ms, v330 58 ms. Det tegnes ca. 4 skjermer per bilde mot 7,6 før (Classic 1,7). Ikke målt på telefon.
+- **Gynging:** åsene fulgte det høyeste av sju punkter som flyttet seg med kameraet, og ble rundet av til hele piksler. Nå følger de et jevnt snitt av landet. Bevegelse mot bakken på 8 s jevn flukt: fra 214–290 til 26–56 piksler. Kamera og zoom følger nå tiden og ikke antall bilder (`K60`), i begge stiler. Uendret ved jevne 60 bilder i sekundet.
+- **Look** bytter med en gang, uten å laste siden på nytt, også fra pause midt i en runde. Testet med og uten lagring i nettleseren.
+- Prøvesiden viser bilder per sekund nederst, så tallene kan leses av på telefon.
+
 ## 2026-12-25 – Realistisk grafikk som valg (v329, bare main/beta – ikke live)
 Ørjan ba om å få hele spillet i realistisk stil (Blender), med valg i Settings.
 - **Settings → Look: Classic / Realistic.** Classic er standard og uendret. Ved første bytte trykker spilleren to ganger (viser størrelsen, ca. 13 MB), bildene hentes, og siden lastes på nytt. Bildene lagres i IndexedDB `dirtshot-gfx`, så de hentes bare én gang og virker uten nett etterpå. «Delete my data» sletter dem også.
 - Alt er med: 14 driller (med lakk og stiler), bakke, tunneler, huler, krystaller, vann, lava, funn, gems, tårn, 15 bygningstyper, biler, tog, fly, demninger, flamme, røyk, eksplosjoner, vær, himmel med dag og natt, alle seks planeter, måner, komet og rom.
 - **Til den felles chatten:** mappa `gfx/*.js` (8 filer) må kopieres til nettsiden sammen med spillet: `studio.grane.app/dirtshot/gfx/` (og `dirtshot/beta/gfx/` for beta). Appene henter bildene derfra. Uten filene står det «No connection – try again» når noen velger Realistic. Ingen ny butikkversjon trengs.
 - Koden: blokken «Realistic graphics» i `index.html` (`KIT`), bilder i `gfx/img/<pakke>/`, Blender-skript i `gfx/blender/`. Etter endring av bilder: `python3 gfx/build.py`, så vanlig bygg. Skjermbilder: `node gfx/dev/shot.js <mappe> gfx/dev/all.json`. Prøveside: `python3 gfx/build.py --test ut.html`.
-- Testet i nettleser: begge stiler på alle planeter uten sidefeil, nedlasting, uten nett, bytte fram og tilbake, planetbytte. Realistic bruker 10–17 % mer tid per bilde på testmaskinen (ett sted mindre). Ikke testet på telefon.
+- Testet i nettleser: begge stiler på alle planeter uten sidefeil, nedlasting, uten nett, bytte fram og tilbake, planetbytte. (Tallet som sto her, 10–17 % mer tid per bilde, var feil: prøven gravde nesten ikke. Se v330.) Ikke testet på telefon.
 
 ## 2026-12-22 (2) – «Delete my data» i Settings (v328, lagt ut på live 22.12)
 Ørjan sa ja til denne 22.12, og til live samme kveld. Spillkoden er commit 35ac860. «Games live» må kjøres av den felles chatten.

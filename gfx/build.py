@@ -24,7 +24,8 @@ if '--test' in sys.argv:
     rep('//GFXM','')
     if '--split' not in sys.argv: s=s.replace('const GFXM = {','window.KITINLINE = {'+','.join(json.dumps(n)+':'+js[n] for n in order)+'};\nconst GFXM = {',1)
     rep('https://aagsijugicoyvrjpbwfk.supabase.co',''); rep('"webPlay":false','"webPlay":true'); rep("function devOK() { try {","function devOK() { return true; try {")
-    rep("\nshowMenu();","\nif (!SV.kitAll2) { SV.kitAll2 = 1; SV.set.gfx = 1; SV.tut = 1; SV.skins = {}; for (const k of SKINS) SV.skins[k.k] = 1; SV.engs = {}; for (const v of ENGV) SV.engs[v.k] = 1; SV.dts = {}; for (const q of DTYPES) SV.dts[q.k] = 1; SV.bank = 1e6; SV.pmax = PLANETS.length - 1; umaxSet(); for (const u of UPS) SV.up[u.k] = UMAX; for (let i = 0; i < PLANETS.length; i++) { SV.planet = i; WLD().drills = 99; } SV.planet = 0; saveSV(); applyPlanet(); }\nshowMenu();")
+    rep("if (SV.set.fps && DEV && fpsShow)","if (fpsShow)")  # the numbers are always shown in the test page
+    rep("\nshowMenu();","\nif (!SV.kitAll2) { SV.kitAll2 = 1; SV.set.gfx = 1; SV.set.fps = 1; SV.tut = 1; SV.skins = {}; for (const k of SKINS) SV.skins[k.k] = 1; SV.engs = {}; for (const v of ENGV) SV.engs[v.k] = 1; SV.dts = {}; for (const q of DTYPES) SV.dts[q.k] = 1; SV.bank = 1e6; SV.pmax = PLANETS.length - 1; umaxSet(); for (const u of UPS) SV.up[u.k] = UMAX; for (let i = 0; i < PLANETS.length; i++) { SV.planet = i; WLD().drills = 99; } SV.planet = 0; saveSV(); applyPlanet(); }\nshowMenu();")
     open(out,'w').write(s); print('test page',out,len(s)//1024,'KB')
 elif '--dev' in sys.argv:   # used by gfx/dev/shot.js: packs in gfx/.dev, index.html is not touched
     os.makedirs(G+'.dev',exist_ok=True); M={}
