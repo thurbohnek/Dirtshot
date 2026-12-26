@@ -1,5 +1,12 @@
 # Endringer fra Claude-chatter (nyeste øverst)
 
+## 2026-12-26 (2) – ny bakke males i jevnt tempo (v332, bare main/beta – ikke live)
+Nytt skjermopptak fra Ørjan (v331): bedre enn v330 (arbeid per bilde på det verste 38 ms mot 54), men fortsatt 20–28 bilder i sekundet når mye ny bakke kommer inn i høy fart. Så låste spillet seg i 30-bilders modus i ca. 25 sekunder.
+- **Årsak:** nettleseren utsetter malingen av en ny rute til den tegnes første gang. Grensene for nye ruter per bilde så derfor bare omtrent halve kostnaden. Nå males ruta ferdig med en gang, tiden måles, og neste rute venter til den er «betalt» (`TDEBT`, `tilePay`).
+- Urørt bakke i ett lag deler ferdige stand-in-bilder (`phOne`), og maling av stand-ins er begrenset til ca. 3 ms per bilde.
+- Spillet går ut av 30-bilders modus etter ca. 4 sekunder med ro, før 6.
+- **Målt** (testmaskin uten grafikkort, CPU bremset 4×): rask graving i ny bakke, Realistic ca. 50 → 28–39 ms arbeid per bilde, Classic ca. 36 → 30. Krasj ca. 10 % mindre. Ikke målt på telefon.
+
 ## 2026-12-26 – mindre hakking ved lydmur og store kratere, begge stiler (v331, bare main/beta – ikke live)
 Ørjan sendte skjermopptak med tall fra telefonen (v330, Realistic). Vanlig flyging og graving holdt 50–60 bilder i sekundet. Rundt lydmuren, fart opp mot overflaten og krasj falt det til 15–30, med 30–55 ms arbeid per bilde.
 - **Bakke som ikke er ferdig malt:** stand-in-bildet ble malt på nytt og sendt til grafikkbrikken for hver rute i hvert bilde. Nå beholdes det til ruta er ferdig (`PHM`), og i Realistic har det tekstur i stedet for flat farge.
