@@ -1,5 +1,14 @@
 # Endringer fra Claude-chatter (nyeste øverst)
 
+## 2026-12-26 – mindre hakking ved lydmur og store kratere, begge stiler (v331, bare main/beta – ikke live)
+Ørjan sendte skjermopptak med tall fra telefonen (v330, Realistic). Vanlig flyging og graving holdt 50–60 bilder i sekundet. Rundt lydmuren, fart opp mot overflaten og krasj falt det til 15–30, med 30–55 ms arbeid per bilde.
+- **Bakke som ikke er ferdig malt:** stand-in-bildet ble malt på nytt og sendt til grafikkbrikken for hver rute i hvert bilde. Nå beholdes det til ruta er ferdig (`PHM`), og i Realistic har det tekstur i stedet for flat farge.
+- **Trykkbølgen** kopierte hele skjermen og bøyde lyset to ganger per bølge. Nå bare på telefoner med overskudd (`w.lens`). Ringen vises alltid.
+- **Tunnelvegger** skygges først når det er et hull i ruta. Rettet samtidig: lysebrune firkanter i ferske kratere i Realistic.
+- Færre nye ruter og lysflekker per bilde når det går tregt. Etter et krasj regnes fysikken i halvparten så mange steg.
+- **Målt** (testmaskin uten grafikkort, CPU bremset 4×, tre krasj, 5 s fra hvert): Realistic ca. 240 → 153 ms per bilde, Classic ca. 230 → 120 ms. Ikke målt på telefon.
+- Prøvesiden viser også hva som bruker tid i de trege bildene («SLOW»).
+
 ## 2026-12-25 (2) – Realistic: mindre hakking, rolige åser, bytte uten omstart (v330, bare main/beta – ikke live)
 Ørjan testet v329 på telefon: hakket mye, verden gynget opp og ned, og Look kunne ikke byttes.
 - **Hakking:** himmel, sol, måne og stjerner males i ett bilde 2–4 ganger i sekundet i stedet for opptil åtte lag i hvert bilde. Åser og skyer har dagslyset i seg i stedet for tre kopier oppå hverandre. Bildene holdes utpakket (ImageBitmap). Halvparten så mye røyk når det er trangt, og høyst én ny vann- eller gasslomme per bilde.
