@@ -4,7 +4,7 @@
 Ørjans opptak av v332 har begge stilene på samme telefon: Classic holdt 60 bilder i sekundet (work 5–10 ms, 3 trege bilder), Realistic 27–60 (work 13–23 ms, over 200 trege bilder). Nesten hele forskjellen lå i «terrain».
 - **Sannsynlig årsak:** bakkerutene males i vanlig minne, men Realistic malte dem med bilder som kan ligge på grafikkbrikken (gress, snø, fjell, tømmer, stein, hus). Da må bildet hentes tilbake for hvert strøk, 64 per rute bare for gresset. Classic gjør det aldri. Et søk under spilling fant over 10 000 slike strøk på 22 s i Realistic og 0 i Classic.
 - Nå ligger disse bildene i vanlig minne fra de lastes (`KITCPU`). Samme søk finner bare noen få engangsbilder.
-- **Ikke bekreftet:** testmaskinen har ikke grafikkort og viser ingen forskjell. Må måles på telefon.
+- **Bekreftet på Ørjans telefon (opptak 26.12. kl. 09.50):** Realistic holder 59–60 bilder i sekundet ved høyeste oppløsning, work 6–11 ms, som Classic. Rundt 20 trege bilder på halvannet minutt, mot over 200 før. Testmaskinen har ikke grafikkort og viser ingen forskjell.
 
 ## 2026-12-26 (2) – ny bakke males i jevnt tempo (v332, bare main/beta – ikke live)
 Nytt skjermopptak fra Ørjan (v331): bedre enn v330 (arbeid per bilde på det verste 38 ms mot 54), men fortsatt 20–28 bilder i sekundet når mye ny bakke kommer inn i høy fart. Så låste spillet seg i 30-bilders modus i ca. 25 sekunder.
